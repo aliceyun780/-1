@@ -1,0 +1,430 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>윤쌤의 4과 복습 퀴즈</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#232d27;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.6}main{max-width:740px;margin:auto;padding:24px 16px 45px}header{background:#193e34;color:#fff;padding:clamp(22px,5vw,42px);border-radius:28px 28px 12px 12px;border-bottom:7px solid #e6a85d}header p,h1{margin:0}h1{font-size:clamp(26px,6vw,43px);letter-spacing:-.05em}section{background:#fffdf8;border:1px solid #e5dfd3;border-radius:12px 12px 26px 26px;padding:clamp(17px,5vw,35px);margin-top:10px}.meta{display:flex;justify-content:space-between;color:#335344;font-weight:700}progress{display:block;width:100%;height:12px;margin:12px 0 20px;accent-color:#2f6854}h2{font-size:clamp(20px,4vw,27px)}.options{display:grid;gap:9px;margin:18px 0}button{font:inherit;cursor:pointer}button:focus-visible,h2:focus-visible{outline:3px solid #805410;outline-offset:3px}.choice{display:grid;grid-template-columns:24px 1fr;gap:5px;text-align:left;min-height:50px;padding:11px 14px;background:#fff;color:#232d27;border:1px solid #c9d4ca;border-radius:12px;word-break:keep-all;overflow-wrap:anywhere}.choice:disabled{opacity:1;cursor:default}.choice.correct{background:#e6f5e9;border-color:#2d6f43}.choice.incorrect{background:#fbeddf;border-color:#a5562a}.action{background:#235543;color:white;border:0;border-radius:12px;padding:11px 19px;font-weight:bold;min-height:48px}.feedback{background:#f3f6ed;border-left:4px solid #52775b;padding:12px 15px;margin:12px 0}.feedback:empty{display:none}.score{font-size:clamp(36px,10vw,66px);font-weight:800;color:#235543}details{margin:14px 0}summary{cursor:pointer;font-weight:bold}li{margin-bottom:12px}
+.ox{grid-template-columns:1fr 1fr}.ox .choice{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px;font-weight:bold}.ox small{font-size:15px;font-weight:500}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#fbd8ed,transparent 47%),radial-gradient(ellipse at 92% 30%,#ded7ff,transparent 60%),#fff8fb;color:#342549}
+main{max-width:730px}
+header{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:12px;min-height:166px;background:radial-gradient(ellipse at 83% 20%,#ad6aaa,transparent 57%),linear-gradient(125deg,#47256b,#763282);color:white;border:1px solid #a477bd;border-bottom:4px solid #f0cafa;box-shadow:0 12px 35px #69418a36;padding:24px}
+header h1{font-size:clamp(23px,6vw,43px);line-height:1.2;word-break:keep-all;margin-top:9px}
+header p{color:#fff0fb;font-size:14px}
+.mascot{position:relative;width:120px;height:116px;filter:drop-shadow(0 6px 12px #35154e80)}
+.face{position:absolute;left:17px;top:34px;width:87px;height:71px;border:2px solid #fff2fa;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#fff4fd,#f5abd6 68%,#ec89c8);z-index:1;box-shadow:inset 0 -6px 12px #d365a448,0 0 19px #ffc5ee9e}
+.ear{position:absolute;top:12px;width:25px;height:48px;background:linear-gradient(90deg,#f5b8e6,#fff4fe);border:2px solid #fff0fa;border-radius:48%}
+.ear.left{left:28px;transform:rotate(-23deg)}.ear.right{right:28px;transform:rotate(23deg)}
+.eyes{position:absolute;top:25px;left:21px;width:8px;height:12px;border-radius:50%;background:#4a275b;box-shadow:33px 0 #4a275b}
+.eyes:after{content:"";position:absolute;left:2px;top:2px;width:3px;height:3px;border-radius:50%;background:white;box-shadow:33px 0 white}
+.blush{position:absolute;top:42px;left:10px;width:17px;height:8px;border-radius:50%;background:#eb74ac;box-shadow:47px 0 #eb74ac}
+.mouth{position:absolute;top:39px;left:36px;width:12px;height:8px;border:2px solid #8b4274;border-top:0;border-radius:0 0 100% 100%}
+.glint{position:absolute;color:#ffe8a8;text-shadow:0 0 9px #ffdd91;font-size:24px;line-height:1;z-index:2;animation:shine 3s infinite alternate}.glint.one{left:0;top:44px}.glint.two{right:1px;top:16px;animation-delay:1s}.glint.three{right:1px;bottom:2px;font-size:18px}
+@keyframes shine{from{transform:scale(.8);opacity:.7}to{transform:scale(1.13);opacity:1}}@media(prefers-reduced-motion:reduce){.glint{animation:none}}
+section{margin-top:14px;background:#fffafb;border-color:#e8d1eb;box-shadow:0 12px 35px #69418a20}.meta{color:#60327a}progress{accent-color:#8647a0}
+h2{min-height:2.4em;display:flex;align-items:center}
+.ox .choice{min-height:68px;background:#fff1fb;border:1px solid #d7afd9;color:#612e7a}.ox .choice:nth-child(2){background:#f3efff;color:#453183}
+.ox .choice.correct{background:#e4f6e6;border-color:#559368;color:#1e5d3b}.ox .choice.incorrect{background:#fce5e8;border-color:#b86679;color:#8e3141}
+.action{background:#623581}.feedback{background:#f6eefb;border-color:#9960b0}.score{color:#623581}
+@media(max-width:420px){header{grid-template-columns:minmax(0,1fr) 104px;padding:17px}.mascot{transform:scale(.83);transform-origin:left center}.meta{font-size:14px}}
+.picture{background:#f7edfb;border-radius:14px;text-align:center;font-size:56px;margin-top:14px}.entry{display:block;font-weight:700;padding:15px;background:#f7eafd;color:#542d69}h2{display:block;min-height:0;margin-bottom:9px}h2 span{display:block}.controls{display:flex;justify-content:space-between;gap:12px;align-items:center}.back{border:1px solid #bc9acb;background:#fff7fc;border-radius:12px;padding:10px 13px;color:#542d69}.ox .choice{font-size:clamp(17px,4vw,24px)}</style></head><body><main><header><div><p>서울대 한국어 2A · 4과</p><h1>윤쌤의 4과 복습 퀴즈</h1></div><div class="mascot" aria-hidden="true"><span class="ear left"></span><span class="ear right"></span><span class="face"><span class="eyes"></span><span class="blush"></span><span class="mouth"></span></span><span class="glint one">✦</span><span class="glint two">✧</span><span class="glint three">✦</span></div></header><section id="quiz" aria-label="4과 복습 퀴즈"></section><noscript>자바스크립트를 사용할 수 있는 브라우저에서 열어 주세요.</noscript></main><script>const sets={
+  "vocab": [
+    {
+      "icon": "👚",
+      "en": "blouse",
+      "vi": "áo kiểu nữ",
+      "options": [
+        "티셔츠",
+        "블라우스",
+        "스웨터",
+        "양복"
+      ],
+      "key": 1,
+      "note": "blouse · áo kiểu nữ"
+    },
+    {
+      "icon": "🧶",
+      "en": "sweater",
+      "vi": "áo len",
+      "options": [
+        "블라우스",
+        "스카프",
+        "티셔츠",
+        "스웨터"
+      ],
+      "key": 3,
+      "note": "sweater · áo len"
+    },
+    {
+      "icon": "🤵",
+      "en": "suit",
+      "vi": "bộ vest",
+      "options": [
+        "양복",
+        "블라우스",
+        "청바지",
+        "스웨터"
+      ],
+      "key": 0,
+      "note": "suit · bộ vest"
+    },
+    {
+      "icon": "👕",
+      "en": "T-shirt",
+      "vi": "áo phông",
+      "options": [
+        "양복",
+        "블라우스",
+        "티셔츠",
+        "스웨터"
+      ],
+      "key": 2,
+      "note": "T-shirt · áo phông"
+    },
+    {
+      "icon": "👖",
+      "en": "jeans",
+      "vi": "quần jean",
+      "options": [
+        "청바지",
+        "양복",
+        "티셔츠",
+        "스카프"
+      ],
+      "key": 0,
+      "note": "jeans · quần jean"
+    },
+    {
+      "icon": "🧦",
+      "en": "socks",
+      "vi": "tất / vớ",
+      "options": [
+        "장갑",
+        "스카프",
+        "양말",
+        "등산화"
+      ],
+      "key": 2,
+      "note": "socks · tất / vớ"
+    },
+    {
+      "icon": "👔",
+      "en": "necktie",
+      "vi": "cà vạt",
+      "options": [
+        "스카프",
+        "장갑",
+        "양말",
+        "넥타이"
+      ],
+      "key": 3,
+      "note": "necktie · cà vạt"
+    },
+    {
+      "icon": "🧤",
+      "en": "gloves",
+      "vi": "găng tay",
+      "options": [
+        "양말",
+        "장갑",
+        "스카프",
+        "넥타이"
+      ],
+      "key": 1,
+      "note": "gloves · găng tay"
+    },
+    {
+      "icon": "🧣",
+      "en": "scarf",
+      "vi": "khăn quàng cổ",
+      "options": [
+        "넥타이",
+        "장갑",
+        "스카프",
+        "스웨터"
+      ],
+      "key": 2,
+      "note": "scarf · khăn quàng cổ"
+    },
+    {
+      "icon": "🥾",
+      "en": "hiking boots",
+      "vi": "giày leo núi",
+      "options": [
+        "등산화",
+        "양말",
+        "청바지",
+        "장갑"
+      ],
+      "key": 0,
+      "note": "hiking boots · giày leo núi"
+    },
+    {
+      "icon": "👚",
+      "en": "to wear (a blouse)",
+      "vi": "mặc (áo kiểu nữ)",
+      "options": [
+        "끼다",
+        "입다",
+        "쓰다",
+        "신다"
+      ],
+      "key": 1,
+      "note": "to wear (a blouse) · mặc (áo kiểu nữ)"
+    },
+    {
+      "icon": "🧤",
+      "en": "to wear (gloves)",
+      "vi": "đeo (găng tay)",
+      "options": [
+        "쓰다",
+        "신다",
+        "입다",
+        "끼다"
+      ],
+      "key": 3,
+      "note": "to wear (gloves) · đeo (găng tay)"
+    },
+    {
+      "icon": "🧦",
+      "en": "to wear (socks)",
+      "vi": "mang (tất)",
+      "options": [
+        "끼다",
+        "신다",
+        "쓰다",
+        "입다"
+      ],
+      "key": 1,
+      "note": "to wear (socks) · mang (tất)"
+    },
+    {
+      "icon": "📏",
+      "en": "length",
+      "vi": "chiều dài",
+      "options": [
+        "사이즈",
+        "가격",
+        "길이",
+        "색깔"
+      ],
+      "key": 2,
+      "note": "length · chiều dài"
+    },
+    {
+      "icon": "💳",
+      "en": "price",
+      "vi": "giá cả",
+      "options": [
+        "가격",
+        "사이즈",
+        "길이",
+        "디자인"
+      ],
+      "key": 0,
+      "note": "price · giá cả"
+    },
+    {
+      "icon": "🎨",
+      "en": "color",
+      "vi": "màu sắc",
+      "options": [
+        "디자인",
+        "사이즈",
+        "길이",
+        "색깔"
+      ],
+      "key": 3,
+      "note": "color · màu sắc"
+    },
+    {
+      "icon": "🔄",
+      "en": "to exchange (an item)",
+      "vi": "đổi (hàng)",
+      "options": [
+        "환불하다",
+        "절약하다",
+        "주문하다",
+        "교환하다"
+      ],
+      "key": 3,
+      "note": "to exchange (an item) · đổi (hàng)"
+    },
+    {
+      "icon": "💸",
+      "en": "to give a refund",
+      "vi": "hoàn tiền",
+      "options": [
+        "교환하다",
+        "환불하다",
+        "주문하다",
+        "절약하다"
+      ],
+      "key": 1,
+      "note": "to give a refund · hoàn tiền"
+    },
+    {
+      "icon": "📦",
+      "en": "to place an order",
+      "vi": "đặt hàng",
+      "options": [
+        "환불하다",
+        "절약하다",
+        "주문하다",
+        "교환하다"
+      ],
+      "key": 2,
+      "note": "to place an order · đặt hàng"
+    },
+    {
+      "icon": "🐷",
+      "en": "to save (money)",
+      "vi": "tiết kiệm (tiền)",
+      "options": [
+        "절약하다",
+        "주문하다",
+        "교환하다",
+        "환불하다"
+      ],
+      "key": 0,
+      "note": "to save (money) · tiết kiệm (tiền)"
+    }
+  ],
+  "grammar": [
+    {
+      "sentence": "이 스웨터는 저한테 좀 큰 것 같아요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 0,
+      "note": "‘크다’는 형용사예요. ‘큰 것 같아요’라고 해요.",
+      "revision": ""
+    },
+    {
+      "sentence": "저 사람은 지금 양복을 입으는 것 같아요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 1,
+      "note": "동사 ‘입다’는 ‘입는 것 같아요’라고 해요.",
+      "revision": "저 사람은 지금 양복을 입는 것 같아요."
+    },
+    {
+      "sentence": "이 티셔츠가 저 티셔츠를 보다 더 싼 것 같아요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 1,
+      "note": "비교할 때는 ‘저 티셔츠보다’라고 해요.",
+      "revision": "이 티셔츠가 저 티셔츠보다 더 싼 것 같아요."
+    },
+    {
+      "sentence": "저 옷은 블라우스인 것 같아요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 0,
+      "note": "명사 ‘블라우스’ 뒤에는 ‘인 것 같아요’를 붙여요.",
+      "revision": ""
+    },
+    {
+      "sentence": "이 스카프가 좀 더 밝았으면 좋겠어요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 0,
+      "note": "‘밝았으면 좋겠어요’는 더 밝기를 바라는 말이에요.",
+      "revision": ""
+    },
+    {
+      "sentence": "저 사람은 지금 옷을 교환하는 것 같아요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 0,
+      "note": "동사 ‘교환하다’는 ‘교환하는 것 같아요’로 써요.",
+      "revision": ""
+    },
+    {
+      "sentence": "이 스카프가 좀 더 밝는 것 같아요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 1,
+      "note": "‘밝다’는 형용사예요. ‘밝은 것 같아요’라고 해요.",
+      "revision": "이 스카프가 좀 더 밝은 것 같아요."
+    },
+    {
+      "sentence": "이 옷은 양복이인 것 같아요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 1,
+      "note": "받침이 있어도 ‘양복인 것 같아요’라고 해요.",
+      "revision": "이 옷은 양복인 것 같아요."
+    },
+    {
+      "sentence": "이 티셔츠가 조금 더 싼으면 좋겠어요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 1,
+      "note": "‘싸다’로 바람을 나타낼 때는 ‘쌌으면 좋겠어요’라고 해요.",
+      "revision": "이 티셔츠가 조금 더 쌌으면 좋겠어요."
+    },
+    {
+      "sentence": "이 청바지가 저 청바지보다 훨씬 길어요.",
+      "options": [
+        "O 맞아요",
+        "X 틀려요"
+      ],
+      "key": 0,
+      "note": "‘저 청바지보다’로 두 청바지의 길이를 비교해요.",
+      "revision": ""
+    }
+  ]
+};
+(function(){
+ const card=document.querySelector("#quiz"), labels=["①","②","③","④"];
+ const titles={vocab:"어휘 퀴즈",grammar:"문법 OX 퀴즈"};
+ let mode, index, answers;
+ function start(type){mode=type;index=0;answers=[];draw();}
+ function menu(focus=true){
+  card.innerHTML='<h2 tabindex="-1">옷이 좀 큰 것 같아요</h2><div class="options"><button type="button" class="choice entry">어휘 퀴즈 · 20문제</button><button type="button" class="choice entry">문법 OX 퀴즈 · 10문제</button></div>';
+  const buttons=card.querySelectorAll(".entry");
+  buttons[0].onclick=()=>start("vocab");
+  buttons[1].onclick=()=>start("grammar");
+  if(focus)card.querySelector("h2").focus();
+ }
+ function draw(){
+  const list=sets[mode], q=list[index], ox=mode==="grammar";
+  card.innerHTML=`<div class="meta"><span>${titles[mode]}</span><span>${index+1} / ${list.length}</span></div><progress value="${index}" max="${list.length}" aria-label="완료한 문제 수"></progress>${ox?"":`<div class="picture" aria-hidden="true">${q.icon}</div>`}<h2 tabindex="-1">${ox?q.sentence:`<span lang="en">${q.en}</span><span lang="vi">${q.vi}</span>`}</h2><p>${ox?"문장이 맞으면 O, 틀리면 X를 고르세요.":"알맞은 한국어를 고르세요."}</p><div class="options ${ox?"ox":""}">${q.options.map((option,i)=>`<button type="button" class="choice">${ox?option:`<b>${labels[i]}</b>${option}`}</button>`).join("")}</div><div class="feedback" role="status"></div><div class="controls"><button type="button" class="back">처음 화면</button><button type="button" class="action" hidden>${index===list.length-1?"결과 보기":"다음 문제"}</button></div>`;
+  const choices=[...card.querySelectorAll(".choice")], next=card.querySelector(".action");
+  choices.forEach((button,i)=>{button.onclick=()=>{
+   if(answers.length!==index)return;
+   answers.push(i);
+   choices.forEach(b=>{b.disabled=true;});
+   choices[q.key].classList.add("correct");
+   if(i!==q.key)button.classList.add("incorrect");
+   card.querySelector("progress").value=index+1;
+   card.querySelector(".feedback").innerHTML=`<strong>정답 · ${q.options[q.key]}</strong>${q.revision?`<div>${q.revision}</div>`:""}<div>${q.note}</div>`;
+   next.hidden=false;next.focus();
+  };});
+  next.onclick=()=>{index++;if(index===list.length)results();else draw();};
+  card.querySelector(".back").onclick=()=>menu();
+  card.querySelector("h2").focus();
+ }
+ function results(){
+  const list=sets[mode],missed=list.flatMap((q,i)=>answers[i]===q.key?[]:[`<li><strong>${i+1}번 · ${q.sentence??q.note}</strong><br>정답 · ${q.options[q.key]}${q.revision?`<br>${q.revision}`:""}</li>`]);
+  const count=list.length-missed.length;
+  card.innerHTML=`<h2 tabindex="-1">${titles[mode]} 결과</h2><div class="score">${count*100/list.length}점</div><p>${list.length}문제 중 ${count}문제를 맞혔어요.</p>${missed.length?`<details open><summary>틀린 문제 ${missed.length}개 복습하기</summary><ol>${missed.join("")}</ol></details>`:"<p>모든 문제를 맞혔어요!</p>"}<div class="controls"><button type="button" class="back">처음 화면</button><button type="button" class="action">다시 풀기</button></div>`;
+  card.querySelector(".action").onclick=()=>start(mode);
+  card.querySelector(".back").onclick=()=>menu();
+  card.querySelector("h2").focus();
+ }
+ menu(false);
+})();</script></body></html>
