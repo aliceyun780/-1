@@ -1,0 +1,256 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>윤쌤의 3과 문법 퀴즈</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#232d27;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.6}main{max-width:740px;margin:auto;padding:24px 16px 45px}header{background:#193e34;color:#fff;padding:clamp(22px,5vw,42px);border-radius:28px 28px 12px 12px;border-bottom:7px solid #e6a85d}header p,h1{margin:0}h1{font-size:clamp(26px,6vw,43px);letter-spacing:-.05em}section{background:#fffdf8;border:1px solid #e5dfd3;border-radius:12px 12px 26px 26px;padding:clamp(17px,5vw,35px);margin-top:10px}.meta{display:flex;justify-content:space-between;color:#335344;font-weight:700}progress{display:block;width:100%;height:12px;margin:12px 0 20px;accent-color:#2f6854}h2{font-size:clamp(20px,4vw,27px)}.options{display:grid;gap:9px;margin:18px 0}button{font:inherit;cursor:pointer}button:focus-visible,h2:focus-visible{outline:3px solid #805410;outline-offset:3px}.choice{display:grid;grid-template-columns:24px 1fr;gap:5px;text-align:left;min-height:50px;padding:11px 14px;background:#fff;color:#232d27;border:1px solid #c9d4ca;border-radius:12px;word-break:keep-all;overflow-wrap:anywhere}.choice:disabled{opacity:1;cursor:default}.choice.correct{background:#e6f5e9;border-color:#2d6f43}.choice.incorrect{background:#fbeddf;border-color:#a5562a}.action{background:#235543;color:white;border:0;border-radius:12px;padding:11px 19px;font-weight:bold;min-height:48px}.feedback{background:#f3f6ed;border-left:4px solid #52775b;padding:12px 15px;margin:12px 0}.feedback:empty{display:none}.score{font-size:clamp(36px,10vw,66px);font-weight:800;color:#235543}details{margin:14px 0}summary{cursor:pointer;font-weight:bold}li{margin-bottom:12px}
+</style></head><body><main><header><p>서울대 한국어 2A · 3과</p><h1>윤쌤의 3과 문법 퀴즈</h1></header><section id="quiz" aria-label="문법 퀴즈"></section><noscript>자바스크립트를 사용할 수 있는 브라우저에서 열어 주세요.</noscript></main><script>
+const questions = [
+  {
+    "options": [
+      "제주도에 가어 봤어요.",
+      "제주도에 가 봤어요.",
+      "제주도에 가해 봤어요.",
+      "제주도에 가고 봤어요."
+    ],
+    "note": "가다 → 가 봤어요.",
+    "key": 1,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "한 시간 동안 운동했어요.",
+      "세 달 동안 한국어를 공부했어요.",
+      "사흘 동안 부산을 여행했어요.",
+      "동안 두 시간 책을 읽었어요."
+    ],
+    "note": "두 시간 동안 책을 읽었어요.",
+    "key": 3,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "비가 오는데 우산 있어요?",
+      "비가 오은데 우산 있어요?",
+      "비가 오인데 우산 있어요?",
+      "비가 오은는데 우산 있어요?"
+    ],
+    "note": "오다 → 오는데.",
+    "key": 0,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "오늘은 토요일인데 뭐 할 거예요?",
+      "여기는 도서관인데 조금 조용히 해 주세요.",
+      "제 동생은 학생은데 한국어를 공부해요.",
+      "저는 베트남 사람인데 지금 부산에 살아요."
+    ],
+    "note": "제 동생은 학생인데 한국어를 공부해요.",
+    "key": 2,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "내일 입으는 옷을 준비했어요.",
+      "내일 입을는 옷을 준비했어요.",
+      "내일 입을 옷을 준비했어요.",
+      "내일 입일 옷을 준비했어요."
+    ],
+    "note": "입다 → 입을 옷.",
+    "key": 2,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "한국 음식을 만들어 봤어요.",
+      "이 노래를 듣어 봤어요.",
+      "한복을 입어 봤어요.",
+      "제주도에서 말을 타 봤어요."
+    ],
+    "note": "이 노래를 들어 봤어요.",
+    "key": 1,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "방학 동안 아르바이트를 했어요.",
+      "방학을 동안 아르바이트를 했어요.",
+      "동안 방학에 아르바이트를 했어요.",
+      "방학이 동안 아르바이트를 했어요."
+    ],
+    "note": "‘동안’은 기간을 나타내는 말 뒤에 써요.",
+    "key": 0,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "지금 점심을 먹는데 나중에 전화할까요?",
+      "날씨가 좋은데 같이 산책할까요?",
+      "시간이 없는데 내일 만날까요?",
+      "가방이 작는데 책이 다 들어가요?"
+    ],
+    "note": "가방이 작은데 책이 다 들어가요?",
+    "key": 3,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "오늘은 제 생일는데 같이 저녁 먹을까요?",
+      "오늘은 제 생일인데 같이 저녁 먹을까요?",
+      "오늘은 제 생일은데 같이 저녁 먹을까요?",
+      "오늘은 제 생일이는데 같이 저녁 먹을까요?"
+    ],
+    "note": "생일 + 인데 → 생일인데.",
+    "key": 1,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "내일 읽을 책을 샀어요.",
+      "주말에 만날 친구에게 전화했어요.",
+      "오늘 저녁에 먹를 음식을 준비했어요.",
+      "내일 쓸 가방이 어디에 있어요?"
+    ],
+    "note": "오늘 저녁에 먹을 음식을 준비했어요.",
+    "key": 2,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "한국에서 스쿠버 다이빙을 하아 봤어요.",
+      "한국에서 스쿠버 다이빙을 하 봤어요.",
+      "한국에서 스쿠버 다이빙을 하어 봤어요.",
+      "한국에서 스쿠버 다이빙을 해 봤어요."
+    ],
+    "note": "하다 → 해 봤어요.",
+    "key": 3,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "한 시간 동안 버스를 탔어요.",
+      "동안 삼십 분 친구를 기다렸어요.",
+      "일주일 동안 제주도에 있었어요.",
+      "두 달 동안 한국어를 배웠어요."
+    ],
+    "note": "삼십 분 동안 친구를 기다렸어요.",
+    "key": 1,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "이 신발이 큰데 더 작은 신발 있어요?",
+      "이 신발이 크은데 더 작은 신발 있어요?",
+      "이 신발이 크는데 더 작은 신발 있어요?",
+      "이 신발이 크인데 더 작은 신발 있어요?"
+    ],
+    "note": "크다 → 큰데.",
+    "key": 0,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "저분은 선생님인데 지금 수업 중이에요.",
+      "내일은 시험인데 공부했어요?",
+      "여기는 박물관는데 사진을 찍어도 돼요?",
+      "제 친구는 회사원인데 주말에 한국어를 배워요."
+    ],
+    "note": "여기는 박물관인데 사진을 찍어도 돼요?",
+    "key": 2,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "다음 주에 가을 곳을 정했어요.",
+      "다음 주에 갈을 곳을 정했어요.",
+      "다음 주에 가를 곳을 정했어요.",
+      "다음 주에 갈 곳을 정했어요."
+    ],
+    "note": "가다 → 갈 곳.",
+    "key": 3,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "친구와 사물놀이를 봐 봤어요.",
+      "김치를 먹어 봤어요.",
+      "이 신발을 신아 봤어요.",
+      "주말에 그 길을 걸어 봤어요."
+    ],
+    "note": "이 신발을 신어 봤어요.",
+    "key": 2,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "여름 방학 동안 가족과 여행했어요.",
+      "여름 방학은 동안 가족과 여행했어요.",
+      "동안 여름 방학 가족과 여행했어요.",
+      "여름 방학에서 동안 가족과 여행했어요."
+    ],
+    "note": "‘여름 방학’ 뒤에 ‘동안’을 써요.",
+    "key": 0,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "이 영화가 재미있은데 같이 볼까요?",
+      "저기 자리가 있는데 앉을까요?",
+      "민수 씨가 지금 오는데 조금 기다릴까요?",
+      "교실이 추운데 창문을 닫을까요?"
+    ],
+    "note": "이 영화가 재미있는데 같이 볼까요?",
+    "key": 0,
+    "incorrect": true
+  },
+  {
+    "options": [
+      "지금은 점심시간는데 같이 밥 먹을까요?",
+      "지금은 점심시간인데 같이 밥 먹을까요?",
+      "지금은 점심시간은데 같이 밥 먹을까요?",
+      "지금은 점심시간이는데 같이 밥 먹을까요?"
+    ],
+    "note": "점심시간 + 인데 → 점심시간인데.",
+    "key": 1,
+    "incorrect": false
+  },
+  {
+    "options": [
+      "내일 볼 영화를 골랐어요.",
+      "토요일에 만날 사람은 제 친구예요.",
+      "내일 학교에 가져갈 책을 가방에 넣었어요.",
+      "저녁에 만들를 음식을 정했어요."
+    ],
+    "note": "저녁에 만들 음식을 정했어요.",
+    "key": 3,
+    "incorrect": true
+  }
+];
+(function(){
+const card=document.querySelector("#quiz"), labels=["①","②","③","④"];
+let index=0, answers=[];
+function prompt(q){return q.incorrect?"다음 중 틀린 문장은?":"다음 중 알맞은 문장은?";}
+function draw(focus=true){
+ const q=questions[index];
+ card.innerHTML=`<div class="meta"><span>${q.incorrect?"틀린 문장 고르기":"알맞은 문장 고르기"}</span><span>${index+1} / 20</span></div><progress max="20" value="${index}" aria-label="완료한 문제 수"></progress><h2 tabindex="-1">${prompt(q)}</h2><div class="options">${q.options.map((a,i)=>`<button type="button" class="choice"><b>${labels[i]}</b> ${a}</button>`).join("")}</div><div class="feedback" role="status"></div><button type="button" class="action" hidden>${index===19?"결과 보기":"다음 문제"}</button>`;
+ const buttons=[...card.querySelectorAll(".choice")], next=card.querySelector(".action");
+ buttons.forEach((b,i)=>{b.onclick=()=>{
+  if(answers.length!==index)return;
+  answers.push(i);
+  buttons.forEach(button=>{button.disabled=true;});
+  buttons[q.key].classList.add("correct");
+  if(i!==q.key)b.classList.add("incorrect");
+  card.querySelector("progress").value=index+1;
+  card.querySelector(".feedback").textContent=(i===q.key?"정답이에요! ":"정답은 ")+labels[q.key]+" · "+(q.incorrect?"바른 문장: ":"")+q.note;
+  next.hidden=false;next.focus();
+ };});
+ next.onclick=()=>{index+=1;if(index===questions.length)results();else draw();};
+ if(focus)card.querySelector("h2").focus();
+}
+function results(){
+ const missed=questions.flatMap((q,i)=>answers[i]===q.key?[]:[`<li><strong>${i+1}번 · ${prompt(q)}</strong><br>내 답 ${q.options[answers[i]]}<br>정답 ${q.options[q.key]}<br>${q.incorrect?"바른 문장: ":""}${q.note}</li>`]);
+ const score=20-missed.length;
+ card.innerHTML=`<h2 tabindex="-1">퀴즈 결과</h2><div class="score">${score*5}점</div><p>20문제 중 ${score}문제를 맞혔어요.</p>${missed.length?`<details open><summary>틀린 문제 ${missed.length}개 복습하기</summary><ol>${missed.join("")}</ol></details>`:"<p>모든 문제를 맞혔어요!</p>"}<button type="button" class="action">다시 풀기</button>`;
+ card.querySelector(".action").onclick=()=>{index=0;answers=[];draw();};
+ card.querySelector("h2").focus();
+}
+draw(false);
+})();
+</script></body></html>
