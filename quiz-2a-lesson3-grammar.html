@@ -1,125 +1,87 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>윤쌤의 3과 문법 OX 퀴즈</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#232d27;font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.6}main{max-width:740px;margin:auto;padding:24px 16px 45px}header{background:#193e34;color:#fff;padding:clamp(22px,5vw,42px);border-radius:28px 28px 12px 12px;border-bottom:7px solid #e6a85d}header p,h1{margin:0}h1{font-size:clamp(26px,6vw,43px);letter-spacing:-.05em}section{background:#fffdf8;border:1px solid #e5dfd3;border-radius:12px 12px 26px 26px;padding:clamp(17px,5vw,35px);margin-top:10px}.meta{display:flex;justify-content:space-between;color:#335344;font-weight:700}progress{display:block;width:100%;height:12px;margin:12px 0 20px;accent-color:#2f6854}h2{font-size:clamp(20px,4vw,27px)}.options{display:grid;gap:9px;margin:18px 0}button{font:inherit;cursor:pointer}button:focus-visible,h2:focus-visible{outline:3px solid #805410;outline-offset:3px}.choice{display:grid;grid-template-columns:24px 1fr;gap:5px;text-align:left;min-height:50px;padding:11px 14px;background:#fff;color:#232d27;border:1px solid #c9d4ca;border-radius:12px;word-break:keep-all;overflow-wrap:anywhere}.choice:disabled{opacity:1;cursor:default}.choice.correct{background:#e6f5e9;border-color:#2d6f43}.choice.incorrect{background:#fbeddf;border-color:#a5562a}.action{background:#235543;color:white;border:0;border-radius:12px;padding:11px 19px;font-weight:bold;min-height:48px}.feedback{background:#f3f6ed;border-left:4px solid #52775b;padding:12px 15px;margin:12px 0}.feedback:empty{display:none}.score{font-size:clamp(36px,10vw,66px);font-weight:800;color:#235543}details{margin:14px 0}summary{cursor:pointer;font-weight:bold}li{margin-bottom:12px}
-.ox{grid-template-columns:1fr 1fr}.ox .choice{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px;font-weight:bold}.ox small{font-size:15px;font-weight:500}</style></head><body><main><header><p>서울대 한국어 2A · 3과</p><h1>윤쌤의 3과 문법 OX 퀴즈</h1></header><section id="quiz" aria-label="문법 퀴즈"></section><noscript>자바스크립트를 사용할 수 있는 브라우저에서 열어 주세요.</noscript></main><script>const questions = [
+.ox{grid-template-columns:1fr 1fr}.ox .choice{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px;font-weight:bold}.ox small{font-size:15px;font-weight:500}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#fbd8ed,transparent 47%),radial-gradient(ellipse at 92% 30%,#ded7ff,transparent 60%),#fff8fb;color:#342549}
+main{max-width:730px}
+header{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:12px;min-height:166px;background:radial-gradient(ellipse at 83% 20%,#ad6aaa,transparent 57%),linear-gradient(125deg,#47256b,#763282);color:white;border:1px solid #a477bd;border-bottom:4px solid #f0cafa;box-shadow:0 12px 35px #69418a36;padding:24px}
+header h1{font-size:clamp(23px,6vw,43px);line-height:1.2;word-break:keep-all;margin-top:9px}
+header p{color:#fff0fb;font-size:14px}
+.mascot{position:relative;width:120px;height:116px;filter:drop-shadow(0 6px 12px #35154e80)}
+.face{position:absolute;left:17px;top:34px;width:87px;height:71px;border:2px solid #fff2fa;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#fff4fd,#f5abd6 68%,#ec89c8);z-index:1;box-shadow:inset 0 -6px 12px #d365a448,0 0 19px #ffc5ee9e}
+.ear{position:absolute;top:12px;width:25px;height:48px;background:linear-gradient(90deg,#f5b8e6,#fff4fe);border:2px solid #fff0fa;border-radius:48%}
+.ear.left{left:28px;transform:rotate(-23deg)}.ear.right{right:28px;transform:rotate(23deg)}
+.eyes{position:absolute;top:25px;left:21px;width:8px;height:12px;border-radius:50%;background:#4a275b;box-shadow:33px 0 #4a275b}
+.eyes:after{content:"";position:absolute;left:2px;top:2px;width:3px;height:3px;border-radius:50%;background:white;box-shadow:33px 0 white}
+.blush{position:absolute;top:42px;left:10px;width:17px;height:8px;border-radius:50%;background:#eb74ac;box-shadow:47px 0 #eb74ac}
+.mouth{position:absolute;top:39px;left:36px;width:12px;height:8px;border:2px solid #8b4274;border-top:0;border-radius:0 0 100% 100%}
+.glint{position:absolute;color:#ffe8a8;text-shadow:0 0 9px #ffdd91;font-size:24px;line-height:1;z-index:2;animation:shine 3s infinite alternate}.glint.one{left:0;top:44px}.glint.two{right:1px;top:16px;animation-delay:1s}.glint.three{right:1px;bottom:2px;font-size:18px}
+@keyframes shine{from{transform:scale(.8);opacity:.7}to{transform:scale(1.13);opacity:1}}@media(prefers-reduced-motion:reduce){.glint{animation:none}}
+section{margin-top:14px;background:#fffafb;border-color:#e8d1eb;box-shadow:0 12px 35px #69418a20}.meta{color:#60327a}progress{accent-color:#8647a0}
+h2{min-height:2.4em;display:flex;align-items:center}
+.ox .choice{min-height:68px;background:#fff1fb;border:1px solid #d7afd9;color:#612e7a}.ox .choice:nth-child(2){background:#f3efff;color:#453183}
+.ox .choice.correct{background:#e4f6e6;border-color:#559368;color:#1e5d3b}.ox .choice.incorrect{background:#fce5e8;border-color:#b86679;color:#8e3141}
+.action{background:#623581}.feedback{background:#f6eefb;border-color:#9960b0}.score{color:#623581}
+@media(max-width:420px){header{grid-template-columns:minmax(0,1fr) 104px;padding:17px}.mascot{transform:scale(.83);transform-origin:left center}.meta{font-size:14px}}
+</style></head><body><main><header><div><p>서울대 한국어 2A · 3과</p><h1>윤쌤의 문법 OX 퀴즈</h1></div><div class="mascot" aria-hidden="true"><span class="ear left"></span><span class="ear right"></span><span class="face"><span class="eyes"></span><span class="blush"></span><span class="mouth"></span></span><span class="glint one">✦</span><span class="glint two">✧</span><span class="glint three">✦</span></div></header><section id="quiz" aria-label="문법 퀴즈"></section><noscript>자바스크립트를 사용할 수 있는 브라우저에서 열어 주세요.</noscript></main><script>const questions = [
   {
-    "sentence": "친구가 추천한 팟캐스트를 출근길에 듣어 봤어요.",
-    "correct": false,
-    "revision": "친구가 추천한 팟캐스트를 출근길에 들어 봤어요.",
-    "note": "‘듣다’는 ‘들어 보다’로 활용해요."
-  },
-  {
-    "sentence": "친구가 소개해 준 카페인데 조용해서 공부하기 좋아요.",
+    "sentence": "한국에 와서 김치를 처음 먹어 봤어요.",
     "correct": true,
     "revision": null,
-    "note": "명사 ‘카페’ 뒤에 ‘-인데’를 써서 장소를 소개해요."
+    "note": "‘먹어 봤어요’는 먹은 경험을 말해요."
   },
   {
-    "sentence": "이번 공연에서 부를 노래를 아직 정하지 못했어요.",
-    "correct": true,
-    "revision": null,
-    "note": "앞으로 부를 노래이므로 ‘부르다’에 ‘-ㄹ’을 붙여 ‘부를 노래’라고 해요."
-  },
-  {
-    "sentence": "공연이 끝난 뒤 두 시간이 동안 친구들과 이야기를 했어요.",
+    "sentence": "저는 부산에서 셋 달 동안 한국어를 공부했어요.",
     "correct": false,
-    "revision": "공연이 끝난 뒤 두 시간 동안 친구들과 이야기를 했어요.",
-    "note": "‘두 시간’ 뒤에 바로 ‘동안’을 써요."
-  },
-  {
-    "sentence": "이 식당은 음식이 맛있은데 저녁에는 자리가 없을 때가 많아요.",
-    "correct": false,
-    "revision": "이 식당은 음식이 맛있는데 저녁에는 자리가 없을 때가 많아요.",
-    "note": "‘맛있다’는 ‘맛있는데’로 이어 말해요."
-  },
-  {
-    "sentence": "이 신발을 하루 종일 신어 봤는데 생각보다 편했어요.",
-    "correct": true,
-    "revision": null,
-    "note": "‘신다’에 ‘-어 보다’를 붙여 직접 신어 본 경험을 말해요."
-  },
-  {
-    "sentence": "회의가 시작되기 전까지 로비에서 십오 분 동안 기다렸어요.",
-    "correct": true,
-    "revision": null,
-    "note": "‘십오 분 동안’은 기다린 시간을 나타내요."
-  },
-  {
-    "sentence": "내일 회의에서 듣을 발표 자료를 미리 받았어요.",
-    "correct": false,
-    "revision": "내일 회의에서 들을 발표 자료를 미리 받았어요.",
-    "note": "‘듣다’에 ‘-을’을 붙이면 ‘들을’이 돼요."
-  },
-  {
-    "sentence": "지금은 쉬는 시간은데 잠깐 밖에 나갔다 와도 돼요?",
-    "correct": false,
-    "revision": "지금은 쉬는 시간인데 잠깐 밖에 나갔다 와도 돼요?",
-    "note": "‘쉬는 시간’은 명사구이므로 뒤에 ‘-인데’를 붙여요."
-  },
-  {
-    "sentence": "퇴근길에 비가 오는데 우산이 없어서 편의점에 들렀어요.",
-    "correct": true,
-    "revision": null,
-    "note": "동사 ‘오다’ 뒤에 ‘-는데’를 붙여 앞 상황을 설명해요."
-  },
-  {
-    "sentence": "주말에 이틀 동안 휴대폰을 끄고 지냈어요.",
-    "correct": true,
-    "revision": null,
-    "note": "‘이틀 동안’은 휴대폰을 끄고 지낸 기간을 나타내요."
-  },
-  {
-    "sentence": "직접 만든 가방인데 생각보다 물건이 많이 들어가요.",
-    "correct": true,
-    "revision": null,
-    "note": "‘가방’에 ‘-인데’를 붙여 가방을 먼저 소개해요."
-  },
-  {
-    "sentence": "새 운동화를 신고 집 앞 공원을 한 바퀴 걷어 봤어요.",
-    "correct": false,
-    "revision": "새 운동화를 신고 집 앞 공원을 한 바퀴 걸어 봤어요.",
-    "note": "발로 이동한다는 뜻의 ‘걷다’는 ‘걸어 보다’로 활용해요."
-  },
-  {
-    "sentence": "이 옷이 마음에 드는데 소매가 조금 짧아요.",
-    "correct": true,
-    "revision": null,
-    "note": "‘마음에 들다’에 ‘-는데’를 붙이면 ‘마음에 드는데’가 돼요."
-  },
-  {
-    "sentence": "이번 주말에 만들을 케이크 재료를 장바구니에 담았어요.",
-    "correct": false,
-    "revision": "이번 주말에 만들 케이크 재료를 장바구니에 담았어요.",
-    "note": "‘만들다’처럼 어간이 ㄹ로 끝나면 ‘만들 케이크’라고 해요."
-  },
-  {
-    "sentence": "유학을 준비하면서 셋 달 동안 한국어를 공부했어요.",
-    "correct": false,
-    "revision": "유학을 준비하면서 세 달 동안 한국어를 공부했어요.",
+    "revision": "저는 부산에서 세 달 동안 한국어를 공부했어요.",
     "note": "‘달’ 앞에서는 ‘셋’ 대신 ‘세’를 써요."
   },
   {
-    "sentence": "이제 막 한국에 도착한 학생이는데 기숙사까지 어떻게 가요?",
+    "sentence": "오늘은 제 생일이는데 같이 저녁 먹을까요?",
     "correct": false,
-    "revision": "이제 막 한국에 도착한 학생인데 기숙사까지 어떻게 가요?",
-    "note": "명사 ‘학생’ 뒤에 ‘-인데’를 붙여 ‘학생인데’라고 해요."
+    "revision": "오늘은 제 생일인데 같이 저녁 먹을까요?",
+    "note": "‘생일’에 ‘-인데’를 붙여 ‘생일인데’라고 해요."
   },
   {
-    "sentence": "다음 주부터 함께 살 친구와 어제 처음 만났어요.",
+    "sentence": "날씨가 좋은데 같이 등산할까요?",
     "correct": true,
     "revision": null,
-    "note": "함께 사는 일이 앞으로 시작되므로 ‘살 친구’라고 해요."
+    "note": "‘날씨가 좋다’는 제안을 하기 전에 상황을 알려 줘요."
   },
   {
-    "sentence": "창가 자리가 넓는데 그쪽으로 옮겨도 될까요?",
-    "correct": false,
-    "revision": "창가 자리가 넓은데 그쪽으로 옮겨도 될까요?",
-    "note": "형용사 ‘넓다’에 받침이 있으므로 ‘넓은데’라고 해요."
-  },
-  {
-    "sentence": "전에 면접에서 받은 질문에 친구와 함께 대답해 봤어요.",
+    "sentence": "주말에 볼 영화가 있어요?",
     "correct": true,
     "revision": null,
-    "note": "‘대답하다’는 ‘대답해 보다’로 활용해요."
+    "note": "주말에 볼 계획이 있는 영화를 물어요."
+  },
+  {
+    "sentence": "사흘 동안 제주도를 여행했어요.",
+    "correct": true,
+    "revision": null,
+    "note": "‘사흘 동안’은 여행한 기간이에요. 사흘은 3일이에요."
+  },
+  {
+    "sentence": "친구와 이 노래를 같이 듣어 봤어요.",
+    "correct": false,
+    "revision": "친구와 이 노래를 같이 들어 봤어요.",
+    "note": "‘듣다’는 ‘들어 보다’로 바뀌어요."
+  },
+  {
+    "sentence": "시간이 없은데 내일 만날까요?",
+    "correct": false,
+    "revision": "시간이 없는데 내일 만날까요?",
+    "note": "‘없다’ 뒤에는 ‘-는데’를 써요."
+  },
+  {
+    "sentence": "내일 만들을 요리가 뭐예요?",
+    "correct": false,
+    "revision": "내일 만들 요리가 뭐예요?",
+    "note": "‘만들다’에 ‘-(으)ㄹ’을 붙이면 ‘만들 요리’예요."
+  },
+  {
+    "sentence": "여기는 미술관인데 사진을 찍어도 돼요?",
+    "correct": true,
+    "revision": null,
+    "note": "‘미술관인데’로 장소를 먼저 말하고, 그곳에서 사진을 찍어도 되는지 물어요."
   }
 ];
 (function(){
@@ -127,7 +89,7 @@
  let index=0,answers=[];
  function draw(focus=true){
   const q=questions[index];
-  card.innerHTML=`<div class="meta"><span>문장이 맞으면 O, 틀리면 X</span><span>${index+1} / 20</span></div><progress value="${index}" max="20" aria-label="완료한 문제 수"></progress><h2 tabindex="-1">${q.sentence}</h2><div class="options ox"><button class="choice" type="button" aria-label="O, 맞아요">O <small>맞아요</small></button><button class="choice" type="button" aria-label="X, 틀려요">X <small>틀려요</small></button></div><div class="feedback" role="status"></div><button class="action" hidden>${index===19?"결과 보기":"다음 문제"}</button>`;
+  card.innerHTML=`<div class="meta"><span>문장이 맞으면 O, 틀리면 X</span><span>${index+1} / 10</span></div><progress value="${index}" max="10" aria-label="완료한 문제 수"></progress><h2 tabindex="-1">${q.sentence}</h2><div class="options ox"><button class="choice" type="button" aria-label="O, 맞아요">O <small>맞아요</small></button><button class="choice" type="button" aria-label="X, 틀려요">X <small>틀려요</small></button></div><div class="feedback" role="status"></div><button class="action" hidden>${index===9?"결과 보기":"다음 문제"}</button>`;
   const buttons=[...card.querySelectorAll(".choice")], next=card.querySelector(".action");
   buttons.forEach((button,i)=>{button.onclick=()=>{
    if(answers.length!==index)return;
@@ -145,7 +107,7 @@
  function results(){
   const missed=questions.flatMap((q,i)=>q.correct===answers[i]?[]:[`<li><strong>${i+1}번 · ${q.sentence}</strong><br>정답 ${q.correct?"O":"X"}${q.revision?` · ${q.revision}`:""}<br>${q.note}</li>`]);
   const score=questions.length-missed.length;
-  card.innerHTML=`<h2 tabindex="-1">퀴즈 결과</h2><div class="score">${score*5}점</div><p>20문제 중 ${score}문제를 맞혔어요.</p>${missed.length?`<details open><summary>틀린 문제 ${missed.length}개 복습하기</summary><ol>${missed.join("")}</ol></details>`:"<p>모든 문제를 맞혔어요!</p>"}<button class="action">다시 풀기</button>`;
+  card.innerHTML=`<h2 tabindex="-1">퀴즈 결과</h2><div class="score">${score*10}점</div><p>10문제 중 ${score}문제를 맞혔어요.</p>${missed.length?`<details open><summary>틀린 문제 ${missed.length}개 복습하기</summary><ol>${missed.join("")}</ol></details>`:"<p>모든 문제를 맞혔어요!</p>"}<button class="action">다시 풀기</button>`;
   card.querySelector(".action").onclick=()=>{index=0;answers=[];draw();};
   card.querySelector("h2").focus();
  }
