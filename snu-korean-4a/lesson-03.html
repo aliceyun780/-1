@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4A · 3과 스포츠의 세계</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} span[lang=vi]{display:block;color:#684355}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4A · 3과</p><h1>스포츠의 세계 복습 퀴즈</h1><p lang="vi">Ôn tập Bài 3 · 20 câu từ vựng · 10 câu ngữ pháp</p></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="vi">Vui lòng bật JavaScript để làm bài.</span></noscript>
+<form id="quiz"><div id="questions"></div><button id="grade">채점하기 · Chấm điểm</button><button type="button" id="retry" hidden>다시 풀기 · Làm lại</button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4A 본교재 및 단어장 3과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to score","vi":"ghi điểm","options":["반칙을 하다","연장전을 하다","상대편","득점을 하다"],"answer":3,"note":"득점을 하다 = to score / ghi điểm"},{"prompt":"to have a game reach its conclusion","vi":"phân thắng bại","options":["연장전을 하다","역전패하다","전반전","승부가 나다"],"answer":3,"note":"승부가 나다 = to have a game reach its conclusion / phân thắng bại"},{"prompt":"to have a strong desire to win","vi":"rất muốn giành chiến thắng","options":["결승전에 진출하다","연장전을 하다","부상을 당하다","승부욕이 강하다"],"answer":3,"note":"승부욕이 강하다 = to have a strong desire to win / rất muốn giành chiến thắng"},{"prompt":"to go into overtime","vi":"thi đấu hiệp phụ","options":["연장전을 하다","역전패하다","승부욕이 강하다","퇴장을 당하다"],"answer":0,"note":"연장전을 하다 = to go into overtime / thi đấu hiệp phụ"},{"prompt":"to advance to the finals","vi":"tiến vào vòng chung kết","options":["정정당당하다","아슬아슬하다","결승전에 진출하다","상대편"],"answer":2,"note":"결승전에 진출하다 = to advance to the finals / tiến vào vòng chung kết"},{"prompt":"to be neck-and-neck/ evenly matched in skill","vi":"ngang tài ngang sức","options":["퇴장을 당하다","흥미진진하다","막상막하이다","정정당당하다"],"answer":2,"note":"막상막하이다 = to be neck-and-neck/ evenly matched in skill / ngang tài ngang sức"},{"prompt":"to be fair (and square)","vi":"đường đường chính chính","options":["정정당당하다","결승전에 진출하다","승부욕이 강하다","반칙을 하다"],"answer":0,"note":"정정당당하다 = to be fair (and square) / đường đường chính chính"},{"prompt":"to be full of confidence","vi":"đầy tự tin","options":["연장전을 하다","자신만만하다","후반전","결승전에 진출하다"],"answer":1,"note":"자신만만하다 = to be full of confidence / đầy tự tin"},{"prompt":"to be a close call/ on the edge","vi":"sát nút, nghẹt thở","options":["아슬아슬하다","반칙을 하다","막상막하이다","역전패하다"],"answer":0,"note":"아슬아슬하다 = to be a close call/ on the edge / sát nút, nghẹt thở"},{"prompt":"to be exciting","vi":"đầy hứng thú","options":["연장전을 하다","정정당당하다","결승전에 진출하다","흥미진진하다"],"answer":3,"note":"흥미진진하다 = to be exciting / đầy hứng thú"},{"prompt":"to follow the rules","vi":"tuân thủ luật","options":["흥미진진하다","규칙을 지키다","승부가 나다","퇴장을 당하다"],"answer":1,"note":"규칙을 지키다 = to follow the rules / tuân thủ luật"},{"prompt":"to (commit a) foul","vi":"chơi gian, phạm luật","options":["정정당당하다","연장전을 하다","반칙을 하다","승부가 나다"],"answer":2,"note":"반칙을 하다 = to (commit a) foul / chơi gian, phạm luật"},{"prompt":"to receive a warning","vi":"nhận cảnh cáo","options":["경고를 받다","전반전","역전패하다","승부욕이 강하다"],"answer":0,"note":"경고를 받다 = to receive a warning / nhận cảnh cáo"},{"prompt":"to be kicked out (of a game)","vi":"bị đuổi khỏi sân/cuộc chơi","options":["막상막하이다","경고를 받다","퇴장을 당하다","부상을 당하다"],"answer":2,"note":"퇴장을 당하다 = to be kicked out (of a game) / bị đuổi khỏi sân/cuộc chơi"},{"prompt":"opponent; opposing team; rival","vi":"phía đối phương","options":["정정당당하다","승부욕이 강하다","결승전에 진출하다","상대편"],"answer":3,"note":"상대편 = opponent; opposing team; rival / phía đối phương"},{"prompt":"first half","vi":"hiệp một","options":["규칙을 지키다","전반전","승부욕이 강하다","후반전"],"answer":1,"note":"전반전 = first half / hiệp một"},{"prompt":"second half","vi":"hiệp hai","options":["후반전","자신만만하다","흥미진진하다","전반전"],"answer":0,"note":"후반전 = second half / hiệp hai"},{"prompt":"to be ahead and then lose","vi":"thua ngược dòng","options":["퇴장을 당하다","역전패하다","결승전에 진출하다","규칙을 지키다"],"answer":1,"note":"역전패하다 = to be ahead and then lose / thua ngược dòng"},{"prompt":"to tie/come out even","vi":"hòa, đều","options":["반칙을 하다","비기다","막상막하이다","흥미진진하다"],"answer":1,"note":"비기다 = to tie/come out even / hòa, đều"},{"prompt":"to suffer an injury","vi":"bị chấn thương","options":["연장전을 하다","정정당당하다","부상을 당하다","아슬아슬하다"],"answer":2,"note":"부상을 당하다 = to suffer an injury / bị chấn thương"},{"prompt":"두 팀의 점수 차가 너무 커서 더 해 보나 마나 결과는 뻔해요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-나 마나’는 행동을 해도 결과가 달라지지 않을 때 써요."},{"prompt":"그 선수의 이름은 물을 마나 다들 알 거예요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"‘묻다’에 이 표현을 붙이면 ‘물으나 마나’예요."},{"prompt":"주전 선수가 다치는 바람에 팀 구성이 바뀌었어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-는 바람에’는 뜻밖의 일 때문에 생긴 결과를 설명해요."},{"prompt":"비가 갑자기 왔는 바람에 경기가 취소됐어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"이미 끝난 일에도 이 표현은 ‘오는 바람에’처럼 ‘-는’을 써요."},{"prompt":"씨름이라는 전통 경기를 처음 봤어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"명사 뒤의 ‘(이)라는’은 이름을 소개해요."},{"prompt":"인원이 적은 풋살이라는 운동을 배웠어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"받침이 있는 ‘풋살’에는 ‘이라는’을 붙여요."},{"prompt":"유도이라는 종목에도 관심이 있어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"받침이 없는 ‘유도’ 뒤에는 ‘라는’을 써요."},{"prompt":"지난 시즌에 비해 올해는 실점이 줄었어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-에 비해’는 ‘지난 시즌’을 비교의 기준으로 삼아요."},{"prompt":"작년과 비해서 올해 관중이 늘었어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"이 표현의 비교 기준에는 ‘작년에 비해서’처럼 ‘에’를 써요."},{"prompt":"표를 한 장도 안 가져오는 바람에 모두 입장하지 못했어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘안 가져오는 바람에’가 입장하지 못한 원인을 나타내요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  questions.forEach((question, index) => {
+    if (index === 0 || index === 20) {
+      container.append(el('h2', index ? '문법 OX · Ngữ pháp đúng/sai' : '어휘 · Từ vựng'));
+      const instruction = index
+        ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+        : '영어와 베트남어 뜻에 맞는 한국어를 고르세요.';
+      const translation = index
+        ? 'Chọn O nếu câu hoặc nhận định đúng, chọn X nếu sai.'
+        : 'Chọn từ hoặc cụm từ tiếng Hàn phù hợp với nghĩa đã cho.';
+      const paragraph = el('p', instruction);
+      paragraph.append(el('span', translation, 'vi'));
+      container.append(paragraph);
+    }
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.prompt, question.vi ? 'en' : 'ko');
+    if (question.vi) prompt.append(el('span', question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      if (index >= 20) labelText.append(el('span', option ? 'Sai' : 'Đúng', 'vi'));
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert('모든 문항에 답해 주세요. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let vocab = 0;
+  let grammar = 0;
+  questions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct && index < 20) vocab++;
+    if (correct && index >= 20) grammar++;
+    const note = el('p', (correct ? '정답 · Đúng' : '오답 · Sai') + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  result.textContent = '총점 · Tổng điểm ' + (vocab + grammar) + '/30 · 어휘 ' + vocab + '/20 · 문법 ' + grammar + '/10';
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+render();
+</script>
+</body>
+</html>

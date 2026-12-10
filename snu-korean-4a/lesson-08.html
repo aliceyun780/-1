@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4A · 8과 흥미로운 세상</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} span[lang=vi]{display:block;color:#684355}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4A · 8과</p><h1>흥미로운 세상 복습 퀴즈</h1><p lang="vi">Ôn tập Bài 8 · 20 câu từ vựng · 10 câu ngữ pháp</p></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="vi">Vui lòng bật JavaScript để làm bài.</span></noscript>
+<form id="quiz"><div id="questions"></div><button id="grade">채점하기 · Chấm điểm</button><button type="button" id="retry" hidden>다시 풀기 · Làm lại</button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4A 본교재 및 단어장 8과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to be representative","vi":"mang tính đại diện","options":["공통점이 있다","대표적이다","흥미롭다","흔하다"],"answer":1,"note":"대표적이다 = to be representative / mang tính đại diện"},{"prompt":"to have a common point","vi":"có điểm tương đồng","options":["수상 시장","공통점이 있다","나라별","흔하다"],"answer":1,"note":"공통점이 있다 = to have a common point / có điểm tương đồng"},{"prompt":"to have a difference","vi":"có sự khác biệt","options":["두리안","흔하다","차이가 있다","단순하다"],"answer":2,"note":"차이가 있다 = to have a difference / có sự khác biệt"},{"prompt":"to follow tradition","vi":"gìn giữ truyền thống","options":["차이가 있다","직업별","단순하다","전통을 지키다"],"answer":3,"note":"전통을 지키다 = to follow tradition / gìn giữ truyền thống"},{"prompt":"to be influenced by","vi":"bị ảnh hưởng","options":["차이가 있다","나이별","영향을 받다","찻잔"],"answer":2,"note":"영향을 받다 = to be influenced by / bị ảnh hưởng"},{"prompt":"to be unique","vi":"độc đáo","options":["독특하다","트렁크","수상 시장","차이가 있다"],"answer":0,"note":"독특하다 = to be unique / độc đáo"},{"prompt":"to be interesting","vi":"thú vị","options":["분야별","트렁크","흥미롭다","찻잔"],"answer":2,"note":"흥미롭다 = to be interesting / thú vị"},{"prompt":"to be simple","vi":"đơn giản","options":["전통을 지키다","평범하다","차이가 있다","단순하다"],"answer":3,"note":"단순하다 = to be simple / đơn giản"},{"prompt":"to be average/normal","vi":"bình thường","options":["독특하다","차이가 있다","나이별","평범하다"],"answer":3,"note":"평범하다 = to be average/normal / bình thường"},{"prompt":"to be common","vi":"phổ biến","options":["전통을 지키다","공통점이 있다","흔하다","트렁크"],"answer":2,"note":"흔하다 = to be common / phổ biến"},{"prompt":"by profession/job","vi":"theo nghề nghiệp","options":["두리안","영향을 받다","독특하다","직업별"],"answer":3,"note":"직업별 = by profession/job / theo nghề nghiệp"},{"prompt":"by field","vi":"theo lĩnh vực","options":["분야별","벼룩시장","흥미롭다","찻잔"],"answer":0,"note":"분야별 = by field / theo lĩnh vực"},{"prompt":"by region","vi":"theo khu vực","options":["지역별","단순하다","영향을 받다","평범하다"],"answer":0,"note":"지역별 = by region / theo khu vực"},{"prompt":"by age","vi":"theo tuổi","options":["단순하다","나이별","대표적이다","지역별"],"answer":1,"note":"나이별 = by age / theo tuổi"},{"prompt":"by country/nation","vi":"theo quốc gia","options":["분야별","나라별","영향을 받다","흥미롭다"],"answer":1,"note":"나라별 = by country/nation / theo quốc gia"},{"prompt":"teacup","vi":"cốc trà","options":["분야별","나이별","독특하다","찻잔"],"answer":3,"note":"찻잔 = teacup / cốc trà"},{"prompt":"flea market","vi":"chợ trời","options":["차이가 있다","나이별","벼룩시장","지역별"],"answer":2,"note":"벼룩시장 = flea market / chợ trời"},{"prompt":"trunk","vi":"cốp xe, thùng xe","options":["트렁크","차이가 있다","벼룩시장","두리안"],"answer":0,"note":"트렁크 = trunk / cốp xe, thùng xe"},{"prompt":"durian","vi":"sầu riêng","options":["수상 시장","두리안","나라별","흥미롭다"],"answer":1,"note":"두리안 = durian / sầu riêng"},{"prompt":"floating market","vi":"chợ nổi","options":["수상 시장","흔하다","벼룩시장","평범하다"],"answer":0,"note":"수상 시장 = floating market / chợ nổi"},{"prompt":"시장에서 천을 사다가 가방을 만들었어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-아다가’는 먼저 얻은 것을 가져와 다음 행동에 쓰는 상황을 나타내요."},{"prompt":"도서관에서 책을 빌리고다가 집에서 읽었어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"‘빌리다’에는 ‘빌려다가’를 써요."},{"prompt":"이 마을에서는 사투리가 독특하다는 이야기를 자주 들어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"형용사 뒤의 ‘-다는’이 ‘이야기’의 내용을 전달해요."},{"prompt":"이곳에서는 사람들이 전통을 지키다다는 설명을 들었어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"동사 ‘지키다’는 ‘지킨다는 설명’으로 써요."},{"prompt":"서울을 비롯해서 여러 도시가 행사에 참여했어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-을 비롯해서’는 대표적인 예인 서울을 먼저 제시해요."},{"prompt":"제주도 비롯한 여러 지역을 조사했어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"‘비롯한’ 앞의 대상에는 ‘제주도를’처럼 목적격 조사를 써요."},{"prompt":"이 시장은 규모가 크며 계절마다 행사가 열립니다.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-(으)며’는 글이나 설명에서 두 사실을 이어 줘요."},{"prompt":"이 마을은 경치가 아름답며 공기가 맑습니다.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"받침 있는 ‘아름답다’에는 ‘아름다우며’를 써요."},{"prompt":"상점에서는 의류를 비롯한 여러 물건을 팝니다.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-를 비롯한’은 뒤에 오는 명사 ‘여러 물건’을 꾸며요."},{"prompt":"그 식당에서 떡을 사다 친구에게 줬어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘사다’는 여기에서 ‘사다가’의 준말로, 사 온 떡을 친구에게 주었다는 뜻이에요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  questions.forEach((question, index) => {
+    if (index === 0 || index === 20) {
+      container.append(el('h2', index ? '문법 OX · Ngữ pháp đúng/sai' : '어휘 · Từ vựng'));
+      const instruction = index
+        ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+        : '영어와 베트남어 뜻에 맞는 한국어를 고르세요.';
+      const translation = index
+        ? 'Chọn O nếu câu hoặc nhận định đúng, chọn X nếu sai.'
+        : 'Chọn từ hoặc cụm từ tiếng Hàn phù hợp với nghĩa đã cho.';
+      const paragraph = el('p', instruction);
+      paragraph.append(el('span', translation, 'vi'));
+      container.append(paragraph);
+    }
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.prompt, question.vi ? 'en' : 'ko');
+    if (question.vi) prompt.append(el('span', question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      if (index >= 20) labelText.append(el('span', option ? 'Sai' : 'Đúng', 'vi'));
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert('모든 문항에 답해 주세요. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let vocab = 0;
+  let grammar = 0;
+  questions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct && index < 20) vocab++;
+    if (correct && index >= 20) grammar++;
+    const note = el('p', (correct ? '정답 · Đúng' : '오답 · Sai') + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  result.textContent = '총점 · Tổng điểm ' + (vocab + grammar) + '/30 · 어휘 ' + vocab + '/20 · 문법 ' + grammar + '/10';
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+render();
+</script>
+</body>
+</html>

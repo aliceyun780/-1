@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4A · 2과 건강한 삶</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} span[lang=vi]{display:block;color:#684355}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4A · 2과</p><h1>건강한 삶 복습 퀴즈</h1><p lang="vi">Ôn tập Bài 2 · 20 câu từ vựng · 10 câu ngữ pháp</p></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="vi">Vui lòng bật JavaScript để làm bài.</span></noscript>
+<form id="quiz"><div id="questions"></div><button id="grade">채점하기 · Chấm điểm</button><button type="button" id="retry" hidden>다시 풀기 · Làm lại</button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4A 본교재 및 단어장 2과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to have dim sight","vi":"mắt bị mờ","options":["붓다","눈이 침침하다","막히다","과소비"],"answer":1,"note":"눈이 침침하다 = to have dim sight / mắt bị mờ"},{"prompt":"to have a stiff neck","vi":"cổ bị cứng","options":["목이 뻣뻣하다","과로","과속","저리다"],"answer":0,"note":"목이 뻣뻣하다 = to have a stiff neck / cổ bị cứng"},{"prompt":"to have an itchy/ scratchy throat","vi":"rát cổ","options":["저리다","목이 따끔거리다","눈이 침침하다","가슴이 답답하다"],"answer":1,"note":"목이 따끔거리다 = to have an itchy/ scratchy throat / rát cổ"},{"prompt":"to feel bloated","vi":"đầy bụng","options":["눈이 침침하다","과소비","속이 거북하다","목이 뻣뻣하다"],"answer":2,"note":"속이 거북하다 = to feel bloated / đầy bụng"},{"prompt":"to feel tightness in the chest","vi":"tức ngực","options":["과식","과속","가슴이 답답하다","무리하다"],"answer":2,"note":"가슴이 답답하다 = to feel tightness in the chest / tức ngực"},{"prompt":"to swell","vi":"sưng, phồng","options":["붓다","목이 따끔거리다","온몸","저리다"],"answer":0,"note":"붓다 = to swell / sưng, phồng"},{"prompt":"to feel a burning sensation (in the stomach)/heartburn","vi":"cồn cào, đau nhói","options":["목이 따끔거리다","쓰리다","무리하다","예방하다"],"answer":1,"note":"쓰리다 = to feel a burning sensation (in the stomach)/heartburn / cồn cào, đau nhói"},{"prompt":"to be blocked/stuffed up","vi":"tắc, bị chặn","options":["눈이 침침하다","붓다","목이 따끔거리다","막히다"],"answer":3,"note":"막히다 = to be blocked/stuffed up / tắc, bị chặn"},{"prompt":"to be itchy","vi":"ngứa","options":["목이 뻣뻣하다","눈이 침침하다","치료하다","가렵다"],"answer":3,"note":"가렵다 = to be itchy / ngứa"},{"prompt":"to (have a body part) fall asleep/feel numb","vi":"tê, tê buốt","options":["예방하다","과식","과속","저리다"],"answer":3,"note":"저리다 = to (have a body part) fall asleep/feel numb / tê, tê buốt"},{"prompt":"overwork","vi":"sự làm việc quá mức","options":["쓰리다","과소비","목이 따끔거리다","과로"],"answer":3,"note":"과로 = overwork / sự làm việc quá mức"},{"prompt":"overeating","vi":"việc ăn quá nhiều","options":["과소비","과식","속이 거북하다","저리다"],"answer":1,"note":"과식 = overeating / việc ăn quá nhiều"},{"prompt":"excessive drinking","vi":"uống quá nhiều rượu bia","options":["과음","치료하다","허리를 펴다","과속"],"answer":0,"note":"과음 = excessive drinking / uống quá nhiều rượu bia"},{"prompt":"speeding","vi":"chạy quá tốc độ","options":["막히다","붓다","목이 뻣뻣하다","과속"],"answer":3,"note":"과속 = speeding / chạy quá tốc độ"},{"prompt":"over consumption; overspending","vi":"việc tiêu xài quá mức","options":["과식","과음","과소비","저리다"],"answer":2,"note":"과소비 = over consumption; overspending / việc tiêu xài quá mức"},{"prompt":"to straighten one's back","vi":"duỗi, ưỡn thẳng lưng","options":["과소비","과음","허리를 펴다","목이 뻣뻣하다"],"answer":2,"note":"허리를 펴다 = to straighten one's back / duỗi, ưỡn thẳng lưng"},{"prompt":"to be excessive","vi":"quá sức","options":["허리를 펴다","가렵다","무리하다","저리다"],"answer":2,"note":"무리하다 = to be excessive / quá sức"},{"prompt":"whole body","vi":"toàn bộ cơ thể, khắp người","options":["온몸","과속","눈이 침침하다","가슴이 답답하다"],"answer":0,"note":"온몸 = whole body / toàn bộ cơ thể, khắp người"},{"prompt":"to prevent","vi":"dự phòng, phòng ngừa","options":["쓰리다","예방하다","과소비","치료하다"],"answer":1,"note":"예방하다 = to prevent / dự phòng, phòng ngừa"},{"prompt":"to cure","vi":"trị liệu, điều trị","options":["치료하다","쓰리다","과속","목이 따끔거리다"],"answer":0,"note":"치료하다 = to cure / trị liệu, điều trị"},{"prompt":"어찌나 목이 따끔거리는지 밤에 잠을 못 잤어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘어찌나 -는지’는 증상의 정도가 매우 심했음을 강조해요."},{"prompt":"얼마나 피곤하는지 소파에서 바로 잠들었어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"형용사 ‘피곤하다’는 ‘피곤한지’로 활용해요."},{"prompt":"일어서기 힘들 정도로 허리가 아팠어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-을 정도로’는 통증이 어느 정도였는지를 보여 줘요."},{"prompt":"목이 잠겨 말을 하기 어려울는 정도였어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"이 정도 표현에는 ‘말을 하기 어려울 정도였어요’를 써요."},{"prompt":"이렇게 계속 밤을 새우다가는 몸이 더 나빠질 거예요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-다가는’은 행동을 지속하면 좋지 않은 결과가 생길 수 있음을 경고해요."},{"prompt":"지금처럼 자주 과식하다는가는 속이 더 불편해질 거예요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"이 경고 표현은 동사 어간에 붙여 ‘과식하다가는’으로 써요."},{"prompt":"이 운동은 따라 하기 쉬울 뿐만 아니라 집에서도 할 수 있어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"‘-을 뿐만 아니라’는 앞의 사실에 다른 사실을 더해요."},{"prompt":"감기뿐만 아니라 알레르기도 코막힘의 원인이 될 수 있어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"명사에는 ‘감기뿐만 아니라’처럼 ‘뿐’을 붙여요."},{"prompt":"그 상담은 친절하다 뿐만 아니라 설명도 자세했어요.","options":["O (맞아요)","X (틀려요)"],"answer":1,"note":"형용사 ‘친절하다’는 ‘친절할 뿐만 아니라’로 활용해요."},{"prompt":"어찌나 눈이 침침한지 글씨가 잘 안 보였어요.","options":["O (맞아요)","X (틀려요)"],"answer":0,"note":"형용사 ‘침침하다’는 ‘어찌나 침침한지’로 쓸 수 있어요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  questions.forEach((question, index) => {
+    if (index === 0 || index === 20) {
+      container.append(el('h2', index ? '문법 OX · Ngữ pháp đúng/sai' : '어휘 · Từ vựng'));
+      const instruction = index
+        ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+        : '영어와 베트남어 뜻에 맞는 한국어를 고르세요.';
+      const translation = index
+        ? 'Chọn O nếu câu hoặc nhận định đúng, chọn X nếu sai.'
+        : 'Chọn từ hoặc cụm từ tiếng Hàn phù hợp với nghĩa đã cho.';
+      const paragraph = el('p', instruction);
+      paragraph.append(el('span', translation, 'vi'));
+      container.append(paragraph);
+    }
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.prompt, question.vi ? 'en' : 'ko');
+    if (question.vi) prompt.append(el('span', question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      if (index >= 20) labelText.append(el('span', option ? 'Sai' : 'Đúng', 'vi'));
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert('모든 문항에 답해 주세요. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let vocab = 0;
+  let grammar = 0;
+  questions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct && index < 20) vocab++;
+    if (correct && index >= 20) grammar++;
+    const note = el('p', (correct ? '정답 · Đúng' : '오답 · Sai') + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  result.textContent = '총점 · Tổng điểm ' + (vocab + grammar) + '/30 · 어휘 ' + vocab + '/20 · 문법 ' + grammar + '/10';
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+render();
+</script>
+</body>
+</html>
