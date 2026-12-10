@@ -6,21 +6,21 @@
 <title>서울대 한국어 4A · 3과 스포츠의 세계</title>
 <style>
 :root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} span[lang=vi]{display:block;color:#684355}
-#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#modes button span{font-size:15px;font-weight:400}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<header><p>서울대 한국어 4A · 3과</p><h1>스포츠의 세계 복습 퀴즈</h1><p lang="vi">Ôn tập Bài 3 · 20 câu từ vựng · 10 câu ngữ pháp</p></header>
-<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="vi">Vui lòng bật JavaScript để làm bài.</span></noscript>
+<header><p>서울대 한국어 4A · 3과</p><h1>스포츠의 세계</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
 <section id="modes" aria-labelledby="mode-heading" hidden>
-<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요? <span lang="vi">Bạn muốn ôn phần nào?</span></h2>
-<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제<span lang="vi">Từ vựng · English · Tiếng Việt → 한국어</span></button>
-<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제<span lang="vi">Ngữ pháp · Đúng / Sai</span></button>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
 <p id="mode-scores" hidden></p>
 </section>
-<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기 · Chọn bài khác</button><div id="questions"></div><button id="grade">채점하기 · Chấm điểm</button><button type="button" id="retry" hidden>다시 풀기 · Làm lại</button></form>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
 <div id="result" role="status" tabindex="-1" hidden></div>
 <footer>출제 범위 · 서울대 한국어 4A 본교재 및 단어장 3과</footer>
 </main>
@@ -46,27 +46,35 @@ function el(tag, text, lang) {
   if (lang) node.lang = lang;
   return node;
 }
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
 function render() {
   container.replaceChildren();
   fields = [];
   graded = false;
   grade.hidden = false;
   retry.hidden = result.hidden = true;
-  const heading = el('h2', grammarMode ? '문법 OX · Ngữ pháp đúng/sai' : '어휘 · Từ vựng');
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
   heading.tabIndex = -1;
   container.append(heading);
   const instruction = el('p', grammarMode
     ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
-    : '영어와 베트남어 뜻에 맞는 한국어를 고르세요.');
-  instruction.append(el('span', grammarMode
-    ? 'Chọn O nếu câu hoặc nhận định đúng, chọn X nếu sai.'
-    : 'Chọn từ hoặc cụm từ tiếng Hàn phù hợp với nghĩa đã cho.', 'vi'));
+    : '뜻에 맞는 한국어를 고르세요.');
+  instruction.append(translation(grammarMode
+    ? 'Choose O if the sentence or statement is correct, and X if it is incorrect.'
+    : 'Choose the Korean word or phrase that matches the meaning.', 'en'));
+  if (grammarMode) {
+    instruction.append(translation('Chọn O nếu câu hoặc nhận định đúng, chọn X nếu sai.', 'vi'));
+  }
   container.append(instruction);
   activeQuestions.forEach((question, index) => {
     const field = el('fieldset');
     field.append(el('legend', '문제 ' + (index + 1)));
-    const prompt = el('p', question.prompt, question.vi ? 'en' : 'ko');
-    if (question.vi) prompt.append(el('span', question.vi, 'vi'));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
     field.append(prompt);
     question.options.forEach((choice, option) => {
       const label = el('label');
@@ -75,7 +83,10 @@ function render() {
       input.name = 'q' + index;
       input.value = option;
       const labelText = el('span', choice);
-      if (grammarMode) labelText.append(el('span', option ? 'Sai' : 'Đúng', 'vi'));
+      if (grammarMode) labelText.append(
+        translation(option ? 'Incorrect' : 'Correct', 'en'),
+        translation(option ? 'Sai' : 'Đúng', 'vi')
+      );
       label.append(input, labelText);
       field.append(label);
     });
@@ -92,7 +103,7 @@ form.addEventListener('submit', event => {
   result.hidden = false;
   if (missing >= 0) {
     fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
-    alert('모든 문항에 답해 주세요. / Vui lòng trả lời tất cả các câu hỏi.');
+    alert('모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
     fields[missing].querySelector('input').focus();
     result.hidden = true;
     return;
@@ -101,14 +112,14 @@ form.addEventListener('submit', event => {
   activeQuestions.forEach((question, index) => {
     const correct = Number(selections[index].value) === question.answer;
     if (correct) score++;
-    const note = el('p', (correct ? '정답 · Đúng' : '오답 · Sai') + ' — ' +
+    const note = el('p', (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai') + ' — ' +
       question.options[question.answer] + ' · ' + question.note);
     note.className = correct ? 'feedback' : 'feedback wrong';
     fields[index].append(note);
     fields[index].disabled = true;
   });
   scores[grammarMode ? 'grammar' : 'vocab'] = score;
-  result.textContent = '점수 · Điểm ' + score + '/' + activeQuestions.length;
+  result.textContent = '점수 · Score · Điểm ' + score + '/' + activeQuestions.length;
   grade.hidden = true;
   retry.hidden = false;
   graded = true;
@@ -132,7 +143,7 @@ document.querySelector('#back').addEventListener('click', () => {
   form.hidden = result.hidden = true;
   menu.hidden = false;
   modeScores.hidden = !Object.keys(scores).length;
-  modeScores.textContent = '어휘 · Từ vựng ' + (scores.vocab ?? '–') + '/20　문법 · Ngữ pháp ' + (scores.grammar ?? '–') + '/10';
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
   menuHeading.focus();
 });
 menu.hidden = false;
