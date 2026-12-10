@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 2B · 11과 운동을 좀 해 보는 게 어때요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 2B · 11과</p><h1>운동을 좀 해 보는 게 어때요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 2B 본교재 및 단어장 11과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to not feel well in one's stomach","vi":"Bụng đang không tốt","options":["멀미를 하다","감기약","이비인후과","속이 안 좋다"],"answer":3,"note":"속이 안 좋다 = to not feel well in one's stomach / Bụng đang không tốt"},{"prompt":"to have aches and pains due to the flu or fatigue","vi":"ốm","options":["입맛이 없다","안과","몸살이 나다","내과"],"answer":2,"note":"몸살이 나다 = to have aches and pains due to the flu or fatigue / ốm"},{"prompt":"to hurt one's leg","vi":"bị đau ở chân, bị thương ở chân","options":["어지럽다","다리를 다치다","입맛이 없다","이비인후과"],"answer":1,"note":"다리를 다치다 = to hurt one's leg / bị đau ở chân, bị thương ở chân"},{"prompt":"to have indigestion","vi":"khó tiêu, đầy bụng","options":["속이 안 좋다","치과","다리를 다치다","소화가 안 되다"],"answer":3,"note":"소화가 안 되다 = to have indigestion / khó tiêu, đầy bụng"},{"prompt":"to vomit","vi":"nôn, ói","options":["토하다","정형외과","내과","두통약"],"answer":0,"note":"토하다 = to vomit / nôn, ói"},{"prompt":"to be dizzy","vi":"chóng mặt, đầu óc quay cuồng thtiik","options":["어지럽다","소화가 안 되다","입맛이 없다","멀미를 하다"],"answer":0,"note":"어지럽다 = to be dizzy / chóng mặt, đầu óc quay cuồng thtiik"},{"prompt":"to get motion sickness","vi":"bị say tàu xe","options":["토하다","파스","멀미를 하다","이비인후과"],"answer":2,"note":"멀미를 하다 = to get motion sickness / bị say tàu xe"},{"prompt":"to have one's face break out","vi":"mọc mụn trên mặt","options":["피부과","치과","얼굴에 뭐가 나다","속이 안 좋다"],"answer":2,"note":"얼굴에 뭐가 나다 = to have one's face break out / mọc mụn trên mặt"},{"prompt":"to have no appetite","vi":"không có khẩu vị","options":["내과","얼굴에 뭐가 나다","소화가 안 되다","입맛이 없다"],"answer":3,"note":"입맛이 없다 = to have no appetite / không có khẩu vị"},{"prompt":"to feel feeble/down","vi":"không có sức","options":["두통약","이비인후과","기운이 없다","멀미를 하다"],"answer":2,"note":"기운이 없다 = to feel feeble/down / không có sức"},{"prompt":"internal medicine","vi":"khoa nội, bệnh viện nội khoa","options":["치과","내과","파스","멀미를 하다"],"answer":1,"note":"내과 = internal medicine / khoa nội, bệnh viện nội khoa"},{"prompt":"ophthalmology department","vi":"khoa mắt","options":["이비인후과","감기약","안과","소화가 안 되다"],"answer":2,"note":"안과 = ophthalmology department / khoa mắt"},{"prompt":"dental clinic","vi":"phòng khám nha khoa","options":["소화가 안 되다","치과","입맛이 없다","멀미를 하다"],"answer":1,"note":"치과 = dental clinic / phòng khám nha khoa"},{"prompt":"dermatology department","vi":"khoa da liễu","options":["기운이 없다","피부과","안과","파스"],"answer":1,"note":"피부과 = dermatology department / khoa da liễu"},{"prompt":"orthopedics","vi":"khoa ngoại chỉnh hình, bệnh viện chấn thương chỉnh hình","options":["정형외과","안과","감기약","얼굴에 뭐가 나다"],"answer":0,"note":"정형외과 = orthopedics / khoa ngoại chỉnh hình, bệnh viện chấn thương chỉnh hình"},{"prompt":"ear-nose-and-throat department","vi":"khoa tai mũi họng, bệnh viện tai mũi họng","options":["멀미를 하다","이비인후과","어지럽다","내과"],"answer":1,"note":"이비인후과 = ear-nose-and-throat department / khoa tai mũi họng, bệnh viện tai mũi họng"},{"prompt":"cold medicine","vi":"thuốc cảm","options":["감기약","속이 안 좋다","치과","안과"],"answer":0,"note":"감기약 = cold medicine / thuốc cảm"},{"prompt":"headache pill","vi":"thuốc đau đầu","options":["토하다","몸살이 나다","소화가 안 되다","두통약"],"answer":3,"note":"두통약 = headache pill / thuốc đau đầu"},{"prompt":"digestive medicine","vi":"thuốc tiêu hóa","options":["안과","소화가 안 되다","정형외과","소화제"],"answer":3,"note":"소화제 = digestive medicine / thuốc tiêu hóa"},{"prompt":"pain relief patch","vi":"cao dán","options":["파스","다리를 다치다","소화가 안 되다","토하다"],"answer":0,"note":"파스 = pain relief patch / cao dán"},{"prompt":"감기가 다 나아서 학교에 갔어요.","options":["O","X"],"answer":0,"note":"‘낫다’에 모음으로 시작하는 ‘-아서’를 붙이면 ‘나아서’가 돼요."},{"prompt":"감기가 다 낫아서 운동을 다시 시작했어요.","options":["O","X"],"answer":1,"note":"‘낫다’의 ㅅ은 ‘-아서’ 앞에서 빠져요. ‘다 나아서’가 맞아요."},{"prompt":"아침마다 물을 한 잔 마셔요.","options":["O","X"],"answer":0,"note":"‘마다’는 매일의 아침에 같은 일을 반복한다는 뜻이에요."},{"prompt":"다음 주 월요일 한 번만 병원에 가요. 월요일마다 병원에 가는 거예요.","options":["O","X"],"answer":1,"note":"‘월요일마다’는 매주 월요일을 뜻해요. 한 번만 간다면 ‘다음 주 월요일에만 가요’라고 해요."},{"prompt":"요즘 피곤하면 일찍 자는 게 어때요?","options":["O","X"],"answer":0,"note":"‘-는 게 어때요?’로 해 볼 만한 행동을 권해요."},{"prompt":"가: 어제 운동을 했어요? 나: 운동하는 게 어때요? (어제 운동했다고 답한다.)","options":["O","X"],"answer":1,"note":"한 일을 답하려면 ‘네, 어제 운동했어요’라고 해요. ‘운동하는 게 어때요?’는 권하는 말이에요."},{"prompt":"다음 주부터 매일 걷기로 했어요.","options":["O","X"],"answer":0,"note":"‘-기로 했다’는 앞으로 할 일을 결정했다는 뜻이에요."},{"prompt":"가: 앞으로 운동을 할지 아직 못 정했어요. 나: 매일 걷기로 했군요.","options":["O","X"],"answer":1,"note":"‘걷기로 했군요’는 이미 결정했다는 뜻이라 맞지 않아요. ‘아직 결정하지 않았군요’가 자연스러워요."},{"prompt":"형은 주말마다 수영장에 가기로 했어요.","options":["O","X"],"answer":0,"note":"‘주말마다’로 반복 시점을, ‘-기로 했다’로 결정을 표현해요."},{"prompt":"약을 먹으니 몸이 나았어요.","options":["O","X"],"answer":0,"note":"‘낫다’와 ‘-았어요’가 결합해서 ‘나았어요’가 돼요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

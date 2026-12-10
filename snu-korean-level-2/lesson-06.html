@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 2A · 6과 비행기로 보내면 얼마예요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 2A · 6과</p><h1>비행기로 보내면 얼마예요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 2A 본교재 및 단어장 6과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to put on a stamp","vi":"dán tem","options":["우표를 붙이다","신용 카드","환전","현금 인출기"],"answer":0,"note":"우표를 붙이다 = to put on a stamp / dán tem"},{"prompt":"to write an address","vi":"viết địa chỉ","options":["주소를 쓰다","출금","도장","올리다"],"answer":0,"note":"주소를 쓰다 = to write an address / viết địa chỉ"},{"prompt":"to put something in an envelope","vi":"bỏ vào phong bì","options":["들다","송금","봉투에 넣다","환전"],"answer":2,"note":"봉투에 넣다 = to put something in an envelope / bỏ vào phong bì"},{"prompt":"to wrap a package","vi":"đóng gói bưu phẩm","options":["신용 카드","저울","소포를 포장하다","입금"],"answer":2,"note":"소포를 포장하다 = to wrap a package / đóng gói bưu phẩm"},{"prompt":"deposit","vi":"sự nạp tiền","options":["창구","저울","입금","현금 카드"],"answer":2,"note":"입금 = deposit / sự nạp tiền"},{"prompt":"withdrawal","vi":"sự rút tiền","options":["들다","도장","올리다","출금"],"answer":3,"note":"출금 = withdrawal / sự rút tiền"},{"prompt":"currency exchange","vi":"sự đổi tiền","options":["입금","환전","송금","퇴근 시간"],"answer":1,"note":"환전 = currency exchange / sự đổi tiền"},{"prompt":"wire transfer","vi":"sự chuyển tiền","options":["소포를 포장하다","송금","입금","신용 카드"],"answer":1,"note":"송금 = wire transfer / sự chuyển tiền"},{"prompt":"counter","vi":"quầy, quầy giao dịch","options":["신용 카드","소포를 포장하다","퇴근 시간","창구"],"answer":3,"note":"창구 = counter / quầy, quầy giao dịch"},{"prompt":"automated teller machine (ATM); cash machine","vi":"máy rút tiền tự động","options":["현금 인출기","송금","환전","통장"],"answer":0,"note":"현금 인출기 = automated teller machine (ATM); cash machine / máy rút tiền tự động"},{"prompt":"identification card","vi":"chứng minh thư","options":["출금","신분증","저울","소포를 포장하다"],"answer":1,"note":"신분증 = identification card / chứng minh thư"},{"prompt":"(bank) account book","vi":"sổ tài khoản","options":["저울","통장","신분증","입금"],"answer":1,"note":"통장 = (bank) account book / sổ tài khoản"},{"prompt":"stamp","vi":"con dấu","options":["신용 카드","송금","우표를 붙이다","도장"],"answer":3,"note":"도장 = stamp / con dấu"},{"prompt":"debit card","vi":"thẻ rút tiền, thẻ ATM","options":["저울","올리다","환전","현금 카드"],"answer":3,"note":"현금 카드 = debit card / thẻ rút tiền, thẻ ATM"},{"prompt":"credit card","vi":"thẻ tín dụng","options":["환전","신용 카드","통장","소포를 포장하다"],"answer":1,"note":"신용 카드 = credit card / thẻ tín dụng"},{"prompt":"quitting time","vi":"giờ tan tầm","options":["송금","현금 인출기","퇴근 시간","들다"],"answer":2,"note":"퇴근 시간 = quitting time / giờ tan tầm"},{"prompt":"for traffic to be congested","vi":"tắc đường","options":["길이 막히다","출금","주소를 쓰다","봉투에 넣다"],"answer":0,"note":"길이 막히다 = for traffic to be congested / tắc đường"},{"prompt":"scale","vi":"cái cân","options":["봉투에 넣다","출금","신분증","저울"],"answer":3,"note":"저울 = scale / cái cân"},{"prompt":"to put/place on top of","vi":"để lên, đặt lên","options":["창구","현금 카드","올리다","출금"],"answer":2,"note":"올리다 = to put/place on top of / để lên, đặt lên"},{"prompt":"to contain","vi":"chứa","options":["들다","현금 카드","창구","입금"],"answer":0,"note":"들다 = to contain / chứa"},{"prompt":"이 소포를 비행기로 보내 주세요.","options":["O","X"],"answer":0,"note":"‘-로’는 소포를 보내는 수단을 나타내요."},{"prompt":"길을 따라 쭉 가다가 오른쪽으로 가세요. (오른쪽은 이동의 수단이다.)","options":["O","X"],"answer":1,"note":"‘오른쪽으로’는 방향이에요. 수단의 예는 ‘버스로 가세요’예요."},{"prompt":"오늘은 휴일이라서 은행이 문을 닫았어요.","options":["O","X"],"answer":0,"note":"명사 ‘휴일’ 뒤에 ‘이라서’를 붙여 이유를 말해요."},{"prompt":"우체국이 너무 멀이라서 택시를 탔어요.","options":["O","X"],"answer":1,"note":"‘멀다’는 형용사라 ‘멀어서’라고 해요. ‘이라서’는 ‘휴일이라서’처럼 명사에 붙어요."},{"prompt":"이름과 주소를 여기에 쓰면 돼요.","options":["O","X"],"answer":0,"note":"필요한 행동을 ‘-으면 돼요’로 안내해요."},{"prompt":"여기에 이름을 쓰면 돼요. (이름을 쓰면 안 된다는 뜻이다.)","options":["O","X"],"answer":1,"note":"‘쓰면 돼요’는 그렇게 하면 충분하다는 뜻이에요. 쓰기를 금지하면 ‘쓰면 안 돼요’라고 말해요."},{"prompt":"직원이 문을 닫은 것 같아요. 아까 셔터를 내렸어요.","options":["O","X"],"answer":0,"note":"이미 닫은 행동을 추측하므로 ‘닫은 것 같아요’를 써요."},{"prompt":"가: 지금 돈을 바꾸고 있어요? 나: 네, 직원이 돈을 바꾼 것 같아요. (교환이 지금도 진행 중이라는 뜻이다.)","options":["O","X"],"answer":1,"note":"진행 중이라면 ‘돈을 바꾸는 것 같아요’라고 해요. ‘바꾼 것 같아요’는 완료를 추측해요."},{"prompt":"길을 몰라서 우체국에 전화를 했어요.","options":["O","X"],"answer":0,"note":"‘모르다’에 ‘-아서’가 붙으면 ‘몰라서’가 돼요."},{"prompt":"오른쪽 길로 가면 돼요.","options":["O","X"],"answer":0,"note":"‘길로’로 방향을, ‘가면 돼요’로 필요한 행동을 알려 줘요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 2A · 2과 취미가 뭐예요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 2A · 2과</p><h1>취미가 뭐예요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 2A 본교재 및 단어장 2과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to take a photo","vi":"chụp ảnh","options":["독서","음악을 듣다","영화 감상","사진을 찍다"],"answer":3,"note":"사진을 찍다 = to take a photo / chụp ảnh"},{"prompt":"to listen to music","vi":"nghe nhạc","options":["낚시","사진을 찍다","음악을 듣다","영화 감상"],"answer":2,"note":"음악을 듣다 = to listen to music / nghe nhạc"},{"prompt":"to dance","vi":"múa","options":["독서","춤을 추다","전혀","영화 감상"],"answer":1,"note":"춤을 추다 = to dance / múa"},{"prompt":"to draw a picture","vi":"vẽ tranh","options":["인형을 모으다","춤을 추다","그림을 그리다","등산"],"answer":2,"note":"그림을 그리다 = to draw a picture / vẽ tranh"},{"prompt":"to collect dolls","vi":"sưu tập búp bê","options":["야구(를) 하다","외국어","인형을 모으다","사진을 찍다"],"answer":2,"note":"인형을 모으다 = to collect dolls / sưu tập búp bê"},{"prompt":"to browse the Internet","vi":"Lướt web","options":["인터넷을 하다","외국어","동호회","등산"],"answer":0,"note":"인터넷을 하다 = to browse the Internet / Lướt web"},{"prompt":"watching films","vi":"xem phim","options":["춤을 추다","가입하다","야구(를) 하다","영화 감상"],"answer":3,"note":"영화 감상 = watching films / xem phim"},{"prompt":"mountain climbing; hiking","vi":"việc leo núi, môn leo núi","options":["등산","인터넷을 하다","춤을 추다","여행"],"answer":0,"note":"등산 = mountain climbing; hiking / việc leo núi, môn leo núi"},{"prompt":"reading","vi":"sự đọc sách","options":["별로","독서","춤을 추다","등산"],"answer":1,"note":"독서 = reading / sự đọc sách"},{"prompt":"traveling","vi":"du lịch","options":["야구(를) 하다","여행","음악을 듣다","별로"],"answer":1,"note":"여행 = traveling / du lịch"},{"prompt":"cooking","vi":"nấu ăn","options":["사진을 찍다","요리","인터넷을 하다","영화 감상"],"answer":1,"note":"요리 = cooking / nấu ăn"},{"prompt":"fishing","vi":"câu cá","options":["음악을 듣다","낚시","사진을 찍다","야구(를) 하다"],"answer":1,"note":"낚시 = fishing / câu cá"},{"prompt":"exercise","vi":"tập thể dục","options":["독서","인형을 모으다","전혀","운동"],"answer":3,"note":"운동 = exercise / tập thể dục"},{"prompt":"computer games","vi":"trò chơi máy tính","options":["춤을 추다","전혀","컴퓨터 게임","영화 감상"],"answer":2,"note":"컴퓨터 게임 = computer games / trò chơi máy tính"},{"prompt":"not particularly","vi":"không đặc biệt, không mấy","options":["전혀","영화 감상","별로","그림을 그리다"],"answer":2,"note":"별로 = not particularly / không đặc biệt, không mấy"},{"prompt":"not at all","vi":"hoàn toàn không","options":["전혀","인형을 모으다","별로","요리"],"answer":0,"note":"전혀 = not at all / hoàn toàn không"},{"prompt":"to play baseball","vi":"Chơi bóng chày","options":["야구(를) 하다","등산","여행","가입하다"],"answer":0,"note":"야구(를) 하다 = to play baseball / Chơi bóng chày"},{"prompt":"foreign language","vi":"ngoại ngữ, tiếng nước ngoài","options":["인형을 모으다","영화 감상","요리","외국어"],"answer":3,"note":"외국어 = foreign language / ngoại ngữ, tiếng nước ngoài"},{"prompt":"an interest club","vi":"câu lạc bộ cùng sở thích","options":["음악을 듣다","그림을 그리다","외국어","동호회"],"answer":3,"note":"동호회 = an interest club / câu lạc bộ cùng sở thích"},{"prompt":"to join a group","vi":"gia nhập, tham gia","options":["가입하다","음악을 듣다","독서","인형을 모으다"],"answer":0,"note":"가입하다 = to join a group / gia nhập, tham gia"},{"prompt":"제 취미는 사진을 찍는 것이에요.","options":["O","X"],"answer":0,"note":"‘찍는 것’은 ‘사진을 찍다’를 명사처럼 쓰게 해요."},{"prompt":"제 취미는 주말마다 등산하는 거예요. (이미 끝난 한 번의 등산만 말한다.)","options":["O","X"],"answer":1,"note":"취미 문장에서 ‘등산하는 것’은 평소의 활동을 뜻해요. 한 번의 경험이라면 ‘지난주에 등산했어요’라고 해요."},{"prompt":"저는 자전거를 탈 줄 알아요.","options":["O","X"],"answer":0,"note":"‘탈 줄 알아요’는 자전거를 타는 방법을 안다는 뜻이에요."},{"prompt":"저는 자전거를 타는 줄 알아요. (자전거를 탈 수 있다는 말이다.)","options":["O","X"],"answer":1,"note":"능력은 ‘탈 줄 알아요’라고 말해요. ‘타는 줄 알아요’는 누가 탄다고 생각한다는 뜻으로 쓰일 수 있어요."},{"prompt":"어제 만든 케이크를 친구에게 줬어요.","options":["O","X"],"answer":0,"note":"완료한 동작 ‘만들다’로 명사를 꾸미면 ‘만든’이 돼요."},{"prompt":"지금 저기에서 춤을 춘 사람이 제 동생이에요. (동생은 지금도 춤을 추는 중이에요.)","options":["O","X"],"answer":1,"note":"지금 진행 중인 동작이므로 ‘춤을 추는 사람이 제 동생이에요’라고 해요."},{"prompt":"저는 무서운 영화를 좋아하지 않아요.","options":["O","X"],"answer":0,"note":"‘-지 않다’로 좋아한다는 뜻을 부정해요."},{"prompt":"어제는 수영하지 않아요. (어제 안 한 일을 말한다.)","options":["O","X"],"answer":1,"note":"과거 일은 ‘어제는 수영하지 않았어요’라고 해요. 시제는 뒤의 ‘않다’에 표시해요."},{"prompt":"피아노는 칠 줄 알지만 기타는 칠 줄 몰라요.","options":["O","X"],"answer":0,"note":"두 악기를 연주할 수 있는지 ‘-을 줄 알다/모르다’로 말해요."},{"prompt":"지난주에 본 사진을 다시 보고 싶어요.","options":["O","X"],"answer":0,"note":"‘본 사진’에서 ‘본’은 지난주에 완료한 동작을 나타내요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 2B · 14과 여기서 사진을 찍어도 돼요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 2B · 14과</p><h1>여기서 사진을 찍어도 돼요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 2B 본교재 및 단어장 14과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to speak in banmal","vi":"nói trống không","options":["사진 촬영 금지","반말을 하다","실수하다","고개를 숙여서 인사하다"],"answer":1,"note":"반말을 하다 = to speak in banmal / nói trống không"},{"prompt":"to call someone by name","vi":"gọi tên","options":["음식물 반입 금지","실수하다","이름을 부르다","밥그릇"],"answer":2,"note":"이름을 부르다 = to call someone by name / gọi tên"},{"prompt":"to receive with one hand","vi":"nhận bằng một tay","options":["반말을 하다","고개를 돌리고 마시다","두 손으로 드리다","한 손으로 받다"],"answer":3,"note":"한 손으로 받다 = to receive with one hand / nhận bằng một tay"},{"prompt":"to offer ones seat to others","vi":"nhường chỗ","options":["고개를 돌리고 마시다","사진 촬영 금지","자리를 양보하다","물론이다"],"answer":2,"note":"자리를 양보하다 = to offer ones seat to others / nhường chỗ"},{"prompt":"to give with both hands","vi":"đưa bằng hai tay","options":["반말을 하다","자리를 양보하다","밥그릇","두 손으로 드리다"],"answer":3,"note":"두 손으로 드리다 = to give with both hands / đưa bằng hai tay"},{"prompt":"to sit with legs crossed","vi":"ngồi vắt chéo chân","options":["야단(을) 맞다","반말을 하다","음식물 반입 금지","다리를 꼬고 앉다"],"answer":3,"note":"다리를 꼬고 앉다 = to sit with legs crossed / ngồi vắt chéo chân"},{"prompt":"to turn one’s head away while drinking","vi":"quay đầu sang một bên khi uống","options":["고개를 돌리고 마시다","야단(을) 맞다","밥그릇","한 손으로 받다"],"answer":0,"note":"고개를 돌리고 마시다 = to turn one’s head away while drinking / quay đầu sang một bên khi uống"},{"prompt":"to greet while bowing one's head","vi":"cúi đầu chào","options":["두 손으로 드리다","고개를 숙여서 인사하다","고개를 돌리고 마시다","영혼"],"answer":1,"note":"고개를 숙여서 인사하다 = to greet while bowing one's head / cúi đầu chào"},{"prompt":"No Smoking","vi":"sự cấm hút thuốc","options":["금연","휴대 전화 사용 금지","예절","반말을 하다"],"answer":0,"note":"금연 = No Smoking / sự cấm hút thuốc"},{"prompt":"No Parking","vi":"cấm đậu xe","options":["음식물 반입 금지","야단(을) 맞다","실수하다","주차 금지"],"answer":3,"note":"주차 금지 = No Parking / cấm đậu xe"},{"prompt":"No Photographs","vi":"cấm chụp hình","options":["사진 촬영 금지","물론이다","금연","휴대 전화 사용 금지"],"answer":0,"note":"사진 촬영 금지 = No Photographs / cấm chụp hình"},{"prompt":"No Food or Drinks","vi":"cấm mang thực phẩm vào","options":["사진 촬영 금지","영혼","음식물 반입 금지","자리를 양보하다"],"answer":2,"note":"음식물 반입 금지 = No Food or Drinks / cấm mang thực phẩm vào"},{"prompt":"no cell phone use","vi":"cấm sử dụng điện thoại di động","options":["한 손으로 받다","휴대 전화 사용 금지","금연","음식물 반입 금지"],"answer":1,"note":"휴대 전화 사용 금지 = no cell phone use / cấm sử dụng điện thoại di động"},{"prompt":"to make a mistake","vi":"mắc lỗi, sơ suất","options":["한 손으로 받다","영혼","주차 금지","실수하다"],"answer":3,"note":"실수하다 = to make a mistake / mắc lỗi, sơ suất"},{"prompt":"of course","vi":"tất nhiên","options":["사진 촬영 금지","칭찬하다","물론이다","금연"],"answer":2,"note":"물론이다 = of course / tất nhiên"},{"prompt":"etiquette","vi":"lễ tiết, nghi thức giao tiếp","options":["자리를 양보하다","예절","영혼","휴대 전화 사용 금지"],"answer":1,"note":"예절 = etiquette / lễ tiết, nghi thức giao tiếp"},{"prompt":"to get scolded","vi":"bị mắng","options":["야단(을) 맞다","실수하다","한 손으로 받다","고개를 숙여서 인사하다"],"answer":0,"note":"야단(을) 맞다 = to get scolded / bị mắng"},{"prompt":"rice bowl","vi":"bát cơm, chén cơm","options":["휴대 전화 사용 금지","밥그릇","고개를 돌리고 마시다","칭찬하다"],"answer":1,"note":"밥그릇 = rice bowl / bát cơm, chén cơm"},{"prompt":"soul","vi":"linh hồn","options":["영혼","자리를 양보하다","다리를 꼬고 앉다","고개를 돌리고 마시다"],"answer":0,"note":"영혼 = soul / linh hồn"},{"prompt":"to compliment","vi":"khen ngợi, tán dương","options":["반말을 하다","영혼","칭찬하다","휴대 전화 사용 금지"],"answer":2,"note":"칭찬하다 = to compliment / khen ngợi, tán dương"},{"prompt":"경복궁에 가 본 적이 있어요.","options":["O","X"],"answer":0,"note":"‘가 본 적이 있다’는 그곳에 가 본 경험이 있다는 뜻이에요."},{"prompt":"내일 처음 박물관에 갈 거예요. 그래서 그 박물관에 간 적이 있어요.","options":["O","X"],"answer":1,"note":"처음 방문할 예정이면 ‘그 박물관에 간 적이 없어요’라고 해요. ‘간 적이 있다’는 과거 경험이에요."},{"prompt":"어렸을 때 한복을 입은 적이 있어요.","options":["O","X"],"answer":0,"note":"‘어렸을 때’는 경험이 있었던 과거 시기를 나타내요."},{"prompt":"내일 공연에 갔을 때 입장권을 보여 주세요. (공연장에 도착하기 전에 보여 달라는 안내다.)","options":["O","X"],"answer":1,"note":"도착 전에 해야 한다면 ‘공연장에 가기 전에 입장권을 보여 주세요’가 맞아요. ‘갔을 때’는 도착한 상황을 말해요."},{"prompt":"여기에서 사진을 찍어도 돼요?","options":["O","X"],"answer":0,"note":"‘-어도 돼요?’는 그 행동을 해도 괜찮은지 묻는 말이에요."},{"prompt":"여기에서는 사진을 찍어도 돼요. (사진 촬영을 금지하는 안내다.)","options":["O","X"],"answer":1,"note":"금지할 때는 ‘사진을 찍으면 안 돼요’라고 해요. ‘찍어도 돼요’는 허용하는 표현이에요."},{"prompt":"병원 안에서는 큰 소리로 이야기하면 안 돼요.","options":["O","X"],"answer":0,"note":"‘-하면 안 돼요’로 하지 말아야 할 행동을 말해요."},{"prompt":"여기에서 음식을 먹으면 안 돼요? (반드시 음식을 먹어야 하는지 묻는 말이다.)","options":["O","X"],"answer":1,"note":"의무가 있는지 묻는다면 ‘여기에서 음식을 먹어야 해요?’라고 해요. ‘먹으면 안 돼요?’는 먹는 것이 금지인지 묻는 표현이에요."},{"prompt":"친구 집에 갔을 때 신발을 벗었어요.","options":["O","X"],"answer":0,"note":"‘갔을 때’는 친구 집에 도착한 상황을 나타내요."},{"prompt":"공원에서 사진을 찍은 적은 있지만 미술관에서는 찍은 적이 없어요.","options":["O","X"],"answer":0,"note":"같은 행동을 한 장소별 경험을 비교해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

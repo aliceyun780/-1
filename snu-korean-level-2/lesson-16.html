@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 2B · 16과 설날에는 밥 대신 떡국을 먹어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 2B · 16과</p><h1>설날에는 밥 대신 떡국을 먹어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 2B 본교재 및 단어장 16과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to wear Korean traditional dress","vi":"mặc hanbok","options":["보여 주다","연휴","한복을 입다","고향에 가다"],"answer":2,"note":"한복을 입다 = to wear Korean traditional dress / mặc hanbok"},{"prompt":"to go to one's hometown","vi":"về quê","options":["세배(를) 하다","한과","끓이다","고향에 가다"],"answer":3,"note":"고향에 가다 = to go to one's hometown / về quê"},{"prompt":"to give a traditional New Year’s bow","vi":"lạy chúc Tết","options":["방을 닦다","장을 보다","떡국","세배(를) 하다"],"answer":3,"note":"세배(를) 하다 = to give a traditional New Year’s bow / lạy chúc Tết"},{"prompt":"to visit and pay one's respects at ancestors' grave","vi":"tảo mộ","options":["성묘(를) 하다","고향에 가다","청소기를 돌리다","끓이다"],"answer":0,"note":"성묘(를) 하다 = to visit and pay one's respects at ancestors' grave / tảo mộ"},{"prompt":"to perform ancestral rites","vi":"cúng bái","options":["한과","차례를 지내다","송편","빈대떡"],"answer":1,"note":"차례를 지내다 = to perform ancestral rites / cúng bái"},{"prompt":"to play Yut","vi":"chơi trò chơi dân gian yut","options":["차례를 지내다","설거지(를) 하다","윷놀이(를) 하다","연휴"],"answer":2,"note":"윷놀이(를) 하다 = to play Yut / chơi trò chơi dân gian yut"},{"prompt":"Korean rice-cake soup","vi":"canh bánh gạo tteokguk","options":["연휴","떡국","성묘(를) 하다","빈대떡"],"answer":1,"note":"떡국 = Korean rice-cake soup / canh bánh gạo tteokguk"},{"prompt":"mung-bean pancake","vi":"bánh rán đậu xanh","options":["빈대떡","송편","떡국","차례를 지내다"],"answer":0,"note":"빈대떡 = mung-bean pancake / bánh rán đậu xanh"},{"prompt":"half-moon Korean rice cake","vi":"bánh gạo songpyeon hình bán nguyệt","options":["세배(를) 하다","연휴","차례를 지내다","송편"],"answer":3,"note":"송편 = half-moon Korean rice cake / bánh gạo songpyeon hình bán nguyệt"},{"prompt":"Korean traditional sweets and cookies","vi":"món bánh truyền thống của Hàn Quốc","options":["설거지(를) 하다","한과","한복을 입다","정리(를) 하다"],"answer":1,"note":"한과 = Korean traditional sweets and cookies / món bánh truyền thống của Hàn Quốc"},{"prompt":"sweet rice drink","vi":"nước gạo ngọt sikhye","options":["고향에 가다","빈대떡","한과","식혜"],"answer":3,"note":"식혜 = sweet rice drink / nước gạo ngọt sikhye"},{"prompt":"to clean the room","vi":"lau dọn phòng","options":["차례를 지내다","식혜","방을 닦다","윷놀이(를) 하다"],"answer":2,"note":"방을 닦다 = to clean the room / lau dọn phòng"},{"prompt":"to shop for groceries","vi":"đi chợ mua thực phẩm","options":["윷놀이(를) 하다","한복을 입다","장을 보다","차례를 지내다"],"answer":2,"note":"장을 보다 = to shop for groceries / đi chợ mua thực phẩm"},{"prompt":"to tidy up","vi":"sắp xếp, dọn dẹp","options":["한과","청소기를 돌리다","보여 주다","정리(를) 하다"],"answer":3,"note":"정리(를) 하다 = to tidy up / sắp xếp, dọn dẹp"},{"prompt":"to wash the dishes","vi":"rửa bát","options":["설거지(를) 하다","성묘(를) 하다","윷놀이(를) 하다","연휴"],"answer":0,"note":"설거지(를) 하다 = to wash the dishes / rửa bát"},{"prompt":"to run the washing machine","vi":"chạy máy giặt","options":["설거지(를) 하다","세탁기를 돌리다","끓이다","송편"],"answer":1,"note":"세탁기를 돌리다 = to run the washing machine / chạy máy giặt"},{"prompt":"to vacuum","vi":"dùng máy hút bụi","options":["고향에 가다","청소기를 돌리다","빈대떡","한과"],"answer":1,"note":"청소기를 돌리다 = to vacuum / dùng máy hút bụi"},{"prompt":"to boil","vi":"đun sôi, nấu sôi","options":["끓이다","떡국","정리(를) 하다","윷놀이(를) 하다"],"answer":0,"note":"끓이다 = to boil / đun sôi, nấu sôi"},{"prompt":"to show","vi":"cho xem","options":["보여 주다","정리(를) 하다","성묘(를) 하다","고향에 가다"],"answer":0,"note":"보여 주다 = to show / cho xem"},{"prompt":"long weekend; holidays","vi":"kì nghỉ dài ngày","options":["식혜","세탁기를 돌리다","연휴","방을 닦다"],"answer":2,"note":"연휴 = long weekend; holidays / kì nghỉ dài ngày"},{"prompt":"손님이 오기 전에 차를 만들어 놓았어요.","options":["O","X"],"answer":0,"note":"‘-어 놓다’는 미리 해 둔 일이나 결과가 남아 있는 일을 말해요."},{"prompt":"아직 차를 만들지 않았는데 벌써 차를 만들어 놓았어요.","options":["O","X"],"answer":1,"note":"‘만들어 놓았다’면 이미 만든 거예요. 아직 만들지 않았다면 ‘손님이 오기 전에 만들어 놓을 거예요’라고 해요."},{"prompt":"이번 설에는 밥 대신 떡국을 먹어요.","options":["O","X"],"answer":0,"note":"‘대신’ 앞의 ‘밥’을 빼고 떡국을 먹는다는 뜻이에요."},{"prompt":"밥 대신 떡국을 먹어요. (밥도 먹고 떡국도 먹는다는 뜻이다.)","options":["O","X"],"answer":1,"note":"둘 다 먹는다면 ‘밥도 먹고 떡국도 먹어요’라고 해요. ‘밥 대신’은 밥을 떡국으로 바꿨다는 뜻이에요."},{"prompt":"이번 명절에는 부모님께 편지를 쓸까 해요.","options":["O","X"],"answer":0,"note":"‘-을까 하다’로 생각 중인 계획을 말해요."},{"prompt":"어제 부모님께 편지를 쓸까 했어요. (어제 꼭 편지를 다 썼다는 뜻이다.)","options":["O","X"],"answer":1,"note":"‘쓸까 했어요’는 쓸 생각을 했다는 말이에요. 실제로 다 썼다면 ‘어제 부모님께 편지를 다 썼어요’라고 해요."},{"prompt":"제가 선물을 포장할 테니까 주소를 써 주세요.","options":["O","X"],"answer":0,"note":"말하는 사람이 할 일을 말하고 상대에게 다른 일을 부탁해요."},{"prompt":"제가 주소를 썼을 테니까 지금 주소를 써 주세요. (제가 이제 주소를 쓰겠다는 뜻이다.)","options":["O","X"],"answer":1,"note":"자기가 이제 할 일은 ‘제가 주소를 쓸 테니까’라고 해요. ‘썼을 테니까’는 이미 썼을 것이라는 과거의 추측에 어울려요."},{"prompt":"아침에 바로 나갈 수 있게 가방을 싸 놓았어요.","options":["O","X"],"answer":0,"note":"미리 가방을 싸서 준비된 상태라는 뜻이에요."},{"prompt":"내일은 길이 막힐 테니까 조금 일찍 출발해요.","options":["O","X"],"answer":0,"note":"‘막힐 테니까’로 예상되는 상황을 말하고 일찍 출발하자고 권해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

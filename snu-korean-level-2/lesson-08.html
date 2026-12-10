@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 2A · 8과 정말 속상하겠어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 2A · 8과</p><h1>정말 속상하겠어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 2A 본교재 및 단어장 8과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to feel good","vi":"thoải mái, tâm trạng tốt","options":["노트북","즐겁다","기분이 좋다","속상하다"],"answer":2,"note":"기분이 좋다 = to feel good / thoải mái, tâm trạng tốt"},{"prompt":"to be in a bad mood","vi":"tâm trạng không tốt","options":["외롭다","기분이 나쁘다","속상하다","슬프다"],"answer":1,"note":"기분이 나쁘다 = to be in a bad mood / tâm trạng không tốt"},{"prompt":"to be sad","vi":"buồn","options":["이사를 가다","창피하다","화(가) 나다","슬프다"],"answer":3,"note":"슬프다 = to be sad / buồn"},{"prompt":"to be joyful; to be enjoyable","vi":"vui vẻ","options":["슬프다","즐겁다","교통사고가 나다","속상하다"],"answer":1,"note":"즐겁다 = to be joyful; to be enjoyable / vui vẻ"},{"prompt":"to be lonely","vi":"cô độc, đơn độc","options":["외롭다","힘들다","고장이 나다","긴장되다"],"answer":0,"note":"외롭다 = to be lonely / cô độc, đơn độc"},{"prompt":"to be embarrassed","vi":"xấu hổ, đáng xấu hổ","options":["외롭다","긴장되다","창피하다","걱정되다"],"answer":2,"note":"창피하다 = to be embarrassed / xấu hổ, đáng xấu hổ"},{"prompt":"to feel awful","vi":"buồn lòng, buồn phiền","options":["슬프다","속상하다","노트북","화(가) 나다"],"answer":1,"note":"속상하다 = to feel awful / buồn lòng, buồn phiền"},{"prompt":"to be frustrated","vi":"bức bối","options":["화(가) 나다","답답하다","힘들다","창피하다"],"answer":1,"note":"답답하다 = to be frustrated / bức bối"},{"prompt":"to be nervous","vi":"bị căng thẳng","options":["긴장되다","스트레스를 받다","속상하다","힘들다"],"answer":0,"note":"긴장되다 = to be nervous / bị căng thẳng"},{"prompt":"to be worried","vi":"lo lắng","options":["힘들다","답답하다","걱정되다","이사를 가다"],"answer":2,"note":"걱정되다 = to be worried / lo lắng"},{"prompt":"to be angry","vi":"giận","options":["노트북","힘들다","외롭다","화(가) 나다"],"answer":3,"note":"화(가) 나다 = to be angry / giận"},{"prompt":"to be annoyed","vi":"bực mình","options":["짜증이 나다","교통사고가 나다","고장이 나다","이사를 가다"],"answer":0,"note":"짜증이 나다 = to be annoyed / bực mình"},{"prompt":"to be difficult or tiring","vi":"khó khăn, mệt mỏi","options":["힘들다","긴장되다","슬프다","스트레스를 받다"],"answer":0,"note":"힘들다 = to be difficult or tiring / khó khăn, mệt mỏi"},{"prompt":"to get stressed","vi":"bị căng thẳng","options":["노트북","스트레스를 받다","퇴원하다","걱정되다"],"answer":1,"note":"스트레스를 받다 = to get stressed / bị căng thẳng"},{"prompt":"to have a traffic accident","vi":"gặp tai nạn giao thông","options":["화(가) 나다","속상하다","이사를 가다","교통사고가 나다"],"answer":3,"note":"교통사고가 나다 = to have a traffic accident / gặp tai nạn giao thông"},{"prompt":"to be discharged (from a hospital)","vi":"xuất viện, ra viện","options":["교통사고가 나다","노트북","창피하다","퇴원하다"],"answer":3,"note":"퇴원하다 = to be discharged (from a hospital) / xuất viện, ra viện"},{"prompt":"to move out","vi":"chuyển nhà","options":["속상하다","고장이 나다","이사를 가다","걱정되다"],"answer":2,"note":"이사를 가다 = to move out / chuyển nhà"},{"prompt":"laptop computer","vi":"máy tính xách tay","options":["노트북","슬프다","잘못","외롭다"],"answer":0,"note":"노트북 = laptop computer / máy tính xách tay"},{"prompt":"to break down","vi":"hỏng hóc, bị hư","options":["답답하다","즐겁다","고장이 나다","교통사고가 나다"],"answer":2,"note":"고장이 나다 = to break down / hỏng hóc, bị hư"},{"prompt":"wrongly","vi":"sai, nhầm","options":["기분이 좋다","고장이 나다","즐겁다","잘못"],"answer":3,"note":"잘못 = wrongly / sai, nhầm"},{"prompt":"가: 시험을 못 봤어요. 나: 정말 속상하겠어요.","options":["O","X"],"answer":0,"note":"‘-겠-’으로 상대의 마음을 짐작하며 공감해요."},{"prompt":"내일 비가 오겠어요. (이미 어제 비가 온 사실을 말한다.)","options":["O","X"],"answer":1,"note":"어제의 사실은 ‘어제 비가 왔어요’로 말해요. ‘내일 비가 오겠어요’는 내일을 예상하는 말이에요."},{"prompt":"감기 때문에 운동을 쉬었어요.","options":["O","X"],"answer":0,"note":"‘감기 때문에’는 운동을 쉰 이유예요."},{"prompt":"비 때문에 산책을 갔어요. (비가 와서 산책을 취소했다는 뜻이다.)","options":["O","X"],"answer":1,"note":"취소했다면 ‘비 때문에 산책을 못 갔어요’ 또는 ‘비 때문에 산책을 취소했어요’라고 해야 해요."},{"prompt":"서둘렀지만 버스가 떠나 버렸어요.","options":["O","X"],"answer":0,"note":"‘-어 버리다’로 일이 끝난 데 대한 아쉬움을 나타낼 수 있어요."},{"prompt":"지갑을 잃어버렸어요. (잃어버릴까 봐 걱정하지만 지갑은 아직 가지고 있다.)","options":["O","X"],"answer":1,"note":"아직 있다면 ‘지갑을 잃어버릴까 봐 걱정돼요’라고 해요. ‘잃어버렸어요’는 이미 잃었다는 뜻이에요."},{"prompt":"힘들 때 친구와 이야기해요.","options":["O","X"],"answer":0,"note":"‘힘들 때’는 힘든 상황에 처했을 때를 뜻해요."},{"prompt":"밥을 먹을 때 이미 집을 나갔어요. (밥을 다 먹은 다음에 집을 나갔어요.)","options":["O","X"],"answer":1,"note":"두 행동의 순서라면 ‘밥을 다 먹고 나서 집을 나갔어요’라고 해요. ‘먹을 때’는 먹는 시점이나 상황을 말해요."},{"prompt":"일이 많아서 피곤하겠어요.","options":["O","X"],"answer":0,"note":"상대의 상황을 바탕으로 피곤할 것이라고 짐작해 말해요."},{"prompt":"약속 시간 때문에 먼저 가야겠어요.","options":["O","X"],"answer":0,"note":"‘때문에’로 이유를, ‘가야겠어요’로 결정이나 의지를 말해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>
