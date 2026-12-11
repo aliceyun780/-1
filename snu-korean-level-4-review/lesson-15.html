@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4B 15과 쪽지시험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff0bb;color:#291f3b;font:17px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(14px,3vw,38px)}header{display:flex;align-items:center;gap:16px;margin-bottom:16px}.mascot{font-size:clamp(35px,7vw,65px)}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,5vw,44px)}section{background:white;padding:clamp(12px,3vw,28px);border:1px solid #d4cedc;border-radius:25px;box-shadow:0 10px 25px #3d24501b}.meta{display:flex;justify-content:space-between;gap:12px}.sheet{display:block;width:100%;height:auto;margin:12px 0 18px}.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.controls,.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}button{font:inherit;cursor:pointer;background:#faf7ff;color:#281833;border:1px solid #c9b5d7;border-radius:12px;min-height:43px;padding:6px 11px}button:hover{background:#fff0bb}button:focus-visible{outline:3px solid #603387;outline-offset:2px}button[aria-pressed=true]{background:#592d75;color:white;border-color:#592d75}.answers button{font-size:clamp(23px,4vw,33px)}.jump button{min-width:43px}.jump button[aria-current=step]{outline:2px solid #603387}.done{background:#fff0bb}.primary{background:#592d75;color:white}.primary:hover{background:#47235d}.unanswered{color:#873b58}.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.result{padding:10px;border-radius:10px;background:#f7f1fc}.result strong{display:block}@media(max-width:500px){.sheet{width:100%}header{gap:8px}.controls{justify-content:space-between}}
+.explanation{margin:7px 0 0;font-size:.92em}.result:has(.explanation){padding:14px}.mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}.mode button{min-height:36px;font-size:.88em}.feedback{margin:12px 0;padding:12px 15px;border-radius:12px;color:#27223a}.feedback p{margin:4px 0 0}.feedback.right,.answers button.correct{background:#dcf3e2;border-color:#83b591;color:#17452c}.feedback.wrong,.answers button.incorrect{background:#ffe4e9;border-color:#d88c9a;color:#732e44}.answers button:disabled{opacity:1;cursor:default}.score{font-size:clamp(23px,5vw,36px);font-weight:800}.explanation{margin-bottom:9px}
+.stem{font-size:1.08rem;white-space:pre-wrap;margin:12px 0 16px}
+.answers{grid-template-columns:1fr}
+.answers button{font-size:1rem;text-align:left;padding:10px 14px;white-space:pre-wrap}
+.answers .choice-number{font-weight:750;margin-right:9px}
+.controls{justify-content:space-between}.jump{margin-top:20px}
+u{text-decoration-thickness:.1em;text-underline-offset:.15em}
+</style>
+</head>
+<body><main>
+<header><span class="mascot" aria-hidden="true">🐱</span><div><p>서울대 한국어 4B · 15과</p><h1>윤쌤의 15과 쪽지시험</h1></div></header>
+<section id="app" aria-label="쪽지시험"></section>
+<noscript>퀴즈를 풀려면 JavaScript를 켜 주세요.</noscript>
+</main><script>
+const questions = [{"num": 1, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "사막여우의 귀가 큰 것은 더운 환경에서 살아남기 위해 (           ) 것이다.", "choices": ["멸종된", "진화한", "훈련된", "성장한"], "key": [2], "note": "세대가 지나며 환경에 맞게 생물의 특징이 바뀌는 것은 ‘진화하다’예요."}, {"num": 2, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "동물 (           )라는/이라는 비난에도 불구하고 가죽 제품은 여전히 잘 팔리고 있다.", "choices": ["번식", "훈련", "학대", "관리"], "key": [3], "note": "동물을 잔인하게 대하거나 괴롭히는 것은 ‘동물 학대’예요."}, {"num": 3, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "고향에 있는 가족이 보고 싶을 때는 가족사진을 보면서 (           )을 달랜다.", "choices": ["배고픔", "행복함", "불편함", "외로움"], "key": [4], "note": "가족이 보고 싶을 때 느끼는 쓸쓸함은 ‘외로움’이에요."}, {"num": 4, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "코로나 때문에 매일 마스크를 쓰고 손을 자주 씻어야 하는 것이 너무 (           ).", "choices": ["편하다", "번거롭다", "모자라다", "지저분하다"], "key": [2], "note": "여러 번 해야 해서 귀찮고 불편하면 ‘번거롭다’라고 해요."}, {"num": 5, "section": "[어휘]", "instruction": "※ [5~6] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "외국에 살면 §자기 나라를 사랑하는 마음¶이 더 강해져요.", "choices": ["경쟁심", "호기심", "애국심", "인내심"], "key": [3], "note": "나라를 사랑하는 마음은 ‘애국심’이에요."}, {"num": 6, "section": "[어휘]", "instruction": "※ [5~6] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "전쟁으로 가족을 잃어버린 사람들을 보면 §안타까운 마음¶이 들어요.", "choices": ["동정심", "이해심", "자존심", "충성심"], "key": [1], "note": "다른 사람의 힘든 형편을 보고 안타까워하는 마음은 ‘동정심’이에요."}, {"num": 7, "section": "[문법]", "instruction": "※ [7~8] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "백 번 듣는 것이 한 번 (                 )는 말이 있어요.", "choices": ["보는 것과 같다", "보는 것은 아니다", "보는 것만 못하다", "보는 것보다 낫다"], "key": [3], "note": "‘백 번 듣는 것이 한 번 보는 것만 못하다’는 직접 보는 편이 더 낫다는 뜻이에요."}, {"num": 8, "section": "[문법]", "instruction": "※ [7~8] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "학생이 옳지 않은 판단을 할 때는 (                 ) 조언을 해 줘야 해요.", "choices": ["선생님조차", "선생님치고", "선생님마저", "선생님으로서"], "key": [4], "note": "선생님이라는 자격에서 조언할 때 ‘선생님으로서’를 써요."}, {"num": 9, "section": "[문법]", "instruction": "※ [9~10] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["아프면 침대에 §누워 있을 게 아니라¶ 병원에 가요?", "쉬는 날에는 텔레비전만 §볼 게 아니라¶ 운동도 좀 하세요.", "좋은 성적을 받고 싶으면 §걱정만 할 게 아니라¶ 열심히 공부하세요.", "지금 6시니까 커피를 §마실 게 아니라¶ 같이 저녁을 먹는 게 어때요?"], "key": [1], "note": "이 문항에서는 ‘병원에 가세요’나 ‘병원에 가는 게 어때요?’처럼 대안을 권하는 것이 자연스러워요. 상대에게 확인하는 질문이라면 원문의 말투도 가능해요."}, {"num": 10, "section": "[문법]", "instruction": "※ [9~10] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["비가 오는 날은 길이 §미끄러우므로¶ 조심해서 운전해야 해요.", "이 선인장은 물을 자주 주면 §죽으므로¶ 한 달에 한 번만 주세요.", "백화점에는 주말에 사람이 많이 §몰리므로¶ 평일에 가는 게 좋겠어요.", "어제 친구와 영화를 보려고 했는데 친구가 §늦으므로¶ 영화를 보지 못했어요."], "key": [4], "note": "어제 늦었다는 구체적인 과거 사실이 이유이므로 ‘친구가 늦었으므로’ 또는 ‘친구가 늦어서’가 맞아요."}];
+'use strict';
+const app = document.querySelector('#app');
+const symbols = ['①','②','③','④'];
+let responses = Array(questions.length).fill(0);
+let instant = true;
+let graded = false;
+const escape = text => text.replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const marks = text => escape(text).replace(/§/g,'<u>').replace(/¶/g,'</u>');
+const keyText = q => q.key.map(k => symbols[k-1]).join(' / ');
+const isCorrect = i => questions[i].key.includes(responses[i]);
+
+function view(i, focus = false) {
+  const q = questions[i];
+  const picked = responses[i];
+  const show = graded || (instant && picked !== 0);
+  const feedback = show
+    ? '<div class="feedback '+(isCorrect(i) ? 'right':'wrong')+'" role="status"><strong>'+
+      (isCorrect(i) ? '정답이에요.':'다시 확인해 보세요.')+
+      ' 정답 '+keyText(q)+'</strong><p>'+escape(q.note)+'</p></div>'
+    : '';
+  app.innerHTML =
+    '<div class="meta"><strong id="question-title" tabindex="-1">문제 '+q.num+' / 10</strong><span>'+escape(q.section)+'</span></div>'+
+    '<div class="mode"><span>'+(instant ? '한 문제씩 풀이':'시험 모드')+'</span>'+
+    (!graded ? '<button type="button" id="mode">'+(instant ? '시험 모드로 바꾸기':'한 문제씩 풀이로 바꾸기')+'</button>' : '')+'</div>'+
+    '<p>'+marks(q.instruction)+'</p>'+
+    (q.prompt ? '<p class="stem">'+marks(q.prompt)+'</p>' : '')+
+    '<div class="answers">'+q.choices.map((choice,j) => {
+      const value = j+1;
+      const style = show ? (q.key.includes(value) ? 'correct' : (picked===value ? 'incorrect':'')) : '';
+      return '<button type="button" data-choice="'+value+'" class="'+style+'" aria-pressed="'+
+        (picked===value)+'"'+(show?' disabled':'')+'><span class="choice-number">'+symbols[j]+
+        '</span>'+marks(choice)+'</button>';
+    }).join('')+'</div>'+feedback+
+    '<div class="controls"><button type="button" id="previous"'+(!i?' disabled':'')+'>이전</button>'+
+    '<button type="button" id="next" class="primary">'+(graded ? '결과로 돌아가기':(i===questions.length-1?'채점 결과 보기':'다음'))+'</button></div>'+
+    '<nav class="jump" aria-label="문항 이동">'+responses.map((v,j)=>
+      '<button type="button" data-jump="'+j+'" class="'+(v?'done':'')+'"'+(j===i?' aria-current="step"':'')+'>'+(j+1)+'</button>').join('')+'</nav>';
+  app.querySelector('#mode')?.addEventListener('click',() => { instant=!instant; view(i,true); });
+  app.querySelector('#previous').addEventListener('click',() => { if(i) view(i-1,true); });
+  app.querySelector('#next').addEventListener('click',() => {
+    if(graded) return summary();
+    if(i<questions.length-1) return view(i+1,true);
+    const incomplete=responses.indexOf(0);
+    if(incomplete>=0) {
+      alert('아직 답하지 않은 문항이 있어요.');
+      return view(incomplete,true);
+    }
+    graded=true;
+    summary();
+  });
+  app.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click',() => {
+    responses[i]=Number(button.dataset.choice);
+    view(i);
+    (instant ? app.querySelector('#next') : app.querySelector('[data-choice="'+responses[i]+'"]')).focus();
+  }));
+  app.querySelectorAll('[data-jump]').forEach(button => button.addEventListener('click',() => view(Number(button.dataset.jump),true)));
+  if(focus) app.querySelector('#question-title').focus();
+}
+
+function summary() {
+  const score=responses.filter((_,i)=>isCorrect(i)).length;
+  app.innerHTML='<h2 id="summary-title" tabindex="-1">채점 결과</h2><p class="score">'+score+' / '+questions.length+'</p>'+
+    '<div class="list">'+questions.map((q,i)=>
+      '<div class="result"><strong>'+q.num+'번 · '+(isCorrect(i)?'정답':'오답')+'</strong>'+
+      '<p>내 답 '+symbols[responses[i]-1]+' · 정답 '+keyText(q)+'</p><p class="explanation">'+
+      escape(q.note)+'</p><button type="button" data-review="'+i+'">문제 다시 보기</button></div>').join('')+
+    '</div><div class="controls"><button type="button" id="restart" class="primary">다시 풀기</button></div>';
+  app.querySelector('#restart').addEventListener('click',() => {
+    responses=Array(questions.length).fill(0);
+    graded=false;
+    view(0,true);
+  });
+  app.querySelectorAll('[data-review]').forEach(button => button.addEventListener('click',() => view(Number(button.dataset.review),true)));
+  app.querySelector('#summary-title').focus();
+}
+view(0);
+
+</script></body></html>

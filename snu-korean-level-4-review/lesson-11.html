@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4B 11과 쪽지시험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff0bb;color:#291f3b;font:17px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(14px,3vw,38px)}header{display:flex;align-items:center;gap:16px;margin-bottom:16px}.mascot{font-size:clamp(35px,7vw,65px)}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,5vw,44px)}section{background:white;padding:clamp(12px,3vw,28px);border:1px solid #d4cedc;border-radius:25px;box-shadow:0 10px 25px #3d24501b}.meta{display:flex;justify-content:space-between;gap:12px}.sheet{display:block;width:100%;height:auto;margin:12px 0 18px}.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.controls,.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}button{font:inherit;cursor:pointer;background:#faf7ff;color:#281833;border:1px solid #c9b5d7;border-radius:12px;min-height:43px;padding:6px 11px}button:hover{background:#fff0bb}button:focus-visible{outline:3px solid #603387;outline-offset:2px}button[aria-pressed=true]{background:#592d75;color:white;border-color:#592d75}.answers button{font-size:clamp(23px,4vw,33px)}.jump button{min-width:43px}.jump button[aria-current=step]{outline:2px solid #603387}.done{background:#fff0bb}.primary{background:#592d75;color:white}.primary:hover{background:#47235d}.unanswered{color:#873b58}.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.result{padding:10px;border-radius:10px;background:#f7f1fc}.result strong{display:block}@media(max-width:500px){.sheet{width:100%}header{gap:8px}.controls{justify-content:space-between}}
+.explanation{margin:7px 0 0;font-size:.92em}.result:has(.explanation){padding:14px}.mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}.mode button{min-height:36px;font-size:.88em}.feedback{margin:12px 0;padding:12px 15px;border-radius:12px;color:#27223a}.feedback p{margin:4px 0 0}.feedback.right,.answers button.correct{background:#dcf3e2;border-color:#83b591;color:#17452c}.feedback.wrong,.answers button.incorrect{background:#ffe4e9;border-color:#d88c9a;color:#732e44}.answers button:disabled{opacity:1;cursor:default}.score{font-size:clamp(23px,5vw,36px);font-weight:800}.explanation{margin-bottom:9px}
+.stem{font-size:1.08rem;white-space:pre-wrap;margin:12px 0 16px}
+.answers{grid-template-columns:1fr}
+.answers button{font-size:1rem;text-align:left;padding:10px 14px;white-space:pre-wrap}
+.answers .choice-number{font-weight:750;margin-right:9px}
+.controls{justify-content:space-between}.jump{margin-top:20px}
+u{text-decoration-thickness:.1em;text-underline-offset:.15em}
+</style>
+</head>
+<body><main>
+<header><span class="mascot" aria-hidden="true">🐱</span><div><p>서울대 한국어 4B · 11과</p><h1>윤쌤의 11과 쪽지시험</h1></div></header>
+<section id="app" aria-label="쪽지시험"></section>
+<noscript>퀴즈를 풀려면 JavaScript를 켜 주세요.</noscript>
+</main><script>
+const questions = [{"num": 1, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "줄임말을 계속 써 버릇하면 어른들과 대화할 때 이해할 수 없어 (     )이/가 생길 수 있다.", "choices": ["기분", "느낌", "오해", "표현"], "key": [3], "note": "서로 알아듣지 못해 내용을 잘못 이해하는 상황은 ‘오해’가 생기는 상황이에요."}, {"num": 2, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "이 사람은 오늘 처음 만났는데 오랫동안 사귄 사람처럼 (     ) 느낌이 든다.", "choices": ["어색한", "친근한", "친절한", "풍부한"], "key": [2], "note": "처음 만났지만 가까운 사람처럼 편한 느낌은 ‘친근한’ 느낌이에요."}, {"num": 3, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "요즘 (     )이 떨어져서 쉬운 단어가 갑자기 생각이 안 나거나 물건을 어디에 두었는지 잊어버릴 때가 있다.", "choices": ["기억력", "상상력", "어휘력", "이해력"], "key": [1], "note": "단어나 물건을 둔 곳을 기억하기 어려운 것은 ‘기억력’이 떨어진 상황이에요."}, {"num": 4, "section": "[어휘]", "instruction": "※ [1~4] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "욕을 자꾸 쓰다 보면 다른 단어가 기억될 자리가 좁아져서 다양한 단어를 기억하지 못한다. 결국 (      ) 언어 능력에 영향을 주게 된다.", "choices": ["어휘력이 부족해져서", "표현력이 풍부해져서", "상상력을 키우게 되고", "이해력이 떨어지게 되고"], "key": [1], "note": "여러 단어를 기억하고 쓰기 어려워지므로 ‘어휘력이 부족해져서’가 알맞아요."}, {"num": 5, "section": "[어휘]", "instruction": "※ [5~6] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "‘헐’, ‘대박’은 §요즘 사람들이 많이 사용하는 말¶인데 쉽고 재미있어서 젊은 사람들이 많이 사용한다.", "choices": ["외국어", "외래어", "유행어", "줄임말"], "key": [3], "note": "특정 시기에 사람들이 널리 쓰는 말은 ‘유행어’예요."}, {"num": 6, "section": "[어휘]", "instruction": "※ [5~6] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "우리 아버지와 나는 관심거리가 같아서 §서로 말이 잘 통하는 편이다¶.", "choices": ["가끔 오해가 생긴다", "의사소통이 잘된다", "대화가 자꾸 끊긴다", "서로 기분이 상한다"], "key": [2], "note": "말이 서로 잘 통하면 ‘의사소통이 잘되다’라고 해요."}, {"num": 7, "section": "[문법]", "instruction": "※ [7~8] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "가: 새로 생긴 식당에 가 봤어요?\n나: 네, 가 봤는데 음식도 맛있고 분위기도 (     ).", "choices": ["좋을걸요", "좋더라고요", "좋을 텐데요", "좋을 리가 없어요"], "key": [2], "note": "직접 가서 경험한 사실을 전하므로 ‘좋더라고요’를 써요."}, {"num": 8, "section": "[문법]", "instruction": "※ [7~8] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "가 : 내일 날씨가 어떨까요?\n나 : 일기예보(     ) 오후부터 비가 온다고 해요.", "choices": ["마저", "치고", "와 달리", "에 의하면"], "key": [4], "note": "정보를 알게 된 근거가 일기예보이므로 ‘일기예보에 의하면’이 맞아요."}, {"num": 9, "section": "[문법]", "instruction": "※ [9~10] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["날씨가 §따뜻하다는 것은¶ 옷차림에서 알 수 있어요.", "그 말이 나쁜 §말이라는 것은¶ 어떻게 알 수 있어요?", "책을 많이 §읽는다는 것은¶ 사용하는 단어에서 알 수 있어요.", "두 사람이 §사랑하다는 것은¶ 두 사람의 표정으로 알 수 있어요."], "key": [4], "note": "동사 ‘사랑하다’에는 ‘사랑한다는 것은’으로 ‘-ㄴ다는’을 붙여요."}, {"num": 10, "section": "[문법]", "instruction": "※ [9~10] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["보통 §싼 물건치고¶ 품질이 좋은 물건은 없어요.", "아이돌 §가수치고¶ 춤을 못 추는 사람이 있어요.", "우리 아이는 §남자아이치고¶ 게임을 안 좋아해요.", "요즘 §젊은 사람치고¶ 유행어를 안 쓰는 사람이 있을까요?"], "key": [2], "note": "‘-치고’는 보통 같은 부류의 일반적인 특징이나 예외를 나머지 말에 분명히 나타내요. 여기서는 ‘아이돌 가수 중에 춤을 못 추는 사람이 있어요’가 자연스러워요."}];
+'use strict';
+const app = document.querySelector('#app');
+const symbols = ['①','②','③','④'];
+let responses = Array(questions.length).fill(0);
+let instant = true;
+let graded = false;
+const escape = text => text.replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const marks = text => escape(text).replace(/§/g,'<u>').replace(/¶/g,'</u>');
+const keyText = q => q.key.map(k => symbols[k-1]).join(' / ');
+const isCorrect = i => questions[i].key.includes(responses[i]);
+
+function view(i, focus = false) {
+  const q = questions[i];
+  const picked = responses[i];
+  const show = graded || (instant && picked !== 0);
+  const feedback = show
+    ? '<div class="feedback '+(isCorrect(i) ? 'right':'wrong')+'" role="status"><strong>'+
+      (isCorrect(i) ? '정답이에요.':'다시 확인해 보세요.')+
+      ' 정답 '+keyText(q)+'</strong><p>'+escape(q.note)+'</p></div>'
+    : '';
+  app.innerHTML =
+    '<div class="meta"><strong id="question-title" tabindex="-1">문제 '+q.num+' / 10</strong><span>'+escape(q.section)+'</span></div>'+
+    '<div class="mode"><span>'+(instant ? '한 문제씩 풀이':'시험 모드')+'</span>'+
+    (!graded ? '<button type="button" id="mode">'+(instant ? '시험 모드로 바꾸기':'한 문제씩 풀이로 바꾸기')+'</button>' : '')+'</div>'+
+    '<p>'+marks(q.instruction)+'</p>'+
+    (q.prompt ? '<p class="stem">'+marks(q.prompt)+'</p>' : '')+
+    '<div class="answers">'+q.choices.map((choice,j) => {
+      const value = j+1;
+      const style = show ? (q.key.includes(value) ? 'correct' : (picked===value ? 'incorrect':'')) : '';
+      return '<button type="button" data-choice="'+value+'" class="'+style+'" aria-pressed="'+
+        (picked===value)+'"'+(show?' disabled':'')+'><span class="choice-number">'+symbols[j]+
+        '</span>'+marks(choice)+'</button>';
+    }).join('')+'</div>'+feedback+
+    '<div class="controls"><button type="button" id="previous"'+(!i?' disabled':'')+'>이전</button>'+
+    '<button type="button" id="next" class="primary">'+(graded ? '결과로 돌아가기':(i===questions.length-1?'채점 결과 보기':'다음'))+'</button></div>'+
+    '<nav class="jump" aria-label="문항 이동">'+responses.map((v,j)=>
+      '<button type="button" data-jump="'+j+'" class="'+(v?'done':'')+'"'+(j===i?' aria-current="step"':'')+'>'+(j+1)+'</button>').join('')+'</nav>';
+  app.querySelector('#mode')?.addEventListener('click',() => { instant=!instant; view(i,true); });
+  app.querySelector('#previous').addEventListener('click',() => { if(i) view(i-1,true); });
+  app.querySelector('#next').addEventListener('click',() => {
+    if(graded) return summary();
+    if(i<questions.length-1) return view(i+1,true);
+    const incomplete=responses.indexOf(0);
+    if(incomplete>=0) {
+      alert('아직 답하지 않은 문항이 있어요.');
+      return view(incomplete,true);
+    }
+    graded=true;
+    summary();
+  });
+  app.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click',() => {
+    responses[i]=Number(button.dataset.choice);
+    view(i);
+    (instant ? app.querySelector('#next') : app.querySelector('[data-choice="'+responses[i]+'"]')).focus();
+  }));
+  app.querySelectorAll('[data-jump]').forEach(button => button.addEventListener('click',() => view(Number(button.dataset.jump),true)));
+  if(focus) app.querySelector('#question-title').focus();
+}
+
+function summary() {
+  const score=responses.filter((_,i)=>isCorrect(i)).length;
+  app.innerHTML='<h2 id="summary-title" tabindex="-1">채점 결과</h2><p class="score">'+score+' / '+questions.length+'</p>'+
+    '<div class="list">'+questions.map((q,i)=>
+      '<div class="result"><strong>'+q.num+'번 · '+(isCorrect(i)?'정답':'오답')+'</strong>'+
+      '<p>내 답 '+symbols[responses[i]-1]+' · 정답 '+keyText(q)+'</p><p class="explanation">'+
+      escape(q.note)+'</p><button type="button" data-review="'+i+'">문제 다시 보기</button></div>').join('')+
+    '</div><div class="controls"><button type="button" id="restart" class="primary">다시 풀기</button></div>';
+  app.querySelector('#restart').addEventListener('click',() => {
+    responses=Array(questions.length).fill(0);
+    graded=false;
+    view(0,true);
+  });
+  app.querySelectorAll('[data-review]').forEach(button => button.addEventListener('click',() => view(Number(button.dataset.review),true)));
+  app.querySelector('#summary-title').focus();
+}
+view(0);
+
+</script></body></html>
