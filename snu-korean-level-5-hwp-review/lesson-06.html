@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 5B 6단원 쪽지시험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff0bb;color:#291f3b;font:17px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(14px,3vw,38px)}header{display:flex;align-items:center;gap:16px;margin-bottom:16px}.mascot{font-size:clamp(35px,7vw,65px)}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,5vw,44px)}section{background:white;padding:clamp(12px,3vw,28px);border:1px solid #d4cedc;border-radius:25px;box-shadow:0 10px 25px #3d24501b}.meta{display:flex;justify-content:space-between;gap:12px}.sheet{display:block;width:100%;height:auto;margin:12px 0 18px}.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.controls,.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}button{font:inherit;cursor:pointer;background:#faf7ff;color:#281833;border:1px solid #c9b5d7;border-radius:12px;min-height:43px;padding:6px 11px}button:hover{background:#fff0bb}button:focus-visible{outline:3px solid #603387;outline-offset:2px}button[aria-pressed=true]{background:#592d75;color:white;border-color:#592d75}.answers button{font-size:clamp(23px,4vw,33px)}.jump button{min-width:43px}.jump button[aria-current=step]{outline:2px solid #603387}.done{background:#fff0bb}.primary{background:#592d75;color:white}.primary:hover{background:#47235d}.unanswered{color:#873b58}.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.result{padding:10px;border-radius:10px;background:#f7f1fc}.result strong{display:block}@media(max-width:500px){.sheet{width:100%}header{gap:8px}.controls{justify-content:space-between}}
+.explanation{margin:7px 0 0;font-size:.92em}.result:has(.explanation){padding:14px}.mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}.mode button{min-height:36px;font-size:.88em}.feedback{margin:12px 0;padding:12px 15px;border-radius:12px;color:#27223a}.feedback p{margin:4px 0 0}.feedback.right,.answers button.correct{background:#dcf3e2;border-color:#83b591;color:#17452c}.feedback.wrong,.answers button.incorrect{background:#ffe4e9;border-color:#d88c9a;color:#732e44}.answers button:disabled{opacity:1;cursor:default}.score{font-size:clamp(23px,5vw,36px);font-weight:800}.explanation{margin-bottom:9px}
+.stem{font-size:1.08rem;white-space:pre-wrap;margin:12px 0 16px}
+.answers{grid-template-columns:1fr}
+.answers button{font-size:1rem;text-align:left;padding:10px 14px;white-space:pre-wrap}
+.answers .choice-number{font-weight:750;margin-right:9px}
+.controls{justify-content:space-between}.jump{margin-top:20px}
+.bank{white-space:pre-wrap;padding:10px 14px;border:1px solid #d9cfe5;border-radius:8px}
+.illustrations{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.illustrations img{display:block;height:auto;max-width:100%;max-height:280px;object-fit:contain}
+#write-answer{display:grid;gap:8px}
+#write-answer input{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #786b86;border-radius:8px}
+#write-answer button{justify-self:start}
+u{text-decoration-thickness:.1em;text-underline-offset:.15em}
+</style>
+</head>
+<body><main>
+<header><span class="mascot" aria-hidden="true">🐱</span><div><p>서울대 한국어 5B · 6단원</p><h1>윤쌤의 6단원 쪽지시험</h1></div></header>
+<section id="app" aria-label="쪽지시험"></section>
+<noscript>퀴즈를 풀려면 JavaScript를 켜 주세요.</noscript>
+</main><script>
+const questions = [{"num": 1, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "요즘 그 백화점은 90% 세일 등 (  ) 할인 행사를 계속하고 있다.", "choices": ["불쑥", "과연", "파격", "오로지"], "images": [], "note": "일반적인 범위를 크게 벗어난 할인에는 ‘파격 할인’을 쓴다.", "key": [3]}, {"num": 2, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "대학교에 입학하면 공부하기가 힘들 것이다. 하지만 나는 아무리 힘들더라도 열심히 할 (  )이/가 되어 있다.", "choices": ["각오", "기질", "감정", "열정"], "images": [], "note": "어려움에도 각오를 다졌으므로 ‘각오가 되어 있다’가 알맞다.", "key": [1]}, {"num": 3, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "남자친구가 바쁘다면서 나와 한 약속을\n(  ) 미루고 있어서 답답하다.", "choices": ["애지중지", "차일피일", "동문서답", "십년감수"], "images": [], "note": "‘차일피일’은 오늘 내일 하며 계속 미루는 모습을 나타낸다.", "key": [2]}, {"num": 4, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "아침을 (  ) 시작하려면 아침 식사를 꼭 하는 것이 좋다.", "choices": ["어렴풋이", "활기차게", "정교하게", "신중하게"], "images": [], "note": "‘활기차게’는 생기와 에너지가 넘치는 상태를 나타낸다.", "key": [2]}, {"num": 5, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "이건 나나 씨를 위해 특별히 준비한 선물이니까 (  ) 말고 받으세요.", "choices": ["감탄하지", "사양하지", "감동하지", "양보하지"], "images": [], "note": "특별히 준비한 선물을 거절하지 말라는 뜻으로 ‘사양하지 말고’를 쓴다.", "key": [2]}, {"num": 6, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "우리 할아버지 세대는 여러 큰일을 겪으면서 (  ) 삶을 살아오셨다.", "choices": ["파란만장한", "우왕좌왕한", "완전무결한", "속수무책인"], "images": [], "note": "큰 변화와 굴곡이 많은 삶을 ‘파란만장한 삶’이라고 한다.", "key": [1]}, {"num": 7, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "그 일을 끝내는 데에 §적어도¶ 이틀이 걸린다.", "choices": ["잔뜩", "유독", "최대한", "최소한"], "images": [], "note": "‘최소한’은 그것보다 더 적지는 않다는 뜻이다.", "key": [4]}, {"num": 8, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "무엇이든지 아껴 쓰는 생활이 이미 §버릇이 되어 익숙해졌다¶.", "choices": ["신중하다", "몸에 뱄다", "인상적이다", "열정적이다"], "images": [], "note": "반복한 행동이 습관이 되면 ‘몸에 뱄다’고 한다.", "key": [2]}, {"num": 9, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "그 사람의 글은 §깔끔하고 간단해서¶ 읽기가 쉽다.", "choices": ["강인해서", "소박해서", "진지해서", "간결해서"], "images": [], "note": "글이 군더더기 없이 깔끔하고 짧으면 ‘간결하다’고 한다.", "key": [4]}, {"num": 10, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "이 사진을 §줄여서 작게 만들어¶ 주세요.", "choices": ["축소해", "확대해", "복사해", "확장해"], "images": [], "note": "사진의 크기를 줄이는 것은 ‘축소하다’이다.", "key": [1]}, {"num": 11, "section": "[문법]", "instruction": "※ [11~16] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "날씨가 (      ) 두꺼운 옷을 입고 나왔다.", "choices": ["춥기에", "춥다면", "추움으로써", "추울뿐더러"], "images": [], "note": "‘-기에’는 두꺼운 옷을 입은 이유가 추운 날씨였다는 뜻이다.", "key": [1]}, {"num": 12, "section": "[문법]", "instruction": "※ [11~16] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "문화체험 때 탔던 경주월드 롤러코스터는 (      ).", "choices": ["무서웠던 탓이다", "무섭기 그지없었다", "무서웠음에 틀림없다", "무섭지 않았을까 한다"], "images": [], "note": "‘-기 그지없다’는 두려움이 매우 컸다는 것을 강조한다.", "key": [2]}, {"num": 13, "section": "[문법]", "instruction": "※ [11~16] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "사람들이 저렇게 많은 것을 보니 그 영화가 (      ).", "choices": ["재미있는 면이 있다", "재미있으면 그만이다", "재미있음에 틀림없다", "재미있다는 점이 특징적이다"], "images": [], "note": "사람이 많은 것을 근거로 영화가 재미있을 것이라고 강하게 추측한다.", "key": [3]}, {"num": 14, "section": "[문법]", "instruction": "※ [11~16] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "운전은 누구나 잘할 수 있지만 버스 운전은 여자보다 남자가 더 (      ).", "choices": ["잘할 지경이다", "잘하면 그만이다", "잘한다는 데에 있다", "잘하지 않을까 한다"], "images": [], "note": "‘-지 않을까 한다’는 단정하지 않고 자신의 추측이나 생각을 말한다.", "key": [4]}, {"num": 15, "section": "[문법]", "instruction": "※ [11~16] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "이 꽃병은 은은한 색과 (      ).", "choices": ["소박한 모양으로 꼽는다", "소박한 모양임에 틀림없다", "소박한 모양이 특징적이다", "소박한 모양을 들 수 있다"], "images": [], "note": "은은한 색과 소박한 모양이 이 꽃병을 구별하는 특징이다.", "key": [3]}, {"num": 16, "section": "[문법]", "instruction": "※ [11~16] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "BTS는 한국을 대표하는 (      ).", "choices": ["가수로 꼽힌다", "가수에 그친다", "가수를 들 수 있다", "가수의 비중이 높다"], "images": [], "note": "‘-로 꼽힌다’는 여러 대상 중 대표적인 예로 선택된다는 뜻이다.", "key": [1]}, {"num": 17, "section": "[문법]", "instruction": "※ [17~20] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["대학교에 합격해서 §기쁘기 그지없다.\n¶", "우리 집주인 아주머니는 §친절하기 그지없다.\n¶", "사람이 많은 버스는 정말 §불편하기 그지없다.\n¶", "아르바이트를 해서 돈을 많이 §벌기 그지없다.\n¶"], "images": [], "note": "‘-기 그지없다’는 감정이나 상태의 정도를 강조한다. 여기서는 ‘돈을 많이 벌었다’가 알맞다.", "key": [4]}, {"num": 18, "section": "[문법]", "instruction": "※ [17~20] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["친구가 온다고 §하기에¶ 방을 청소했다.", "모자가 §예쁘기에¶ 친구에게 주려고 하나 더 샀\n다.", "예전에는 김치를 못 §먹기에¶ 지금은 먹을 수\n있다.", "내일 시험이 §있기에¶ 오늘은 집에서 공부만 해\n야 한다."], "images": [], "note": "예전과 지금을 대조하므로 ‘못 먹었지만’이 자연스럽다.", "key": [3]}, {"num": 19, "section": "[문법]", "instruction": "※ [17~20] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["이번 일은 그 사람의 §실수임에 틀림없다¶.", "공부를 안 해서 시험 성적이 §좋을 것임에 ¶\n§틀림없다¶.", "여러 상황을 생각해보면 그 사람이 그 일을\n§했음에 틀림없다¶.", "많은 사람이 줄을 서 있는 것을 보니 저 식\n당은 음식이 §맛있음에 틀림없다¶."], "images": [], "note": "공부를 하지 않은 것이 근거라면 좋은 성적보다 ‘성적이 좋지 않을 것임에 틀림없다’가 자연스럽다.", "key": [2]}, {"num": 20, "section": "[문법]", "instruction": "※ [17~20] 다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["이 노래는 올해 최고의 유행곡으로 §꼽힌다¶.", "외국인에게 인사동은 전통문화의 거리로 §꼽¶\n§는다¶.", "한국인들은 김치를 한국의 대표적인 음식으\n로 §꼽는다¶.", "이 도시는 싸고 깨끗한 숙박시설이 가장 큰\n장점으로 §꼽힌다¶."], "images": [], "note": "‘인사동은’이 평가받는 대상이므로 ‘전통문화의 거리로 꼽힌다’가 알맞다.", "key": [2]}];
+'use strict';
+const app = document.querySelector('#app');
+const symbols = ['①','②','③','④'];
+let responses = Array(questions.length).fill(0);
+let instant = true;
+let graded = false;
+const isExcluded = q => !q.model && q.key.length === 0;
+const escape = text => text.replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const marks = text => escape(text).replace(/§/g,'<u>').replace(/¶/g,'</u>');
+const normalize = text => text.normalize('NFC').replace(/[\s.,!?。？！]/g,'');
+const keyText = q => q.model ? escape(q.model) : q.key.length ? q.key.map(k => symbols[k-1]).join(' / ') : '채점 제외';
+const isCorrect = i => {
+  const q = questions[i];
+  return q.model ? q.accept.includes(normalize(String(responses[i]))) : q.key.includes(responses[i]);
+};
+const answerText = (q, value) => q.model ? escape(String(value)) : (symbols[value-1] || '미응답');
+
+function view(i, focus = false) {
+  const q = questions[i];
+  const picked = responses[i];
+  const show = graded || (instant && picked !== 0);
+  const feedback = show
+    ? '<div class="feedback '+(isCorrect(i) ? 'right':'wrong')+'" role="status"><strong>'+
+      (isExcluded(q) ? '채점 제외' : (isCorrect(i) ? '정답이에요.':'다시 확인해 보세요.')+(q.model ? ' 예시 답안 ' : ' 정답 ')+keyText(q))+'</strong><p>'+escape(q.note)+'</p></div>'
+    : '';
+  app.innerHTML =
+    '<div class="meta"><strong id="question-title" tabindex="-1">문제 '+q.num+' / '+questions.length+'</strong><span>'+escape(q.section)+'</span></div>'+
+    '<div class="mode"><span>'+(instant ? '한 문제씩 풀이':'시험 모드')+'</span>'+
+    (!graded ? '<button type="button" id="mode">'+(instant ? '시험 모드로 바꾸기':'한 문제씩 풀이로 바꾸기')+'</button>' : '')+'</div>'+
+    '<p>'+marks(q.instruction)+'</p>'+
+    (q.bank ? '<p class="bank"><strong>보기</strong><br>'+marks(q.bank)+'</p>' : '')+
+    (q.prompt ? '<p class="stem">'+marks(q.prompt)+'</p>' : '')+
+    (q.images.length ? '<div class="illustrations">'+q.images.map(src=>'<img src="'+src+'" alt="원본 문제 그림">').join('')+'</div>' : '')+
+    (q.model ? '<form id="write-answer"><label for="written">빈칸에 들어갈 답</label>'+
+      (q.multi ? '<small>빈칸 순서대로 쉼표로 구분해 입력하세요.</small>' : '')+
+      '<input id="written" name="written" autocomplete="off" value="'+(picked ? escape(String(picked)) : '')+'"'+(show?' disabled':'')+'>'+
+      (show ? '' : '<button type="submit">답 저장</button>')+'</form>' : '')+
+    '<div class="answers">'+q.choices.map((choice,j) => {
+      const value = j+1;
+      const style = show ? (q.key.includes(value) ? 'correct' : (picked===value ? 'incorrect':'')) : '';
+      return '<button type="button" data-choice="'+value+'" class="'+style+'" aria-pressed="'+
+        (picked===value)+'"'+(show?' disabled':'')+'><span class="choice-number">'+symbols[j]+
+        '</span>'+marks(choice)+'</button>';
+    }).join('')+'</div>'+feedback+
+    '<div class="controls"><button type="button" id="previous"'+(!i?' disabled':'')+'>이전</button>'+
+    '<button type="button" id="next" class="primary">'+(graded ? '결과로 돌아가기':(i===questions.length-1?'채점 결과 보기':'다음'))+'</button></div>'+
+    '<nav class="jump" aria-label="문항 이동">'+responses.map((v,j)=>
+      '<button type="button" data-jump="'+j+'" class="'+(v?'done':'')+'"'+(j===i?' aria-current="step"':'')+'>'+(j+1)+'</button>').join('')+'</nav>';
+  const form=app.querySelector('#write-answer');
+  const field=app.querySelector('#written');
+  const saveWritten=()=>{ if(field && !field.disabled && field.value.trim()) responses[i]=field.value.trim(); };
+  form?.addEventListener('submit',event=>{
+    event.preventDefault();
+    saveWritten();
+    if(responses[i]){ view(i); (instant ? app.querySelector('#next') : app.querySelector('#written')).focus(); }
+  });
+  app.querySelector('#mode')?.addEventListener('click',() => { saveWritten(); instant=!instant; view(i,true); });
+  app.querySelector('#previous').addEventListener('click',() => { saveWritten(); if(i) view(i-1,true); });
+  app.querySelector('#next').addEventListener('click',() => {
+    if(graded) return summary();
+    saveWritten();
+    if(instant && field && !field.disabled && responses[i]) return view(i,true);
+    if(i<questions.length-1) return view(i+1,true);
+    const incomplete=responses.findIndex((answer,j)=>!answer&&!isExcluded(questions[j]));
+    if(incomplete>=0) {
+      alert('아직 답하지 않은 문항이 있어요.');
+      return view(incomplete,true);
+    }
+    graded=true;
+    summary();
+  });
+  app.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click',() => {
+    responses[i]=Number(button.dataset.choice);
+    view(i);
+    (instant ? app.querySelector('#next') : app.querySelector('[data-choice="'+responses[i]+'"]')).focus();
+  }));
+  app.querySelectorAll('[data-jump]').forEach(button => button.addEventListener('click',() => {saveWritten();view(Number(button.dataset.jump),true);}));
+  if(focus) app.querySelector('#question-title').focus();
+}
+
+function summary() {
+  const score=responses.filter((_,i)=>isCorrect(i)).length;
+  app.innerHTML='<h2 id="summary-title" tabindex="-1">채점 결과</h2><p class="score">'+score+' / '+questions.filter(q=>!isExcluded(q)).length+'</p>'+
+    '<div class="list">'+questions.map((q,i)=>
+      '<div class="result"><strong>'+q.num+'번 · '+(isExcluded(q)?'채점 제외':isCorrect(i)?'정답':'오답')+'</strong>'+
+      '<p>내 답 '+answerText(q,responses[i])+ (q.model ? ' · 예시 답안 ' : ' · 정답 ')+keyText(q)+'</p><p class="explanation">'+
+      escape(q.note)+'</p><button type="button" data-review="'+i+'">문제 다시 보기</button></div>').join('')+
+    '</div><div class="controls"><button type="button" id="restart" class="primary">다시 풀기</button></div>';
+  app.querySelector('#restart').addEventListener('click',() => {
+    responses=Array(questions.length).fill(0);
+    graded=false;
+    view(0,true);
+  });
+  app.querySelectorAll('[data-review]').forEach(button => button.addEventListener('click',() => view(Number(button.dataset.review),true)));
+  app.querySelector('#summary-title').focus();
+}
+view(0);
+
+</script></body></html>

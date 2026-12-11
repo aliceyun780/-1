@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 5A 4단원 쪽지시험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff0bb;color:#291f3b;font:17px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(14px,3vw,38px)}header{display:flex;align-items:center;gap:16px;margin-bottom:16px}.mascot{font-size:clamp(35px,7vw,65px)}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,5vw,44px)}section{background:white;padding:clamp(12px,3vw,28px);border:1px solid #d4cedc;border-radius:25px;box-shadow:0 10px 25px #3d24501b}.meta{display:flex;justify-content:space-between;gap:12px}.sheet{display:block;width:100%;height:auto;margin:12px 0 18px}.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.controls,.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}button{font:inherit;cursor:pointer;background:#faf7ff;color:#281833;border:1px solid #c9b5d7;border-radius:12px;min-height:43px;padding:6px 11px}button:hover{background:#fff0bb}button:focus-visible{outline:3px solid #603387;outline-offset:2px}button[aria-pressed=true]{background:#592d75;color:white;border-color:#592d75}.answers button{font-size:clamp(23px,4vw,33px)}.jump button{min-width:43px}.jump button[aria-current=step]{outline:2px solid #603387}.done{background:#fff0bb}.primary{background:#592d75;color:white}.primary:hover{background:#47235d}.unanswered{color:#873b58}.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.result{padding:10px;border-radius:10px;background:#f7f1fc}.result strong{display:block}@media(max-width:500px){.sheet{width:100%}header{gap:8px}.controls{justify-content:space-between}}
+.explanation{margin:7px 0 0;font-size:.92em}.result:has(.explanation){padding:14px}.mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}.mode button{min-height:36px;font-size:.88em}.feedback{margin:12px 0;padding:12px 15px;border-radius:12px;color:#27223a}.feedback p{margin:4px 0 0}.feedback.right,.answers button.correct{background:#dcf3e2;border-color:#83b591;color:#17452c}.feedback.wrong,.answers button.incorrect{background:#ffe4e9;border-color:#d88c9a;color:#732e44}.answers button:disabled{opacity:1;cursor:default}.score{font-size:clamp(23px,5vw,36px);font-weight:800}.explanation{margin-bottom:9px}
+.stem{font-size:1.08rem;white-space:pre-wrap;margin:12px 0 16px}
+.answers{grid-template-columns:1fr}
+.answers button{font-size:1rem;text-align:left;padding:10px 14px;white-space:pre-wrap}
+.answers .choice-number{font-weight:750;margin-right:9px}
+.controls{justify-content:space-between}.jump{margin-top:20px}
+.bank{white-space:pre-wrap;padding:10px 14px;border:1px solid #d9cfe5;border-radius:8px}
+.illustrations{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.illustrations img{display:block;height:auto;max-width:100%;max-height:280px;object-fit:contain}
+#write-answer{display:grid;gap:8px}
+#write-answer input{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #786b86;border-radius:8px}
+#write-answer button{justify-self:start}
+u{text-decoration-thickness:.1em;text-underline-offset:.15em}
+</style>
+</head>
+<body><main>
+<header><span class="mascot" aria-hidden="true">🐱</span><div><p>서울대 한국어 5A · 4단원</p><h1>윤쌤의 4단원 쪽지시험</h1></div></header>
+<section id="app" aria-label="쪽지시험"></section>
+<noscript>퀴즈를 풀려면 JavaScript를 켜 주세요.</noscript>
+</main><script>
+const questions = [{"num": 1, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "이번에 맡은 (  )을/를 잘 처리해서 과장으로 승진했다.", "choices": ["업무", "인재", "일당", "담당"], "images": [], "note": "직장에서 맡아 처리하는 일은 ‘업무’이다.", "key": [1]}, {"num": 2, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "(  )이란 일 년 동안 직장에서 받는 돈의 전체를 말한다.", "choices": ["주급", "일당", "월급", "연봉"], "images": [], "note": "일 년 동안 받는 급여의 전체를 ‘연봉’이라고 한다.", "key": [4]}, {"num": 3, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "대화를 하면서 지원자를 평가하는 것을\n(  )(이)라고 한다.", "choices": ["면접", "필기시험", "모집 공고", "서류 전형"], "images": [], "note": "대화를 통해 지원자를 평가하는 절차는 ‘면접’이다.", "key": [1]}, {"num": 4, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "10년 후를 생각해서 자신이 전문가가 되고 싶은 (  )에서 열심히 일하겠다는 마음으로 직업을 선택하는 것이 중요하다.", "choices": ["적성", "분야", "전망", "수당"], "images": [], "note": "전문가가 되고 싶은 일의 영역을 ‘분야’라고 한다.", "key": [2]}, {"num": 5, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "지원자가 대학교에서 어떤 과목을 들었는지, 또 학점은 좋았는지를 알고 싶다면 지원자의 (  )를 보면 된다.", "choices": ["이력서", "자기소개서", "성적증명서", "졸업증명서"], "images": [], "note": "수강 과목과 학점은 ‘성적증명서’로 확인할 수 있다.", "key": [3]}, {"num": 6, "section": "[어휘]", "instruction": "※ [1~6] 다음 (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "어떤 일을 잘 (  ) 나도 전문적인 지식이 있어야 하고, 상황에 따라서 여러 사람의 협력이 필요하기도 하다.", "choices": ["반환하려면", "제출하려면", "수행하려면", "확장하려면"], "images": [], "note": "주어진 일을 맡아 해내는 것은 ‘수행하다’이다.", "key": [3]}, {"num": 7, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "김해 시장에 가면 §여러 종류¶ 음식들을 팔고 있다.", "choices": ["각종", "기타", "별도", "일체"], "images": [], "note": "‘각종’은 여러 종류를 가리킨다.", "key": [1]}, {"num": 8, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "대부분의 기업들은 지원 서류를 §되돌려 주지¶ 않는다.", "choices": ["살피지", "등장하지", "반환하지", "확장하지"], "images": [], "note": "받은 것을 주인에게 돌려주는 것은 ‘반환하다’이다.", "key": [3]}, {"num": 9, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "나는 한국어 능력을 §높이기¶ 위해 인제대학교에서 한국어를 공부하고 있다.", "choices": ["끌기", "기울이기", "조정하기", "향상시키기"], "images": [], "note": "능력이나 실력을 더 높이는 것은 ‘향상시키다’이다.", "key": [4]}, {"num": 10, "section": "[어휘]", "instruction": "※ [7~10] 다음 밑줄 친 부분과 의미가 비슷한 것을 고르십시오.", "prompt": "한국어 말하기 대회에서 1등을 하면 상금 천만 원을 주는데 §꽤 많은¶ 금액이다.", "choices": ["낯설은", "상당한", "유망한", "바람직한"], "images": [], "note": "‘상당한’은 수나 양이 꽤 많거나 크다는 뜻이다.", "key": [2]}, {"num": 11, "section": "[어휘]", "instruction": "※ [11~15] 다음을 읽고 제시된 단어 중에서 알맞은 것을 골라 (    )에 넣으십시오.", "prompt": "㉠", "choices": [], "bank": "“( ㉠ )을/를 찾습니다”\n저희 서울 컴퓨터는 사업 ( ㉡ )에 따라\n( ㉢ ) 신입 사원을 모집하고 있습니다.\n모집 부문 : 영업(국내/해외) 개발\n채용 인원 : 00명\n지원 자격 : 전문대 졸업 이상자,\n남자는 병역 필 또는 ( ㉣ )\n모집 기간 : 20xx년 3월 1일 ~ 3월 25일\n전형 절차 : 1차 ( ㉤ )/2차 필기시험/3차 면접\n합격자 발표: 20xx년 3월 30일에 개별 통지함.\n[단어 선택: 인재, 확장, 면제자, 서류 전형,\n아래와 같이]", "images": [], "note": "채용 공고에서 능력 있는 사람을 찾을 때 ‘인재를 찾습니다’라고 한다.", "model": "인재", "accept": ["인재"], "multi": false}, {"num": 12, "section": "[어휘]", "instruction": "※ [11~15] 다음을 읽고 제시된 단어 중에서 알맞은 것을 골라 (    )에 넣으십시오.", "prompt": "㉡", "choices": [], "bank": "“( ㉠ )을/를 찾습니다”\n저희 서울 컴퓨터는 사업 ( ㉡ )에 따라\n( ㉢ ) 신입 사원을 모집하고 있습니다.\n모집 부문 : 영업(국내/해외) 개발\n채용 인원 : 00명\n지원 자격 : 전문대 졸업 이상자,\n남자는 병역 필 또는 ( ㉣ )\n모집 기간 : 20xx년 3월 1일 ~ 3월 25일\n전형 절차 : 1차 ( ㉤ )/2차 필기시험/3차 면접\n합격자 발표: 20xx년 3월 30일에 개별 통지함.\n[단어 선택: 인재, 확장, 면제자, 서류 전형,\n아래와 같이]", "images": [], "note": "사업 규모를 넓히는 것은 ‘사업 확장’이다.", "model": "확장", "accept": ["확장"], "multi": false}, {"num": 13, "section": "[어휘]", "instruction": "※ [11~15] 다음을 읽고 제시된 단어 중에서 알맞은 것을 골라 (    )에 넣으십시오.", "prompt": "㉢", "choices": [], "bank": "“( ㉠ )을/를 찾습니다”\n저희 서울 컴퓨터는 사업 ( ㉡ )에 따라\n( ㉢ ) 신입 사원을 모집하고 있습니다.\n모집 부문 : 영업(국내/해외) 개발\n채용 인원 : 00명\n지원 자격 : 전문대 졸업 이상자,\n남자는 병역 필 또는 ( ㉣ )\n모집 기간 : 20xx년 3월 1일 ~ 3월 25일\n전형 절차 : 1차 ( ㉤ )/2차 필기시험/3차 면접\n합격자 발표: 20xx년 3월 30일에 개별 통지함.\n[단어 선택: 인재, 확장, 면제자, 서류 전형,\n아래와 같이]", "images": [], "note": "‘아래와 같이’는 뒤에 이어지는 모집 조건을 소개한다.", "model": "아래와 같이", "accept": ["아래와같이"], "multi": false}, {"num": 14, "section": "[어휘]", "instruction": "※ [11~15] 다음을 읽고 제시된 단어 중에서 알맞은 것을 골라 (    )에 넣으십시오.", "prompt": "㉣", "choices": [], "bank": "“( ㉠ )을/를 찾습니다”\n저희 서울 컴퓨터는 사업 ( ㉡ )에 따라\n( ㉢ ) 신입 사원을 모집하고 있습니다.\n모집 부문 : 영업(국내/해외) 개발\n채용 인원 : 00명\n지원 자격 : 전문대 졸업 이상자,\n남자는 병역 필 또는 ( ㉣ )\n모집 기간 : 20xx년 3월 1일 ~ 3월 25일\n전형 절차 : 1차 ( ㉤ )/2차 필기시험/3차 면접\n합격자 발표: 20xx년 3월 30일에 개별 통지함.\n[단어 선택: 인재, 확장, 면제자, 서류 전형,\n아래와 같이]", "images": [], "note": "병역 의무를 마쳤거나 병역을 면제받은 사람을 뜻한다.", "model": "면제자", "accept": ["면제자"], "multi": false}, {"num": 15, "section": "[어휘]", "instruction": "※ [11~15] 다음을 읽고 제시된 단어 중에서 알맞은 것을 골라 (    )에 넣으십시오.", "prompt": "㉤", "choices": [], "bank": "“( ㉠ )을/를 찾습니다”\n저희 서울 컴퓨터는 사업 ( ㉡ )에 따라\n( ㉢ ) 신입 사원을 모집하고 있습니다.\n모집 부문 : 영업(국내/해외) 개발\n채용 인원 : 00명\n지원 자격 : 전문대 졸업 이상자,\n남자는 병역 필 또는 ( ㉣ )\n모집 기간 : 20xx년 3월 1일 ~ 3월 25일\n전형 절차 : 1차 ( ㉤ )/2차 필기시험/3차 면접\n합격자 발표: 20xx년 3월 30일에 개별 통지함.\n[단어 선택: 인재, 확장, 면제자, 서류 전형,\n아래와 같이]", "images": [], "note": "지원 서류로 먼저 평가하며, 그다음에 필기시험과 면접을 본다.", "model": "서류 전형", "accept": ["서류전형"], "multi": false}, {"num": 16, "section": "[문법]", "instruction": "※ [16~20] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "김치 (      )에 좋아하는 한국 음식이 있어요?", "choices": ["및", "외", "단", "너나없이"], "images": [], "note": "‘외에’는 김치를 제외한 다른 음식을 묻는다.", "key": [2]}, {"num": 17, "section": "[문법]", "instruction": "※ [16~20] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "필기시험에 합격한 (      ) 면접시험의 기회가 있다.", "choices": ["사람인지", "사람이나마", "사람에 한하여", "사람에 불과하여"], "images": [], "note": "‘-에 한하여’는 면접 기회가 필기시험 합격자에게만 주어진다는 뜻이다.", "key": [3]}, {"num": 18, "section": "[문법]", "instruction": "※ [16~20] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "빨간색이 뜨거운 사랑을 (      ) 파란색은 차가운 지성을 나타낸다.", "choices": ["나타낸다면", "나타내다시피", "나타내는 사이에", "나타낼 줄 알았는데"], "images": [], "note": "‘-다면’으로 빨간색과 파란색이 나타내는 의미를 대조한다.", "key": [1]}, {"num": 19, "section": "[문법]", "instruction": "※ [16~20] (    )에 들어갈 가장 알맞은 것을 고르십시오.", "prompt": "이번 금요일에는 인제대학교에서 주최하는 축제를 (      ) 많은 참석 바랍니다.", "choices": ["하고자", "하오니", "함에 따라", "하는 한이 있어도"], "images": [], "note": "공식 안내문에서 ‘-오니’로 앞의 내용을 이유나 배경으로 제시하고 참석을 요청한다.", "key": [2]}, {"num": 20, "section": "[문법]", "instruction": "다음 밑줄 친 부분이 §틀린¶ 것을 고르십시오.", "prompt": "", "choices": ["§이메일 외에¶ 다른 연락처를 써 주세요.", "내가 털털한 편§이다면¶ 남편은 꼼꼼한 편이\n다.", "키가 162cm 이상인 사람§에 한하여¶ 그 회사\n에서 일할 자격을 주고 있다.", "전에 없던 §가족 형태의 예로¶ 입양 가족, 한\n부모 가족, 기러기 가족 §등이 있다¶."], "images": [], "note": "여기서는 명사에 붙는 ‘편이라면’이 자연스럽다.", "key": [2]}];
+'use strict';
+const app = document.querySelector('#app');
+const symbols = ['①','②','③','④'];
+let responses = Array(questions.length).fill(0);
+let instant = true;
+let graded = false;
+const isExcluded = q => !q.model && q.key.length === 0;
+const escape = text => text.replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const marks = text => escape(text).replace(/§/g,'<u>').replace(/¶/g,'</u>');
+const normalize = text => text.normalize('NFC').replace(/[\s.,!?。？！]/g,'');
+const keyText = q => q.model ? escape(q.model) : q.key.length ? q.key.map(k => symbols[k-1]).join(' / ') : '채점 제외';
+const isCorrect = i => {
+  const q = questions[i];
+  return q.model ? q.accept.includes(normalize(String(responses[i]))) : q.key.includes(responses[i]);
+};
+const answerText = (q, value) => q.model ? escape(String(value)) : (symbols[value-1] || '미응답');
+
+function view(i, focus = false) {
+  const q = questions[i];
+  const picked = responses[i];
+  const show = graded || (instant && picked !== 0);
+  const feedback = show
+    ? '<div class="feedback '+(isCorrect(i) ? 'right':'wrong')+'" role="status"><strong>'+
+      (isExcluded(q) ? '채점 제외' : (isCorrect(i) ? '정답이에요.':'다시 확인해 보세요.')+(q.model ? ' 예시 답안 ' : ' 정답 ')+keyText(q))+'</strong><p>'+escape(q.note)+'</p></div>'
+    : '';
+  app.innerHTML =
+    '<div class="meta"><strong id="question-title" tabindex="-1">문제 '+q.num+' / '+questions.length+'</strong><span>'+escape(q.section)+'</span></div>'+
+    '<div class="mode"><span>'+(instant ? '한 문제씩 풀이':'시험 모드')+'</span>'+
+    (!graded ? '<button type="button" id="mode">'+(instant ? '시험 모드로 바꾸기':'한 문제씩 풀이로 바꾸기')+'</button>' : '')+'</div>'+
+    '<p>'+marks(q.instruction)+'</p>'+
+    (q.bank ? '<p class="bank"><strong>보기</strong><br>'+marks(q.bank)+'</p>' : '')+
+    (q.prompt ? '<p class="stem">'+marks(q.prompt)+'</p>' : '')+
+    (q.images.length ? '<div class="illustrations">'+q.images.map(src=>'<img src="'+src+'" alt="원본 문제 그림">').join('')+'</div>' : '')+
+    (q.model ? '<form id="write-answer"><label for="written">빈칸에 들어갈 답</label>'+
+      (q.multi ? '<small>빈칸 순서대로 쉼표로 구분해 입력하세요.</small>' : '')+
+      '<input id="written" name="written" autocomplete="off" value="'+(picked ? escape(String(picked)) : '')+'"'+(show?' disabled':'')+'>'+
+      (show ? '' : '<button type="submit">답 저장</button>')+'</form>' : '')+
+    '<div class="answers">'+q.choices.map((choice,j) => {
+      const value = j+1;
+      const style = show ? (q.key.includes(value) ? 'correct' : (picked===value ? 'incorrect':'')) : '';
+      return '<button type="button" data-choice="'+value+'" class="'+style+'" aria-pressed="'+
+        (picked===value)+'"'+(show?' disabled':'')+'><span class="choice-number">'+symbols[j]+
+        '</span>'+marks(choice)+'</button>';
+    }).join('')+'</div>'+feedback+
+    '<div class="controls"><button type="button" id="previous"'+(!i?' disabled':'')+'>이전</button>'+
+    '<button type="button" id="next" class="primary">'+(graded ? '결과로 돌아가기':(i===questions.length-1?'채점 결과 보기':'다음'))+'</button></div>'+
+    '<nav class="jump" aria-label="문항 이동">'+responses.map((v,j)=>
+      '<button type="button" data-jump="'+j+'" class="'+(v?'done':'')+'"'+(j===i?' aria-current="step"':'')+'>'+(j+1)+'</button>').join('')+'</nav>';
+  const form=app.querySelector('#write-answer');
+  const field=app.querySelector('#written');
+  const saveWritten=()=>{ if(field && !field.disabled && field.value.trim()) responses[i]=field.value.trim(); };
+  form?.addEventListener('submit',event=>{
+    event.preventDefault();
+    saveWritten();
+    if(responses[i]){ view(i); (instant ? app.querySelector('#next') : app.querySelector('#written')).focus(); }
+  });
+  app.querySelector('#mode')?.addEventListener('click',() => { saveWritten(); instant=!instant; view(i,true); });
+  app.querySelector('#previous').addEventListener('click',() => { saveWritten(); if(i) view(i-1,true); });
+  app.querySelector('#next').addEventListener('click',() => {
+    if(graded) return summary();
+    saveWritten();
+    if(instant && field && !field.disabled && responses[i]) return view(i,true);
+    if(i<questions.length-1) return view(i+1,true);
+    const incomplete=responses.findIndex((answer,j)=>!answer&&!isExcluded(questions[j]));
+    if(incomplete>=0) {
+      alert('아직 답하지 않은 문항이 있어요.');
+      return view(incomplete,true);
+    }
+    graded=true;
+    summary();
+  });
+  app.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click',() => {
+    responses[i]=Number(button.dataset.choice);
+    view(i);
+    (instant ? app.querySelector('#next') : app.querySelector('[data-choice="'+responses[i]+'"]')).focus();
+  }));
+  app.querySelectorAll('[data-jump]').forEach(button => button.addEventListener('click',() => {saveWritten();view(Number(button.dataset.jump),true);}));
+  if(focus) app.querySelector('#question-title').focus();
+}
+
+function summary() {
+  const score=responses.filter((_,i)=>isCorrect(i)).length;
+  app.innerHTML='<h2 id="summary-title" tabindex="-1">채점 결과</h2><p class="score">'+score+' / '+questions.filter(q=>!isExcluded(q)).length+'</p>'+
+    '<div class="list">'+questions.map((q,i)=>
+      '<div class="result"><strong>'+q.num+'번 · '+(isExcluded(q)?'채점 제외':isCorrect(i)?'정답':'오답')+'</strong>'+
+      '<p>내 답 '+answerText(q,responses[i])+ (q.model ? ' · 예시 답안 ' : ' · 정답 ')+keyText(q)+'</p><p class="explanation">'+
+      escape(q.note)+'</p><button type="button" data-review="'+i+'">문제 다시 보기</button></div>').join('')+
+    '</div><div class="controls"><button type="button" id="restart" class="primary">다시 풀기</button></div>';
+  app.querySelector('#restart').addEventListener('click',() => {
+    responses=Array(questions.length).fill(0);
+    graded=false;
+    view(0,true);
+  });
+  app.querySelectorAll('[data-review]').forEach(button => button.addEventListener('click',() => view(Number(button.dataset.review),true)));
+  app.querySelector('#summary-title').focus();
+}
+view(0);
+
+</script></body></html>
