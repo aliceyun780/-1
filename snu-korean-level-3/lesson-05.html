@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3A · 5과 입어 보고 살걸 그랬어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3A · 5과</p><h1>입어 보고 살걸 그랬어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3A 본교재 및 단어장 5과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to be just right","vi":"đúng, vừa vặn","options":["구입하다","굽이 높다","딱 맞다","일시불"],"answer":2,"note":"딱 맞다 = to be just right / đúng, vừa vặn"},{"prompt":"to be squeezed in tightly","vi":"chật ních","options":["꽉 끼다","재킷","할부","적당하다"],"answer":0,"note":"꽉 끼다 = to be squeezed in tightly / chật ních"},{"prompt":"to be appropriate","vi":"thích hợp","options":["치수가 작다","상품","적당하다","헐렁하다"],"answer":2,"note":"적당하다 = to be appropriate / thích hợp"},{"prompt":"to be ample","vi":"rộng rãi","options":["넉넉하다","딱 맞다","할인","반품하다"],"answer":0,"note":"넉넉하다 = to be ample / rộng rãi"},{"prompt":"to fit loosely","vi":"rộng lùng thùng","options":["헐렁하다","결제하다","할인","소매가 없다"],"answer":0,"note":"헐렁하다 = to fit loosely / rộng lùng thùng"},{"prompt":"to have a small size","vi":"số đo nhỏ","options":["소매가 없다","치수가 작다","상품","일시불"],"answer":1,"note":"치수가 작다 = to have a small size / số đo nhỏ"},{"prompt":"to be sleeveless","vi":"không có tay áo","options":["치수가 작다","소매가 없다","통이 넓다","할인"],"answer":1,"note":"소매가 없다 = to be sleeveless / không có tay áo"},{"prompt":"for a garment to be roomy around the torso","vi":"thân áo rộng","options":["금액","소매가 없다","품이 크다","상품"],"answer":2,"note":"품이 크다 = for a garment to be roomy around the torso / thân áo rộng"},{"prompt":"to be wide","vi":"ống quần/áo rộng","options":["할인","통이 넓다","치수가 작다","상품"],"answer":1,"note":"통이 넓다 = to be wide / ống quần/áo rộng"},{"prompt":"to be high heeled","vi":"gót giày cao","options":["굽이 높다","상품","통이 넓다","반품하다"],"answer":0,"note":"굽이 높다 = to be high heeled / gót giày cao"},{"prompt":"product","vi":"sản phẩm","options":["품이 크다","배송비","소매가 없다","상품"],"answer":3,"note":"상품 = product / sản phẩm"},{"prompt":"discount","vi":"sự hạ giá","options":["치수가 작다","금액","할인","상품"],"answer":2,"note":"할인 = discount / sự hạ giá"},{"prompt":"shipping fee","vi":"phí vận chuyển","options":["굽이 높다","구입하다","소매가 없다","배송비"],"answer":3,"note":"배송비 = shipping fee / phí vận chuyển"},{"prompt":"to pay for; settle account","vi":"thanh toán","options":["결제하다","할부","상품","통이 넓다"],"answer":0,"note":"결제하다 = to pay for; settle account / thanh toán"},{"prompt":"sum; amount","vi":"số tiền","options":["할인","결제하다","배송비","금액"],"answer":3,"note":"금액 = sum; amount / số tiền"},{"prompt":"single payment","vi":"thanh toán một lần","options":["구입하다","상품","일시불","소매가 없다"],"answer":2,"note":"일시불 = single payment / thanh toán một lần"},{"prompt":"monthly installment plan","vi":"thanh toán trả góp","options":["굽이 높다","할부","결제하다","꽉 끼다"],"answer":1,"note":"할부 = monthly installment plan / thanh toán trả góp"},{"prompt":"to purchase","vi":"mua","options":["금액","결제하다","통이 넓다","구입하다"],"answer":3,"note":"구입하다 = to purchase / mua"},{"prompt":"to return a product","vi":"trả lại hàng","options":["소매가 없다","결제하다","치수가 작다","반품하다"],"answer":3,"note":"반품하다 = to return a product / trả lại hàng"},{"prompt":"jacket","vi":"áo khoác","options":["금액","재킷","할부","구입하다"],"answer":1,"note":"재킷 = jacket / áo khoác"},{"prompt":"버스가 벌써 떠났어요. 조금 더 일찍 나올걸 그랬어요.","options":["O","X"],"answer":0,"note":"버스를 놓친 뒤 일찍 나오지 않은 것을 후회해요."},{"prompt":"우산을 가져가지 그래요? (내가 우산을 가져가겠다고 약속한다.)","options":["O","X"],"answer":1,"note":"‘-지 그래요?’는 상대에게 권하는 말이에요. 내 약속은 ‘제가 우산을 가져갈게요’라고 해요."},{"prompt":"물이라도 주세요. (다른 음료는 고려할 필요 없이 처음부터 물만 원했다는 뜻이다.)","options":["O","X"],"answer":1,"note":"‘이라도’는 물을 최소한의 선택으로 제시해요. 물만 원하면 ‘물만 주세요’라고 해요."},{"prompt":"다음 주에 여행을 갈까 말까 아직 고민 중이에요.","options":["O","X"],"answer":0,"note":"‘갈까 말까’는 여행을 할지 아직 결정하지 못했다는 뜻이에요."},{"prompt":"가: 감기가 오래 가요. 나: 오늘은 일찍 쉬지 그래요?","options":["O","X"],"answer":0,"note":"‘쉬지 그래요?’는 상대에게 쉬라고 권하는 말이에요."},{"prompt":"가: 짐이 많은데 어떡하죠? 나: 도와 달라고 하지 그랬어요? (앞으로 해 볼 행동만 권하는 현재 제안이다.)","options":["O","X"],"answer":1,"note":"‘-지 그래요?’는 보통 상대에게 할 일을 권하고, ‘-지 그랬어요?’는 지나간 일에 아쉬운 대안을 말할 수 있어요."},{"prompt":"이미 이 셔츠를 사서 입고 있지만, 그때 살지 고민했다는 뜻으로 “지금 이 셔츠를 살까 말까 고민이에요”라고 말해요.","options":["O","X"],"answer":1,"note":"이미 지나간 고민은 ‘그때 살까 말까 고민했어요’라고 해요. ‘고민이에요’는 현재의 고민이에요."},{"prompt":"가: 구두가 조금 작아요. 나: 한 치수 큰 걸 신어 보지 그래요?","options":["O","X"],"answer":0,"note":"‘-지 그래요?’로 더 큰 구두를 신어 보라고 권해요."},{"prompt":"바쁘면 점심시간에 잠깐이라도 만나요.","options":["O","X"],"answer":0,"note":"시간이 넉넉하지 않아도 잠깐 만나는 것을 제안해요."},{"prompt":"입어 보고 살걸 그랬어요. (가게에서 실제로 입어 본 뒤 구매했다는 사실만 전한다.)","options":["O","X"],"answer":1,"note":"‘-을걸 그랬다’는 그때 하지 않은 행동이 지금 아쉽다는 뜻이에요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

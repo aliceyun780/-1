@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3B · 13과 지금 입고 있는 양복이 잘 어울려요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3B · 13과</p><h1>지금 입고 있는 양복이 잘 어울려요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3B 본교재 및 단어장 13과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"house warming party","vi":"tiệc tân gia","options":["(옷을) 차려입다","충분하다","남다","집들이"],"answer":3,"note":"집들이 = house warming party / tiệc tân gia"},{"prompt":"a first-birthday party for a child","vi":"tiệc thôi nôi","options":["돌잔치","(선물을) 마련하다","사회를 보다","(넥타이를) 매다"],"answer":0,"note":"돌잔치 = a first-birthday party for a child / tiệc thôi nôi"},{"prompt":"year-end party","vi":"tiệc tất niên","options":["(배낭을) 메다","송년회","(선물을) 마련하다","동창회"],"answer":1,"note":"송년회 = year-end party / tiệc tất niên"},{"prompt":"farewell party","vi":"tiệc chia tay","options":["송별회","(시계를) 차다","모자라다","(선물을) 마련하다"],"answer":0,"note":"송별회 = farewell party / tiệc chia tay"},{"prompt":"alumni reunion","vi":"hội đồng môn","options":["남다","동창회","(손님을) 대접하다","사회를 보다"],"answer":1,"note":"동창회 = alumni reunion / hội đồng môn"},{"prompt":"to decorate a room","vi":"trang trí phòng","options":["(방을) 꾸미다","(넥타이를) 매다","동창회","(가방을) 들다"],"answer":0,"note":"(방을) 꾸미다 = to decorate a room / trang trí phòng"},{"prompt":"to set the table for a meal","vi":"bày bàn ăn","options":["(상을) 차리다","(방을) 꾸미다","동창회","집들이"],"answer":0,"note":"(상을) 차리다 = to set the table for a meal / bày bàn ăn"},{"prompt":"to prepare a gift","vi":"chuẩn bị quà","options":["남다","(선물을) 마련하다","(상을) 차리다","(시계를) 차다"],"answer":1,"note":"(선물을) 마련하다 = to prepare a gift / chuẩn bị quà"},{"prompt":"to treat or serve guests","vi":"tiếp đãi khách","options":["(시계를) 차다","송별회","(선물을) 마련하다","(손님을) 대접하다"],"answer":3,"note":"(손님을) 대접하다 = to treat or serve guests / tiếp đãi khách"},{"prompt":"to be well dressed","vi":"lên đồ, sửa soạn (quần áo)","options":["(귀고리를) 하다","송년회","충분하다","(옷을) 차려입다"],"answer":3,"note":"(옷을) 차려입다 = to be well dressed / lên đồ, sửa soạn (quần áo)"},{"prompt":"to put on a tie","vi":"thắt cà vạt","options":["(시계를) 차다","돌잔치","(넥타이를) 매다","모자라다"],"answer":2,"note":"(넥타이를) 매다 = to put on a tie / thắt cà vạt"},{"prompt":"to put on a ring","vi":"đeo nhẫn","options":["돌잔치","(손님을) 대접하다","(반지를) 끼다","(배낭을) 메다"],"answer":2,"note":"(반지를) 끼다 = to put on a ring / đeo nhẫn"},{"prompt":"to wear earrings","vi":"đeo khuyên tai","options":["(귀고리를) 하다","(넥타이를) 매다","사회를 보다","집들이"],"answer":0,"note":"(귀고리를) 하다 = to wear earrings / đeo khuyên tai"},{"prompt":"to wear a watch","vi":"đeo đồng hồ","options":["(손님을) 대접하다","(상을) 차리다","(시계를) 차다","사회를 보다"],"answer":2,"note":"(시계를) 차다 = to wear a watch / đeo đồng hồ"},{"prompt":"to carry a bag in one’s hand","vi":"xách túi","options":["충분하다","(가방을) 들다","(손님을) 대접하다","(옷을) 차려입다"],"answer":1,"note":"(가방을) 들다 = to carry a bag in one’s hand / xách túi"},{"prompt":"to carry a backpack on one’s back","vi":"đeo ba lô","options":["송별회","(넥타이를) 매다","집들이","(배낭을) 메다"],"answer":3,"note":"(배낭을) 메다 = to carry a backpack on one’s back / đeo ba lô"},{"prompt":"to be sufficient","vi":"đủ","options":["(상을) 차리다","(옷을) 차려입다","모자라다","충분하다"],"answer":3,"note":"충분하다 = to be sufficient / đủ"},{"prompt":"to be short on; not enough","vi":"thiếu","options":["(넥타이를) 매다","충분하다","모자라다","(배낭을) 메다"],"answer":2,"note":"모자라다 = to be short on; not enough / thiếu"},{"prompt":"to be leftover","vi":"dư, thừa","options":["집들이","(상을) 차리다","남다","(방을) 꾸미다"],"answer":2,"note":"남다 = to be leftover / dư, thừa"},{"prompt":"to be a speaker/moderator","vi":"dẫn chương trình","options":["(손님을) 대접하다","사회를 보다","(반지를) 끼다","충분하다"],"answer":1,"note":"사회를 보다 = to be a speaker/moderator / dẫn chương trình"},{"prompt":"안내문을 붙이도록 행사장을 쉽게 찾았어요. (찾기 쉽게 하려고 안내문을 붙였다.)","options":["O","X"],"answer":1,"note":"목적이 되는 ‘행사장을 쉽게 찾다’를 ‘-도록’ 앞에 둬요."},{"prompt":"선물을 미리 준비했어야 했는데 깜빡했어요.","options":["O","X"],"answer":0,"note":"준비하지 않은 데 대한 아쉬움을 표현했어요."},{"prompt":"저분은 모자를 쓰고 있어요.","options":["O","X"],"answer":0,"note":"‘쓰고 있어요’는 모자를 쓴 상태가 계속됨을 뜻해요."},{"prompt":"뒤에 앉은 사람도 볼 수 있도록 글씨를 크게 썼어요.","options":["O","X"],"answer":0,"note":"잘 보이게 하려는 목적을 ‘-도록’으로 나타내요."},{"prompt":"미리 확인했어야 했는데 그냥 샀어요. (미리 확인을 했고 그 사실을 자랑한다.)","options":["O","X"],"answer":1,"note":"‘-었어야 했는데’는 했어야 할 일을 안 한 데 대한 아쉬움을 나타낼 수 있어요."},{"prompt":"누구나 잘 듣느라고 마이크를 준비했어요. (모두가 듣게 하려는 목적이다.)","options":["O","X"],"answer":1,"note":"어떤 결과가 가능하도록 준비했다면 ‘잘 들을 수 있도록’이라고 해요. ‘-느라고’는 목적 표현이 아니에요."},{"prompt":"늦을까 봐 집에서 일찍 나왔어요. (늦기를 바라서 일찍 나왔다.)","options":["O","X"],"answer":1,"note":"‘늦을까 봐’는 늦을 것이 걱정된다는 말이에요. 바람을 표현하는 말이 아니에요."},{"prompt":"버스가 끊길까 봐 일찍 나왔어요.","options":["O","X"],"answer":0,"note":"버스가 끊길까 걱정해서 일찍 나왔어요."},{"prompt":"수진 씨는 파란 양복을 입고 있어요. (옷을 벗어서 지금 손에만 들고 있다.)","options":["O","X"],"answer":1,"note":"옷이 몸에 있는 상태를 ‘입고 있어요’라고 해요. 손에만 있다면 ‘양복을 들고 있어요’라고 말해요."},{"prompt":"잊지 않도록 약속 시간을 적어 두었어요.","options":["O","X"],"answer":0,"note":"잊지 않기 위해 시간을 적었어요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

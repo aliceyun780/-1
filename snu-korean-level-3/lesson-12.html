@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3B · 12과 운동을 했더니 몸이 좋아졌어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3B · 12과</p><h1>운동을 했더니 몸이 좋아졌어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3B 본교재 및 단어장 12과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to gain / lose weight","vi":"tăng cân / giảm cân","options":["근육이 생기다","살이 찌다/빠지다","숨이 차다","땀이 나다"],"answer":1,"note":"살이 찌다/빠지다 = to gain / lose weight / tăng cân / giảm cân"},{"prompt":"to be physically strong / weak","vi":"khỏe / yếu về thể lực","options":["근육이 생기다","몸이 좋아지다","힘이 세다/약하다","땀이 나다"],"answer":2,"note":"힘이 세다/약하다 = to be physically strong / weak / khỏe / yếu về thể lực"},{"prompt":"to have good / poor posture","vi":"có tư thế tốt / xấu","options":["(목을) 돌리다","(가슴을) 펴다","자세가 좋다/나쁘다","땀이 나다"],"answer":2,"note":"자세가 좋다/나쁘다 = to have good / poor posture / có tư thế tốt / xấu"},{"prompt":"for the body to feel heavy / light","vi":"cảm thấy cơ thể nặng nề / nhẹ nhõm","options":["몸이 무겁다/가볍다","숨이 차다","땀이 나다","기운이 나다"],"answer":0,"note":"몸이 무겁다/가볍다 = for the body to feel heavy / light / cảm thấy cơ thể nặng nề / nhẹ nhõm"},{"prompt":"to rotate the neck","vi":"xoay cổ","options":["숨이 차다","(팔을) 뻗다","몸이 좋아지다","(목을) 돌리다"],"answer":3,"note":"(목을) 돌리다 = to rotate the neck / xoay cổ"},{"prompt":"to straighten and open the chest","vi":"ưỡn ngực","options":["지치다","(가슴을) 펴다","몸이 좋아지다","자세가 좋다/나쁘다"],"answer":1,"note":"(가슴을) 펴다 = to straighten and open the chest / ưỡn ngực"},{"prompt":"to put one’s hands on one’s waist","vi":"đặt tay lên eo","options":["숨이 차다","자세가 좋다/나쁘다","(손을 허리에) 대다","기운이 나다"],"answer":2,"note":"(손을 허리에) 대다 = to put one’s hands on one’s waist / đặt tay lên eo"},{"prompt":"to spread one’s legs","vi":"dang chân","options":["기분이 상쾌하다","살이 찌다/빠지다","(다리를) 벌리다","숨이 차다"],"answer":2,"note":"(다리를) 벌리다 = to spread one’s legs / dang chân"},{"prompt":"to bend sideways at the waist","vi":"nghiêng người sang một bên","options":["(옆구리를) 굽히다","숨이 차다","(목을) 돌리다","(발뒤꿈치를) 들다"],"answer":0,"note":"(옆구리를) 굽히다 = to bend sideways at the waist / nghiêng người sang một bên"},{"prompt":"to bend the upper body backward","vi":"ngả thân người ra sau","options":["(몸을) 젖히다","(가슴을) 펴다","근육이 생기다","(옆구리를) 굽히다"],"answer":0,"note":"(몸을) 젖히다 = to bend the upper body backward / ngả thân người ra sau"},{"prompt":"to stretch out an arm","vi":"duỗi tay","options":["(가슴을) 펴다","(팔을) 뻗다","자세가 좋다/나쁘다","기운이 나다"],"answer":1,"note":"(팔을) 뻗다 = to stretch out an arm / duỗi tay"},{"prompt":"to lift the heel","vi":"nhấc gót chân","options":["(발뒤꿈치를) 들다","(가슴을) 펴다","몸이 무겁다/가볍다","(다리를) 벌리다"],"answer":0,"note":"(발뒤꿈치를) 들다 = to lift the heel / nhấc gót chân"},{"prompt":"to be out of breath","vi":"thở dốc","options":["기분이 상쾌하다","숨이 차다","몸이 무겁다/가볍다","(다리를) 벌리다"],"answer":1,"note":"숨이 차다 = to be out of breath / thở dốc"},{"prompt":"to sweat","vi":"đổ mồ hôi","options":["지치다","몸이 무겁다/가볍다","(옆구리를) 굽히다","땀이 나다"],"answer":3,"note":"땀이 나다 = to sweat / đổ mồ hôi"},{"prompt":"to have a cramp","vi":"bị chuột rút","options":["쥐가 나다","(몸을) 젖히다","(옆구리를) 굽히다","땀이 나다"],"answer":0,"note":"쥐가 나다 = to have a cramp / bị chuột rút"},{"prompt":"to be worn out","vi":"kiệt sức","options":["힘이 세다/약하다","지치다","몸이 좋아지다","근육이 생기다"],"answer":1,"note":"지치다 = to be worn out / kiệt sức"},{"prompt":"to feel refreshed","vi":"tinh thần sảng khoái","options":["지치다","(팔을) 뻗다","(목을) 돌리다","기분이 상쾌하다"],"answer":3,"note":"기분이 상쾌하다 = to feel refreshed / tinh thần sảng khoái"},{"prompt":"to regain energy","vi":"lấy lại sức","options":["힘이 세다/약하다","근육이 생기다","(가슴을) 펴다","기운이 나다"],"answer":3,"note":"기운이 나다 = to regain energy / lấy lại sức"},{"prompt":"to have an improved physique","vi":"cơ thể khỏe hơn","options":["힘이 세다/약하다","(손을 허리에) 대다","몸이 좋아지다","(가슴을) 펴다"],"answer":2,"note":"몸이 좋아지다 = to have an improved physique / cơ thể khỏe hơn"},{"prompt":"to have muscle growth","vi":"có cơ bắp","options":["숨이 차다","몸이 좋아지다","지치다","근육이 생기다"],"answer":3,"note":"근육이 생기다 = to have muscle growth / có cơ bắp"},{"prompt":"계단을 매일 걸어 올라갔더니 숨이 덜 차요.","options":["O","X"],"answer":0,"note":"계단을 걸어 올라간 뒤 확인한 변화를 ‘-었더니’로 말해요."},{"prompt":"회원이어야 이 시설을 이용할 수 있어요.","options":["O","X"],"answer":0,"note":"회원이라는 조건을 충족해야 이용할 수 있어요."},{"prompt":"아직 운동을 시작하지 않았는데, 운동을 했더니 몸이 가벼워질 거예요.","options":["O","X"],"answer":1,"note":"‘했더니’는 실제로 운동한 뒤에 알게 된 결과에 써요. 앞으로 하는 운동은 ‘운동을 하면 몸이 가벼워질 거예요’가 자연스러워요."},{"prompt":"어제 얼마나 피곤했는지 몰라요.","options":["O","X"],"answer":0,"note":"‘얼마나 피곤했는지 몰라요’는 매우 피곤했다고 강조해요."},{"prompt":"시간이 충분해야 운동할 수 있어요. (시간이 부족해야 운동할 수 있다는 뜻이다.)","options":["O","X"],"answer":1,"note":"‘충분해야’는 충분한 시간이 필요하다는 뜻이에요."},{"prompt":"자세가 좋아야 목이 덜 아파요.","options":["O","X"],"answer":0,"note":"목이 덜 아프려면 좋은 자세가 필요하다는 뜻이에요."},{"prompt":"잠을 거의 못 잔 모양이에요. (어젯밤 일을 직접 확인해 확실하다고 보고한다.)","options":["O","X"],"answer":1,"note":"‘-은 모양이에요’는 단서를 보고 짐작하는 말이에요. 확인한 사실은 ‘어제 잠을 거의 못 잤어요’라고 할 수 있어요."},{"prompt":"매일 운동해야 몸이 좋아져요. (운동을 하지 않아도 몸이 똑같이 좋아진다.)","options":["O","X"],"answer":1,"note":"‘-어야’는 결과에 필요한 조건을 나타내요. 운동이 필요 없다는 뜻과는 맞지 않아요."},{"prompt":"얼마나 땀을 나는지 몰라요.","options":["O","X"],"answer":1,"note":"‘나다’의 주어는 ‘땀이’예요. 정도를 강조할 때는 ‘얼마나 땀이 나는지 몰라요’라고 해요."},{"prompt":"불이 꺼져 있는 걸 보니 모두 나간 모양이에요.","options":["O","X"],"answer":0,"note":"불이 꺼진 것을 보고 사람들이 나갔다고 추측해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

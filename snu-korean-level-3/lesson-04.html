@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3A · 4과 먹어 보니까 맛있던데요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3A · 4과</p><h1>먹어 보니까 맛있던데요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3A 본교재 및 단어장 4과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"soy sauce","vi":"nước tương, xì dầu","options":["굽다","간장","찌다","삶다"],"answer":1,"note":"간장 = soy sauce / nước tương, xì dầu"},{"prompt":"Korean fermented red chili paste","vi":"tương ớt lên men Hàn Quốc","options":["굽다","끓이다","설탕","고추장"],"answer":3,"note":"고추장 = Korean fermented red chili paste / tương ớt lên men Hàn Quốc"},{"prompt":"sugar","vi":"đường","options":["고추장","삶다","설탕","끓이다"],"answer":2,"note":"설탕 = sugar / đường"},{"prompt":"green onion","vi":"hành","options":["후추","부치다","고추장","파"],"answer":3,"note":"파 = green onion / hành"},{"prompt":"garlic","vi":"tỏi","options":["깨","굽다","참기름","마늘"],"answer":3,"note":"마늘 = garlic / tỏi"},{"prompt":"sesame seed","vi":"vừng, mè","options":["고추장","삶다","깨","다지다"],"answer":2,"note":"깨 = sesame seed / vừng, mè"},{"prompt":"sesame oil","vi":"dầu vừng","options":["참기름","썰다","튀기다","끓이다"],"answer":0,"note":"참기름 = sesame oil / dầu vừng"},{"prompt":"black pepper","vi":"hạt tiêu","options":["파","마늘","후추","젓다"],"answer":2,"note":"후추 = black pepper / hạt tiêu"},{"prompt":"to trim","vi":"gọt, cắt tỉa","options":["다듬다","썰다","끓이다","참기름"],"answer":0,"note":"다듬다 = to trim / gọt, cắt tỉa"},{"prompt":"to cut into slices","vi":"thái lát","options":["참기름","부치다","썰다","끓이다"],"answer":2,"note":"썰다 = to cut into slices / thái lát"},{"prompt":"to mince","vi":"băm","options":["다지다","끓이다","파","찌다"],"answer":0,"note":"다지다 = to mince / băm"},{"prompt":"to mix","vi":"trộn","options":["썰다","섞다","간장","파"],"answer":1,"note":"섞다 = to mix / trộn"},{"prompt":"to stir; whisk","vi":"quấy, khuấy","options":["젓다","볶다","마늘","다지다"],"answer":0,"note":"젓다 = to stir; whisk / quấy, khuấy"},{"prompt":"to stir-fry","vi":"xào","options":["간장","다지다","볶다","설탕"],"answer":2,"note":"볶다 = to stir-fry / xào"},{"prompt":"to steam","vi":"hấp","options":["고추장","굽다","튀기다","찌다"],"answer":3,"note":"찌다 = to steam / hấp"},{"prompt":"to fry","vi":"chiên ngập dầu","options":["다듬다","튀기다","굽다","젓다"],"answer":1,"note":"튀기다 = to fry / chiên ngập dầu"},{"prompt":"to boil food in water, such as eggs","vi":"luộc thức ăn, ví dụ luộc trứng","options":["고추장","삶다","다듬다","참기름"],"answer":1,"note":"삶다 = to boil food in water, such as eggs / luộc thức ăn, ví dụ luộc trứng"},{"prompt":"to pan-fry a pancake","vi":"rán bánh trên chảo","options":["다지다","부치다","설탕","깨"],"answer":1,"note":"부치다 = to pan-fry a pancake / rán bánh trên chảo"},{"prompt":"to roast","vi":"nướng","options":["찌다","젓다","마늘","굽다"],"answer":3,"note":"굽다 = to roast / nướng"},{"prompt":"to bring a liquid to a boil","vi":"đun chất lỏng đến khi sôi","options":["끓이다","섞다","젓다","찌다"],"answer":0,"note":"끓이다 = to bring a liquid to a boil / đun chất lỏng đến khi sôi"},{"prompt":"지난 주말에 만두를 스무 개나 만들었어요. (스무 개가 예상보다 적었다는 뜻이다.)","options":["O","X"],"answer":1,"note":"수량에 ‘나’를 붙이면 여기서는 예상보다 많음을 강조해요. 적다고 느끼면 ‘스무 개밖에 못 만들었어요’라고 할 수 있어요."},{"prompt":"다들 웃고 있어요. 기분이 좋는가 봐요.","options":["O","X"],"answer":1,"note":"형용사 ‘좋다’의 현재 상태를 짐작하면 ‘좋은가 봐요’가 돼요."},{"prompt":"가게에 불이 꺼져 있어요. 오늘은 쉬나 봐요.","options":["O","X"],"answer":0,"note":"꺼진 불을 단서로 가게가 쉰다고 짐작해요."},{"prompt":"우산을 들고 나오는 사람이 많아요. 밖에 비가 오는가 봐요. (이 과에서 배운 동사 ‘-나 보다’를 사용했다.)","options":["O","X"],"answer":1,"note":"동사 ‘오다’에 ‘-나 보다’를 붙이면 ‘오나 봐요’예요. ‘오는가 봐요’는 이 문항에서 요구한 형태가 아니에요."},{"prompt":"가게에 가 본 적이 없고 들은 말도 없지만, 어제 가게가 넓던데요.","options":["O","X"],"answer":1,"note":"‘-던데요’는 보통 직접 경험하거나 확인한 사실을 떠올려 전해요. 막연한 추측은 ‘넓을 것 같아요’가 자연스러워요."},{"prompt":"직접 가 보니 역에서 아주 가까웠어요.","options":["O","X"],"answer":0,"note":"직접 가 본 뒤 새로 알게 된 사실이에요."},{"prompt":"아직 먹지 않았지만 직접 먹어 보니 생각보다 맵지 않았어요.","options":["O","X"],"answer":1,"note":"‘먹어 보니’는 실제로 먹은 뒤에 알게 된 점을 말해요. 먹지 않았다면 ‘맵지 않을 것 같아요’라고 추측해요."},{"prompt":"제가 갔을 때는 손님이 별로 없던데요.","options":["O","X"],"answer":0,"note":"‘-던데요’로 직접 확인한 사실을 전해요."},{"prompt":"사람들이 얇은 옷을 입었어요. 날이 따뜻한가 봐요.","options":["O","X"],"answer":0,"note":"얇은 옷을 입은 사람들을 보고 날씨를 짐작해요."},{"prompt":"표가 생각보다 싸서 네 장이나 샀어요.","options":["O","X"],"answer":0,"note":"‘네 장이나’로 생각보다 많은 수를 강조해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

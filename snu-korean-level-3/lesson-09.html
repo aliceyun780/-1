@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3A · 9과 한글날에 대해 들어 봤어요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3A · 9과</p><h1>한글날에 대해 들어 봤어요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3A 본교재 및 단어장 9과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"Children's Day","vi":"Ngày lễ thiếu nhi","options":["국기를 달다","식목일","광복절","어린이날"],"answer":3,"note":"어린이날 = Children's Day / Ngày lễ thiếu nhi"},{"prompt":"Parents' Day","vi":"Ngày cha mẹ","options":["독립하다","기념식을 하다","광복절","어버이날"],"answer":3,"note":"어버이날 = Parents' Day / Ngày cha mẹ"},{"prompt":"Teacher's Day","vi":"Ngày nhà giáo","options":["국기를 달다","현충일","광복절","스승의 날"],"answer":3,"note":"스승의 날 = Teacher's Day / Ngày nhà giáo"},{"prompt":"Hangeul Proclamation Day","vi":"Ngày Hangeul","options":["어버이날","어린이날","한글날","통일하다"],"answer":2,"note":"한글날 = Hangeul Proclamation Day / Ngày Hangeul"},{"prompt":"Workers' Day; Labor Day","vi":"Ngày Quốc tế Lao động","options":["근로자의 날","기념하다","왕이 태어나다","불꽃놀이를 하다"],"answer":0,"note":"근로자의 날 = Workers' Day; Labor Day / Ngày Quốc tế Lao động"},{"prompt":"Arbor Day","vi":"Ngày lễ trồng cây","options":["국기를 달다","기념식을 하다","식목일","왕이 태어나다"],"answer":2,"note":"식목일 = Arbor Day / Ngày lễ trồng cây"},{"prompt":"Korean Memorial Day","vi":"Ngày Tưởng niệm Liệt sĩ Hàn Quốc","options":["어버이날","현충일","나라를 세우다","기념식을 하다"],"answer":1,"note":"현충일 = Korean Memorial Day / Ngày Tưởng niệm Liệt sĩ Hàn Quốc"},{"prompt":"Korean Liberation Day","vi":"Ngày Quang Phục Hàn Quốc","options":["개천절","스승의 날","광복절","현충일"],"answer":2,"note":"광복절 = Korean Liberation Day / Ngày Quang Phục Hàn Quốc"},{"prompt":"Korean National Foundation Day","vi":"Ngày Lập quốc Hàn Quốc","options":["어버이날","개천절","기념하다","식목일"],"answer":1,"note":"개천절 = Korean National Foundation Day / Ngày Lập quốc Hàn Quốc"},{"prompt":"March First Independence Movement Day","vi":"Ngày kỷ niệm Phong trào Độc lập 1/3","options":["국기를 달다","한글날","스승의 날","삼일절"],"answer":3,"note":"삼일절 = March First Independence Movement Day / Ngày kỷ niệm Phong trào Độc lập 1/3"},{"prompt":"to commemorate","vi":"kỉ niệm","options":["기념하다","식목일","광복절","개천절"],"answer":0,"note":"기념하다 = to commemorate / kỉ niệm"},{"prompt":"to be independent","vi":"độc lập","options":["불꽃놀이를 하다","개천절","현충일","독립하다"],"answer":3,"note":"독립하다 = to be independent / độc lập"},{"prompt":"to unify","vi":"thống nhất","options":["근로자의 날","불꽃놀이를 하다","통일하다","스승의 날"],"answer":2,"note":"통일하다 = to unify / thống nhất"},{"prompt":"to establish a country","vi":"dựng nước","options":["나라를 세우다","한글날","현충일","불꽃놀이를 하다"],"answer":0,"note":"나라를 세우다 = to establish a country / dựng nước"},{"prompt":"to have a king born","vi":"vua ra đời","options":["광복절","왕이 태어나다","독립하다","개천절"],"answer":1,"note":"왕이 태어나다 = to have a king born / vua ra đời"},{"prompt":"to hold a ceremony","vi":"tổ chức lễ kỉ niệm","options":["식목일","기념식을 하다","스승의 날","삼일절"],"answer":1,"note":"기념식을 하다 = to hold a ceremony / tổ chức lễ kỉ niệm"},{"prompt":"to have fireworks","vi":"tiến hành bắn pháo hoa","options":["왕이 태어나다","어린이날","불꽃놀이를 하다","스승의 날"],"answer":2,"note":"불꽃놀이를 하다 = to have fireworks / tiến hành bắn pháo hoa"},{"prompt":"to plant a tree","vi":"trồng cây","options":["기념식을 하다","나무를 심다","현충일","어버이날"],"answer":1,"note":"나무를 심다 = to plant a tree / trồng cây"},{"prompt":"to raise/fly a national flag","vi":"treo cờ, kéo cờ lên","options":["국기를 달다","스승의 날","통일하다","어버이날"],"answer":0,"note":"국기를 달다 = to raise/fly a national flag / treo cờ, kéo cờ lên"},{"prompt":"to pin a flower onto clothing","vi":"gắn hoa lên áo","options":["꽃을 달다","국기를 달다","통일하다","기념식을 하다"],"answer":0,"note":"꽃을 달다 = to pin a flower onto clothing / gắn hoa lên áo"},{"prompt":"비가 오는데도 불구하고 행사가 열렸어요. (비가 왔기 때문에 행사를 열었다.)","options":["O","X"],"answer":1,"note":"‘-는데도 불구하고’는 비가 와도 행사를 했다는 대조를 나타내요. 직접적인 이유는 ‘-기 때문에’ 등으로 말해요."},{"prompt":"한국어를 더 잘하는 위해서 매일 읽기 연습을 해요.","options":["O","X"],"answer":1,"note":"동사 뒤에서 목적을 말하면 ‘-기 위해서’를 써요. ‘잘하기 위해서’가 맞아요."},{"prompt":"시간을 아끼기 위해서 미리 예약했어요.","options":["O","X"],"answer":0,"note":"시간을 아끼기 위해 미리 예약했어요."},{"prompt":"환경을 위해서 일회용 컵을 덜 써요.","options":["O","X"],"answer":0,"note":"일회용 컵을 덜 쓰는 목적은 환경을 지키는 일이에요."},{"prompt":"건강을 위해서 매일 걸어요. (걷는 목적이 건강을 해치는 것이다.)","options":["O","X"],"answer":1,"note":"‘건강을 위해서’는 건강을 지키거나 좋아지게 하려는 목적이에요."},{"prompt":"한글날에 대해서 글을 읽었어요. (명사 ‘글’을 직접 꾸미는 형태 ‘-에 대한’을 썼다.)","options":["O","X"],"answer":1,"note":"명사를 직접 꾸밀 때 ‘한글날에 대한 글’이라고 해요. ‘한글날에 대해서’는 ‘한글날에 대해서 발표했어요’처럼 쓸 수 있어요."},{"prompt":"한국의 명절에 대한 발표를 준비해요.","options":["O","X"],"answer":0,"note":"‘한국의 명절에 대한’이 명사 ‘발표’를 꾸며요."},{"prompt":"날씨가 추운데도 불구하고 많은 사람이 모였어요.","options":["O","X"],"answer":0,"note":"날씨가 추웠지만 사람들이 모였다는 대조를 강조해요."},{"prompt":"오래 연습하니까 한국어가 쉬워졌어요.","options":["O","X"],"answer":0,"note":"‘쉬워졌어요’는 전보다 쉽다고 느끼는 변화를 말해요."},{"prompt":"발음이 조금 자연스러워졌어요. (발음의 상태가 전과 똑같다.)","options":["O","X"],"answer":1,"note":"‘-어지다’는 상태의 변화예요. ‘자연스러워졌다’는 전보다 자연스러워졌다는 뜻이에요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

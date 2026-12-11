@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3B · 17과 두 사람이 연인 사이라니요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3B · 17과</p><h1>두 사람이 연인 사이라니요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3B 본교재 및 단어장 17과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to have a rumor come out","vi":"có tin đồn","options":["소문이 나다","우연히","오해를 풀다","오해하다"],"answer":0,"note":"소문이 나다 = to have a rumor come out / có tin đồn"},{"prompt":"to start a rumor","vi":"tung tin đồn","options":["소문을 내다","솔직히","자세히","신인"],"answer":0,"note":"소문을 내다 = to start a rumor / tung tin đồn"},{"prompt":"for a rumor to spread on its own","vi":"tin đồn lan ra","options":["솔직히","소문이 퍼지다","신인","믿어지지 않다"],"answer":1,"note":"소문이 퍼지다 = for a rumor to spread on its own / tin đồn lan ra"},{"prompt":"to spread a rumor to others","vi":"phát tán tin đồn","options":["화해하다","소문을 내다","소문을 퍼뜨리다","소문이 퍼지다"],"answer":2,"note":"소문을 퍼뜨리다 = to spread a rumor to others / phát tán tin đồn"},{"prompt":"to have no reason for something; not possible","vi":"không có lí nào","options":["그럴 리가 없다","화해하다","솔직히","분명히"],"answer":0,"note":"그럴 리가 없다 = to have no reason for something; not possible / không có lí nào"},{"prompt":"to be unable to believe","vi":"không tin nổi","options":["자세히","소문이 나다","믿어지지 않다","틀림없다"],"answer":2,"note":"믿어지지 않다 = to be unable to believe / không tin nổi"},{"prompt":"to be possible","vi":"có thể thế","options":["소문을 퍼뜨리다","틀림없다","다투다","그럴 수 있다"],"answer":3,"note":"그럴 수 있다 = to be possible / có thể thế"},{"prompt":"to have no doubt","vi":"không sai","options":["그럴 수 있다","다투다","우연히","틀림없다"],"answer":3,"note":"틀림없다 = to have no doubt / không sai"},{"prompt":"by chance","vi":"một cách ngẫu nhiên","options":["소문을 내다","우연히","자세히","다투다"],"answer":1,"note":"우연히 = by chance / một cách ngẫu nhiên"},{"prompt":"in detail","vi":"một cách cụ thể","options":["틀림없다","솔직히","자세히","분명히"],"answer":2,"note":"자세히 = in detail / một cách cụ thể"},{"prompt":"clearly","vi":"một cách rõ ràng","options":["분명히","실망하다","소문을 퍼뜨리다","오해하다"],"answer":0,"note":"분명히 = clearly / một cách rõ ràng"},{"prompt":"frankly; honestly","vi":"một cách thành thật","options":["솔직히","연기를 잘하다","믿어지지 않다","틀림없다"],"answer":0,"note":"솔직히 = frankly; honestly / một cách thành thật"},{"prompt":"to be disappointed","vi":"thất vọng","options":["소문을 퍼뜨리다","실망하다","분명히","소문이 나다"],"answer":1,"note":"실망하다 = to be disappointed / thất vọng"},{"prompt":"to argue","vi":"tranh cãi","options":["자세히","그럴 리가 없다","우연히","다투다"],"answer":3,"note":"다투다 = to argue / tranh cãi"},{"prompt":"to misunderstand","vi":"hiểu lầm","options":["그럴 수 있다","우연히","오해하다","실망하다"],"answer":2,"note":"오해하다 = to misunderstand / hiểu lầm"},{"prompt":"to clear up a misunderstanding","vi":"giải tỏa hiểu lầm","options":["소문을 내다","신인","오해하다","오해를 풀다"],"answer":3,"note":"오해를 풀다 = to clear up a misunderstanding / giải tỏa hiểu lầm"},{"prompt":"to reconcile","vi":"hòa giải","options":["신인","캐스팅되다","오해하다","화해하다"],"answer":3,"note":"화해하다 = to reconcile / hòa giải"},{"prompt":"rookie (new actor)","vi":"người mới","options":["소문이 나다","자세히","신인","다투다"],"answer":2,"note":"신인 = rookie (new actor) / người mới"},{"prompt":"to be good at acting","vi":"diễn xuất tốt","options":["소문을 내다","연기를 잘하다","믿어지지 않다","그럴 수 있다"],"answer":1,"note":"연기를 잘하다 = to be good at acting / diễn xuất tốt"},{"prompt":"to be cast in","vi":"được phân vai","options":["믿어지지 않다","캐스팅되다","소문이 나다","오해를 풀다"],"answer":1,"note":"캐스팅되다 = to be cast in / được phân vai"},{"prompt":"민수는 재미없었지만 재미있는 척했어요.","options":["O","X"],"answer":0,"note":"실제로 느끼는 것과 다르게 행동했어요."},{"prompt":"친구라고 해서 다 같은 생각을 하는 것은 아니에요. (친구들은 한 명도 같은 생각을 하지 않는다.)","options":["O","X"],"answer":1,"note":"이 표현은 ‘모두가 그렇지는 않다’는 뜻이에요. 아무도 그렇지 않다는 뜻은 아니에요."},{"prompt":"그 사람은 모르는 척했어요. (실제로는 몰랐고, 꾸며서 행동한 것도 아니다.)","options":["O","X"],"answer":1,"note":"‘모르는 척했다’는 아는 상태에서 모르는 것처럼 행동했다는 뜻이에요."},{"prompt":"물건이 비싸다고 해서 다 품질이 좋은 것은 아니에요.","options":["O","X"],"answer":0,"note":"비싸다는 조건만으로 높은 품질을 단정할 수 없어요."},{"prompt":"유명하다고 해서 다 믿을 수 있는 것은 아니에요. (유명하기만 하면 예외 없이 믿을 수 있다.)","options":["O","X"],"answer":1,"note":"유명하다는 조건만으로 모두 믿을 수 있다고 일반화할 수 없다는 뜻이에요."},{"prompt":"새 영화에 출연한다네요. (들은 말이 아니라 지금 내가 출연하기로 결심했다는 뜻이다.)","options":["O","X"],"answer":1,"note":"‘출연한다네요’는 전해 들은 소식을 말해요. 자신의 결심은 ‘출연하기로 했어요’로 말해요."},{"prompt":"동료가 모임은 다음 주라네요.","options":["O","X"],"answer":0,"note":"‘다음 주라네요’로 들은 소식을 전해요."},{"prompt":"가게 문을 열고 보니 손님이 벌써 기다리고 있었어요.","options":["O","X"],"answer":0,"note":"가게 문을 연 후 새로 알게 된 상황이에요."},{"prompt":"앞으로 이야기해 보면 오해가 풀릴 것을 예상하면서 “아직 말해 본 적은 없지만, 이야기하고 보니 이미 오해가 풀렸어요”라고 했어요.","options":["O","X"],"answer":1,"note":"‘-고 보니’는 일을 한 뒤 알게 된 사실을 말해요. 앞으로의 예상이라면 ‘이야기해 보면 오해가 풀릴 거예요’라고 해요."},{"prompt":"같은 학교를 다녔다고 해서 다 서로 아는 것은 아니에요.","options":["O","X"],"answer":0,"note":"학교가 같다고 모두 아는 사이는 아니라는 뜻이에요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

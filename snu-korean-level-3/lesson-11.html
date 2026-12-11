@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3B · 11과 언제든지 일할 수 있어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3B · 11과</p><h1>언제든지 일할 수 있어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3B 본교재 및 단어장 11과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"part-time job","vi":"việc làm thêm","options":["성실하다","대리","과장","아르바이트"],"answer":3,"note":"아르바이트 = part-time job / việc làm thêm"},{"prompt":"working hours","vi":"thời gian làm việc","options":["경험이 많다","최선을 다하다","근무 시간","이해가 빠르다"],"answer":2,"note":"근무 시간 = working hours / thời gian làm việc"},{"prompt":"age","vi":"độ tuổi","options":["성별","연령","경험이 많다","과장"],"answer":1,"note":"연령 = age / độ tuổi"},{"prompt":"hourly wage","vi":"lương theo giờ","options":["아르바이트","보고서 작성을 잘하다","연령","시급"],"answer":3,"note":"시급 = hourly wage / lương theo giờ"},{"prompt":"work duties","vi":"công việc","options":["업무","부장","이해가 빠르다","신입 사원"],"answer":0,"note":"업무 = work duties / công việc"},{"prompt":"gender","vi":"giới tính","options":["성별","시급","경험이 많다","성실하다"],"answer":0,"note":"성별 = gender / giới tính"},{"prompt":"to be sincere","vi":"chăm chỉ","options":["업무","동료","성실하다","과장"],"answer":2,"note":"성실하다 = to be sincere / chăm chỉ"},{"prompt":"to be detail oriented","vi":"tỉ mỉ, chi tiết","options":["대인 관계가 원만하다","보고서 작성을 잘하다","꼼꼼하다","아르바이트"],"answer":2,"note":"꼼꼼하다 = to be detail oriented / tỉ mỉ, chi tiết"},{"prompt":"to have a lot of experience","vi":"nhiều kinh nghiệm","options":["이해가 빠르다","꼼꼼하다","시급","경험이 많다"],"answer":3,"note":"경험이 많다 = to have a lot of experience / nhiều kinh nghiệm"},{"prompt":"to be capable","vi":"có năng lực","options":["신입 사원","과장","실력이 있다","성실하다"],"answer":2,"note":"실력이 있다 = to be capable / có năng lực"},{"prompt":"to have a quick understanding","vi":"hiểu nhanh","options":["보고서 작성을 잘하다","이해가 빠르다","동료","성실하다"],"answer":1,"note":"이해가 빠르다 = to have a quick understanding / hiểu nhanh"},{"prompt":"to do one’s best","vi":"làm hết sức mình","options":["과장","대리","최선을 다하다","시급"],"answer":2,"note":"최선을 다하다 = to do one’s best / làm hết sức mình"},{"prompt":"to be good at writing reports","vi":"viết báo cáo tốt","options":["시급","보고서 작성을 잘하다","경험이 많다","성실하다"],"answer":1,"note":"보고서 작성을 잘하다 = to be good at writing reports / viết báo cáo tốt"},{"prompt":"to get along well with others","vi":"có quan hệ hòa thuận với mọi người","options":["실력이 있다","대인 관계가 원만하다","최선을 다하다","동료"],"answer":1,"note":"대인 관계가 원만하다 = to get along well with others / có quan hệ hòa thuận với mọi người"},{"prompt":"department head; general manager","vi":"trưởng phòng","options":["부장","최선을 다하다","대리","꼼꼼하다"],"answer":0,"note":"부장 = department head; general manager / trưởng phòng"},{"prompt":"section chief; manager","vi":"quản lí","options":["성실하다","과장","성별","이해가 빠르다"],"answer":1,"note":"과장 = section chief; manager / quản lí"},{"prompt":"assistant manager (Korean corporate rank)","vi":"trợ lý quản lý, một cấp bậc trong công ty Hàn Quốc","options":["대리","아르바이트","보고서 작성을 잘하다","최선을 다하다"],"answer":0,"note":"대리 = assistant manager (Korean corporate rank) / trợ lý quản lý, một cấp bậc trong công ty Hàn Quốc"},{"prompt":"new employee","vi":"nhân viên mới","options":["업무","근무 시간","시급","신입 사원"],"answer":3,"note":"신입 사원 = new employee / nhân viên mới"},{"prompt":"workplace superior","vi":"cấp trên, sếp","options":["최선을 다하다","시급","부장","직장 상사"],"answer":3,"note":"직장 상사 = workplace superior / cấp trên, sếp"},{"prompt":"coworker","vi":"đồng nghiệp","options":["동료","연령","시급","업무"],"answer":0,"note":"동료 = coworker / đồng nghiệp"},{"prompt":"모르는 것이 있으면 무엇이든지 물어보세요.","options":["O","X"],"answer":0,"note":"‘무엇이든지’는 묻는 내용에 제한이 없다는 뜻이에요."},{"prompt":"언니가 아기에게 이유식을 먹였어요.","options":["O","X"],"answer":0,"note":"‘먹이다’는 다른 사람이 먹게 한다는 뜻이에요."},{"prompt":"아이가 약을 먹였어요. (아이가 자기 약을 혼자 먹었다.)","options":["O","X"],"answer":1,"note":"‘먹이다’는 다른 사람이나 동물에게 먹게 하는 표현이에요. 스스로 먹었다면 ‘약을 먹었어요’라고 해요."},{"prompt":"언제든지 일할 수 있어요. (오직 토요일 오후 한 시에만 근무할 수 있다.)","options":["O","X"],"answer":1,"note":"‘언제든지’는 아무 때나 가능하다는 말이에요. 시간이 정해졌다면 ‘토요일 오후 한 시에만’이라고 해요."},{"prompt":"가격이 비싸다면 다른 곳을 알아봐요.","options":["O","X"],"answer":0,"note":"형용사 ‘비싸다’는 ‘비싸다면’으로 활용해요."},{"prompt":"이 일은 경험이 많는다면 더 쉽게 할 수 있어요.","options":["O","X"],"answer":1,"note":"형용사 ‘많다’에는 ‘많다면’을 써요. 동사에 붙는 ‘-ㄴ/는다면’과 구별해요."},{"prompt":"시간이 되는다다면 지원서를 오늘 보내 주세요.","options":["O","X"],"answer":1,"note":"동사 ‘되다’의 현재를 가정할 때는 ‘된다면’이라고 해요."},{"prompt":"직원이 아이를 의자에 앉혔어요.","options":["O","X"],"answer":0,"note":"‘앉히다’는 다른 사람을 앉게 한다는 뜻이에요."},{"prompt":"내일 비가 온다면 실내에서 만나요.","options":["O","X"],"answer":0,"note":"‘온다면’은 내일 비가 오는 상황을 가정해요."},{"prompt":"아버지가 우는 아이를 의자에 앉았어요. (아버지가 아이를 의자에 앉게 했다.)","options":["O","X"],"answer":1,"note":"아이가 앉게 했다면 ‘아버지가 아이를 앉혔어요’라고 해요. ‘아버지가 의자에 앉았어요’는 아버지 자신이 앉았다는 뜻이에요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

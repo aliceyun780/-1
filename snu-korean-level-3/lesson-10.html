@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3B · 10과 결혼하려면 아직 멀었어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3B · 10과</p><h1>결혼하려면 아직 멀었어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3B 본교재 및 단어장 10과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to go on an arranged date to get to know someone","vi":"đi hẹn hò qua giới thiệu","options":["고백하다","소개팅하다","청혼하다","얼굴이 빨개지다"],"answer":1,"note":"소개팅하다 = to go on an arranged date to get to know someone / đi hẹn hò qua giới thiệu"},{"prompt":"to fall for someone at first sight","vi":"phải lòng từ cái nhìn đầu tiên","options":["선보다","조건이 맞다","첫눈에 반하다","인상이 좋다"],"answer":2,"note":"첫눈에 반하다 = to fall for someone at first sight / phải lòng từ cái nhìn đầu tiên"},{"prompt":"to start dating someone or go out with them","vi":"hẹn hò với ai đó","options":["연애결혼","매력이 있다","사귀다","마음씨가 착하다"],"answer":2,"note":"사귀다 = to start dating someone or go out with them / hẹn hò với ai đó"},{"prompt":"to fall in love","vi":"rơi vào lưới tình","options":["선보다","사랑에 빠지다","사귀다","마음씨가 착하다"],"answer":1,"note":"사랑에 빠지다 = to fall in love / rơi vào lưới tình"},{"prompt":"to confess one’s feelings","vi":"thổ lộ tình cảm","options":["청혼하다","고백하다","얼굴이 빨개지다","매력이 있다"],"answer":1,"note":"고백하다 = to confess one’s feelings / thổ lộ tình cảm"},{"prompt":"love marriage","vi":"kết hôn qua tìm hiểu và yêu đương","options":["얼굴이 빨개지다","소개팅하다","연애결혼","인상이 좋다"],"answer":2,"note":"연애결혼 = love marriage / kết hôn qua tìm hiểu và yêu đương"},{"prompt":"to attend a formal meeting with marriage in mind","vi":"đi xem mắt để tính chuyện kết hôn","options":["매력이 있다","조건이 맞다","고백하다","선보다"],"answer":3,"note":"선보다 = to attend a formal meeting with marriage in mind / đi xem mắt để tính chuyện kết hôn"},{"prompt":"to propose marriage","vi":"cầu hôn","options":["청혼하다","사랑에 빠지다","첫눈에 반하다","중매결혼"],"answer":0,"note":"청혼하다 = to propose marriage / cầu hôn"},{"prompt":"to meet a condition","vi":"phù hợp điều kiện","options":["조건이 맞다","인상이 좋다","사랑에 빠지다","소개팅하다"],"answer":0,"note":"조건이 맞다 = to meet a condition / phù hợp điều kiện"},{"prompt":"to be attractive","vi":"có sức hút","options":["연애결혼","얼굴이 빨개지다","나란히 앉다","매력이 있다"],"answer":3,"note":"매력이 있다 = to be attractive / có sức hút"},{"prompt":"to make a good impression","vi":"ấn tượng tốt","options":["손을 잡다","청혼하다","인상이 좋다","고백하다"],"answer":2,"note":"인상이 좋다 = to make a good impression / ấn tượng tốt"},{"prompt":"to be kind-hearted","vi":"tính hiền lành","options":["마음씨가 착하다","얼굴이 빨개지다","연애결혼","신혼여행"],"answer":0,"note":"마음씨가 착하다 = to be kind-hearted / tính hiền lành"},{"prompt":"to sit side by side","vi":"ngồi cạnh nhau","options":["중매결혼","팔짱을 끼다","연애결혼","나란히 앉다"],"answer":3,"note":"나란히 앉다 = to sit side by side / ngồi cạnh nhau"},{"prompt":"to become red-faced; blush","vi":"mặt đỏ lên","options":["가슴이 두근거리다","사귀다","나란히 앉다","얼굴이 빨개지다"],"answer":3,"note":"얼굴이 빨개지다 = to become red-faced; blush / mặt đỏ lên"},{"prompt":"to hold hands","vi":"cầm tay","options":["손을 잡다","어깨에 기대다","소개팅하다","마음씨가 착하다"],"answer":0,"note":"손을 잡다 = to hold hands / cầm tay"},{"prompt":"to lean on a shoulder","vi":"dựa vào vai","options":["마음씨가 착하다","어깨에 기대다","인상이 좋다","소개팅하다"],"answer":1,"note":"어깨에 기대다 = to lean on a shoulder / dựa vào vai"},{"prompt":"to have heart pound","vi":"tim đập thình thịch","options":["사랑에 빠지다","사귀다","소개팅하다","가슴이 두근거리다"],"answer":3,"note":"가슴이 두근거리다 = to have heart pound / tim đập thình thịch"},{"prompt":"to link arms","vi":"khoác tay","options":["조건이 맞다","손을 잡다","팔짱을 끼다","가슴이 두근거리다"],"answer":2,"note":"팔짱을 끼다 = to link arms / khoác tay"},{"prompt":"honeymoon","vi":"du lịch tuần trăng mật","options":["신혼여행","인상이 좋다","선보다","중매결혼"],"answer":0,"note":"신혼여행 = honeymoon / du lịch tuần trăng mật"},{"prompt":"match-made marriage","vi":"kết hôn qua mai mối","options":["어깨에 기대다","중매결혼","얼굴이 빨개지다","첫눈에 반하다"],"answer":1,"note":"중매결혼 = match-made marriage / kết hôn qua mai mối"},{"prompt":"다음 달부터 운동을 시작할 계획이에요.","options":["O","X"],"answer":0,"note":"‘시작할 계획’은 앞으로 할 일을 말해요."},{"prompt":"어제 집을 다 샀어요. 집을 사려면 아직 멀었어요.","options":["O","X"],"answer":1,"note":"‘사려면 아직 멀었어요’는 아직 살 때가 되지 않았거나 준비가 부족하다는 뜻이에요. 이미 샀으면 어울리지 않아요."},{"prompt":"공사를 끝낸 건물을 ‘지금 공사를 하던 건물’이라고 소개해요. (현재 공사 중이라는 뜻이다.)","options":["O","X"],"answer":1,"note":"‘공사를 하던’은 과거를 돌아보는 표현이에요. 지금 진행 중이면 ‘공사를 하는 건물’이라고 해요."},{"prompt":"어릴 때 즐겨 듣던 노래를 다시 들었어요.","options":["O","X"],"answer":0,"note":"‘듣던’은 과거에 반복한 행동을 돌아보는 말이에요."},{"prompt":"학생 때 자주 가던 서점이 아직 있어요.","options":["O","X"],"answer":0,"note":"‘자주 가던’은 학생 때의 반복된 행동을 뜻해요."},{"prompt":"아직 첫 장도 못 썼으니 보고서를 다 쓰려면 멀었어요.","options":["O","X"],"answer":0,"note":"보고서를 끝낼 단계까지 아직 많이 남았다는 뜻이에요."},{"prompt":"가: 처음 듣는 이야기인데요. 나: 네, 보통 처음 듣는 소식을 중립적으로 소개할 때 ‘-잖아요’를 써요.","options":["O","X"],"answer":1,"note":"‘-잖아요’는 상대도 알 만한 내용을 상기시키거나 자신의 말을 강조해요. 새 사실을 처음 알릴 때는 대개 ‘-아요/어요’면 돼요."},{"prompt":"어제 처음 한 번 만난 사람을 ‘작년에 자주 만나던 친구’라고 소개해요.","options":["O","X"],"answer":1,"note":"‘만나던 친구’는 과거에 만나곤 했던 친구를 뜻해요. 어제 처음 만났다면 ‘어제 처음 만난 사람’이라고 해요."},{"prompt":"다음 달에 부모님을 찾아뵌 생각이에요. (앞으로 찾아뵐 계획이다.)","options":["O","X"],"answer":1,"note":"앞으로 할 계획은 ‘찾아뵐 생각이에요’로 말해요."},{"prompt":"비가 많이 오잖아요. 오늘은 실내에서 만나요.","options":["O","X"],"answer":0,"note":"상대도 알 만한 사실을 상기시키며 제안해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

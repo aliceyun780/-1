@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 3A · 8과 교통사고가 났다고요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 3A · 8과</p><h1>교통사고가 났다고요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 3A 본교재 및 단어장 8과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to put on a safety belt/ seatbelt","vi":"thắt dây an toàn","options":["깁스를 하다","신호를 어기다","안전벨트를 매다","사고가 나다"],"answer":2,"note":"안전벨트를 매다 = to put on a safety belt/ seatbelt / thắt dây an toàn"},{"prompt":"to exceed the speed limit","vi":"đi quá tốc độ","options":["주위를 살피다","과속을 하다","사고가 나다","제한 속도를 지키다"],"answer":1,"note":"과속을 하다 = to exceed the speed limit / đi quá tốc độ"},{"prompt":"to follow the speed limit","vi":"tuân thủ tốc độ giới hạn cho phép","options":["찢어지다","음주 운전을 하다","(지하철 문에) 끼이다","제한 속도를 지키다"],"answer":3,"note":"제한 속도를 지키다 = to follow the speed limit / tuân thủ tốc độ giới hạn cho phép"},{"prompt":"to violate a signal","vi":"vượt đèn tín hiệu","options":["제한 속도를 지키다","신호를 어기다","삐다","사고가 나다"],"answer":1,"note":"신호를 어기다 = to violate a signal / vượt đèn tín hiệu"},{"prompt":"to look around","vi":"quan sát xung quanh","options":["주위를 살피다","(뱀에게) 물리다","수술하다","사고를 당하다"],"answer":0,"note":"주위를 살피다 = to look around / quan sát xung quanh"},{"prompt":"to drive drunk","vi":"lái xe sau khi uống rượu","options":["주위를 살피다","사고를 당하다","음주 운전을 하다","(엘리베이터에) 갇히다"],"answer":2,"note":"음주 운전을 하다 = to drive drunk / lái xe sau khi uống rượu"},{"prompt":"to have an accident","vi":"có tai nạn xảy ra","options":["제한 속도를 지키다","사고가 나다","깁스를 하다","(지하철 문에) 끼이다"],"answer":1,"note":"사고가 나다 = to have an accident / có tai nạn xảy ra"},{"prompt":"to cause an accident","vi":"gây ra tai nạn","options":["(지하철 문에) 끼이다","사고를 내다","(뱀에게) 물리다","음주 운전을 하다"],"answer":1,"note":"사고를 내다 = to cause an accident / gây ra tai nạn"},{"prompt":"to be involved in an accident as a victim","vi":"gặp tai nạn với tư cách là nạn nhân","options":["사고를 당하다","(눈길에) 미끄러지다","사고가 나다","(뱀에게) 물리다"],"answer":0,"note":"사고를 당하다 = to be involved in an accident as a victim / gặp tai nạn với tư cách là nạn nhân"},{"prompt":"to be trapped in an elevator","vi":"bị kẹt trong thang máy","options":["(뱀에게) 물리다","사고를 내다","(엘리베이터에) 갇히다","찢어지다"],"answer":2,"note":"(엘리베이터에) 갇히다 = to be trapped in an elevator / bị kẹt trong thang máy"},{"prompt":"to get caught in a subway door","vi":"bị kẹt ở cửa tàu điện ngầm","options":["깁스를 하다","(뱀에게) 물리다","주위를 살피다","(지하철 문에) 끼이다"],"answer":3,"note":"(지하철 문에) 끼이다 = to get caught in a subway door / bị kẹt ở cửa tàu điện ngầm"},{"prompt":"to fall into water","vi":"rơi xuống nước","options":["(물에) 빠지다","삐다","수술하다","찢어지다"],"answer":0,"note":"(물에) 빠지다 = to fall into water / rơi xuống nước"},{"prompt":"to get bitten by a snake","vi":"bị rắn cắn","options":["(뱀에게) 물리다","사고를 당하다","제한 속도를 지키다","(눈길에) 미끄러지다"],"answer":0,"note":"(뱀에게) 물리다 = to get bitten by a snake / bị rắn cắn"},{"prompt":"to slip on a snowy road","vi":"trượt ngã trên đường có tuyết","options":["깁스를 하다","(눈길에) 미끄러지다","부러지다","(엘리베이터에) 갇히다"],"answer":1,"note":"(눈길에) 미끄러지다 = to slip on a snowy road / trượt ngã trên đường có tuyết"},{"prompt":"to twist","vi":"trẹo, bong gân","options":["(지하철 문에) 끼이다","사고가 나다","찢어지다","삐다"],"answer":3,"note":"삐다 = to twist / trẹo, bong gân"},{"prompt":"to break apart","vi":"bị gãy","options":["삐다","깁스를 하다","음주 운전을 하다","부러지다"],"answer":3,"note":"부러지다 = to break apart / bị gãy"},{"prompt":"to be torn","vi":"bị rách","options":["사고가 나다","수술하다","찢어지다","(엘리베이터에) 갇히다"],"answer":2,"note":"찢어지다 = to be torn / bị rách"},{"prompt":"to put on a cast","vi":"bó bột","options":["깁스를 하다","제한 속도를 지키다","꿰매다","주위를 살피다"],"answer":0,"note":"깁스를 하다 = to put on a cast / bó bột"},{"prompt":"to do surgery","vi":"phẫu thuật","options":["사고를 내다","신호를 어기다","수술하다","삐다"],"answer":2,"note":"수술하다 = to do surgery / phẫu thuật"},{"prompt":"to stitch up a wound","vi":"khâu vết thương","options":["안전벨트를 매다","수술하다","신호를 어기다","꿰매다"],"answer":3,"note":"꿰매다 = to stitch up a wound / khâu vết thương"},{"prompt":"길을 걷다가 지갑을 주웠어요.","options":["O","X"],"answer":0,"note":"걷는 도중에 지갑을 주웠어요."},{"prompt":"아무리 바빠도 밥을 먹어요. (바쁜 것이 밥을 먹는 직접적인 이유다.)","options":["O","X"],"answer":1,"note":"‘아무리 바빠도’는 바쁨에도 행동이 달라지지 않는다는 뜻이에요. 이유는 ‘-아서/어서’ 등으로 표현해요."},{"prompt":"오늘 수업이 휴강다고요?","options":["O","X"],"answer":1,"note":"‘휴강’은 명사예요. 받침 있는 명사 뒤에는 ‘이라고요?’를 붙여요."},{"prompt":"아무리 피곤해도 약속은 지켜요.","options":["O","X"],"answer":0,"note":"매우 피곤해도 약속을 지킨다는 뜻이에요."},{"prompt":"비가 빨리 그쳐야 할 텐데요.","options":["O","X"],"answer":0,"note":"비가 빨리 그치기를 바라거나 걱정해요."},{"prompt":"저분이 새 부장님이라고요?","options":["O","X"],"answer":0,"note":"받침 있는 ‘부장님’에는 ‘이라고요?’를 붙여 되물어요."},{"prompt":"버스를 기다리다 친구를 만났어요. (친구를 만난 뒤에야 버스를 기다리기 시작했다.)","options":["O","X"],"answer":1,"note":"‘-다(가)’ 앞 행동이 먼저예요. 친구를 먼저 만났다면 ‘친구를 만나고 나서 버스를 기다렸어요’라고 해요."},{"prompt":"사고가 났다고요? (상대에게 들은 말을 확인하는 게 아니라 사고가 나지 않았다고 단정한다.)","options":["O","X"],"answer":1,"note":"‘났다고요?’는 들은 내용을 되묻는 말이에요. 부정하려면 ‘사고가 나지 않았어요’라고 해요."},{"prompt":"친구가 빨리 나아야 할 텐데요. (아픈 친구가 이미 다 나았다고 확신한다.)","options":["O","X"],"answer":1,"note":"‘나아야 할 텐데요’는 낫기를 바라거나 걱정하는 말이에요. 확정된 사실은 ‘친구가 다 나았어요’라고 해요."},{"prompt":"오늘 수업이 없다고요? 정말이에요?","options":["O","X"],"answer":0,"note":"‘없다고요?’로 들은 말을 되물어요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>
