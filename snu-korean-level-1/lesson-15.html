@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 1B · 15과 여행을 가고 싶어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button span{display:block;font-size:15px;font-weight:400}#mode-heading span{font-size:15px;font-weight:400}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 1B · 15과</p><h1>여행을 가고 싶어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="en">Enable JavaScript to take the quiz.</span> <span lang="vi">Bật JavaScript để làm bài.</span></noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?<span class="translation" lang="en">Choose a quiz.</span><span class="translation" lang="vi">Chọn bài ôn tập.</span></h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제<span lang="en">Vocabulary · 20 questions</span><span lang="vi">Từ vựng · 20 câu</span></button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span><span lang="vi">Chọn bài ôn tập</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span><span lang="vi">Chấm điểm</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 1B 본교재 및 단어장 15과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"to exchange money","vi":"Đổi tiền","options":["구경거리가 많다","돈을 바꾸다","경치가 아름답다","떠나다"],"answer":1,"note":"돈을 바꾸다 = to exchange money / Đổi tiền"},{"prompt":"to book a plane ticket","vi":"đặt vé máy bay","options":["사람도 없고 조용하다","프러포즈","구경거리가 많다","비행기 표를 예매하다"],"answer":3,"note":"비행기 표를 예매하다 = to book a plane ticket / đặt vé máy bay"},{"prompt":"to get a passport","vi":"làm hộ chiếu","options":["프러포즈","돈을 바꾸다","여행하다","여권을 만들다"],"answer":3,"note":"여권을 만들다 = to get a passport / làm hộ chiếu"},{"prompt":"to reserve a hotel","vi":"Đặt khách sạn","options":["반지","해운대","출발하다","호텔을 예약하다"],"answer":3,"note":"호텔을 예약하다 = to reserve a hotel / Đặt khách sạn"},{"prompt":"to arrive","vi":"Đến, đến nơi","options":["도착하다","물건값이 싸다","날","해운대"],"answer":0,"note":"도착하다 = to arrive / Đến, đến nơi"},{"prompt":"to come back","vi":"quay về","options":["날","돌아오다","반지","호텔을 예약하다"],"answer":1,"note":"돌아오다 = to come back / quay về"},{"prompt":"to travel","vi":"đi du lịch","options":["여행하다","구경거리가 많다","떠나다","비행기 표를 예매하다"],"answer":0,"note":"여행하다 = to travel / đi du lịch"},{"prompt":"to depart","vi":"Xuất phát, khởi hành","options":["날","출발하다","돈을 바꾸다","호텔을 예약하다"],"answer":1,"note":"출발하다 = to depart / Xuất phát, khởi hành"},{"prompt":"to have beautiful scenery","vi":"phong cảnh đẹp","options":["물건값이 싸다","비행기 표를 예매하다","경치가 아름답다","해운대"],"answer":2,"note":"경치가 아름답다 = to have beautiful scenery / phong cảnh đẹp"},{"prompt":"to have many sights to see","vi":"có nhiều điểm tham quan","options":["물건값이 싸다","구경거리가 많다","맛있는 음식이 많다","프러포즈"],"answer":1,"note":"구경거리가 많다 = to have many sights to see / có nhiều điểm tham quan"},{"prompt":"to have plenty of delicious food","vi":"có nhiều món ngon","options":["돌아오다","호텔을 예약하다","출발하다","맛있는 음식이 많다"],"answer":3,"note":"맛있는 음식이 많다 = to have plenty of delicious food / có nhiều món ngon"},{"prompt":"for goods to be inexpensive","vi":"hàng hóa có giá rẻ","options":["돈을 바꾸다","비행기 표를 예매하다","물건값이 싸다","떠나다"],"answer":2,"note":"물건값이 싸다 = for goods to be inexpensive / hàng hóa có giá rẻ"},{"prompt":"to be quiet and uncrowded","vi":"yên tĩnh và vắng người","options":["사람도 없고 조용하다","맛있는 음식이 많다","물건값이 싸다","비행기 표를 예매하다"],"answer":0,"note":"사람도 없고 조용하다 = to be quiet and uncrowded / yên tĩnh và vắng người"},{"prompt":"ring","vi":"Nhẫn","options":["반지","경치가 아름답다","여권을 만들다","출발하다"],"answer":0,"note":"반지 = ring / Nhẫn"},{"prompt":"a marriage proposal","vi":"lời cầu hôn","options":["물건값이 싸다","반지","여행하다","프러포즈"],"answer":3,"note":"프러포즈 = a marriage proposal / lời cầu hôn"},{"prompt":"day","vi":"Ngày","options":["반지","출발하다","날","비행기 표를 예매하다"],"answer":2,"note":"날 = day / Ngày"},{"prompt":"a beach in Busan","vi":"Biển Haeundae","options":["해운대","안동","날","찜닭"],"answer":0,"note":"해운대 = a beach in Busan / Biển Haeundae"},{"prompt":"to leave","vi":"Rời đi (di chuyển sang nơi khác)","options":["안동","떠나다","해운대","사람도 없고 조용하다"],"answer":1,"note":"떠나다 = to leave / Rời đi (di chuyển sang nơi khác)"},{"prompt":"a city in Korea","vi":"Thành phố Andong","options":["돈을 바꾸다","출발하다","안동","경치가 아름답다"],"answer":2,"note":"안동 = a city in Korea / Thành phố Andong"},{"prompt":"Korean braised chicken","vi":"gà om kiểu Hàn Quốc","options":["구경거리가 많다","경치가 아름답다","찜닭","사람도 없고 조용하다"],"answer":2,"note":"찜닭 = Korean braised chicken / gà om kiểu Hàn Quốc"},{"prompt":"동생은 바다에 가고 싶어 해요.","options":["O","X"],"answer":0,"note":"다른 사람의 바람을 전할 때 ‘-고 싶어 해요’를 써요."},{"prompt":"동생은 바다에 가고 싶어 해요. (동생의 바람이 아니라 내 바람이다.)","options":["O","X"],"answer":1,"note":"내 바람이라면 ‘저는 바다에 가고 싶어요’라고 말해요."},{"prompt":"시간이 있으면 같이 가요. (시간이 없을 때 같이 간다는 뜻이다.)","options":["O","X"],"answer":1,"note":"‘있으면’은 시간이 있을 때라는 뜻이에요. 없다면 ‘시간이 없으면’이라고 해요."},{"prompt":"저는 제주도에 가고 싶어요.","options":["O","X"],"answer":0,"note":"‘-고 싶어요’로 내 바람을 말할 수 있어요."},{"prompt":"저는 제주도에 가고 싶지 않아요. (제주도에 가기를 원한다.)","options":["O","X"],"answer":1,"note":"가기를 원하면 ‘가고 싶어요’라고 해요. ‘싶지 않아요’는 반대 뜻이에요."},{"prompt":"저기 걷는 사람은 제 친구예요. (지금 걷고 있는 사람을 가리킨다.)","options":["O","X"],"answer":0,"note":"동사 ‘걷다’가 명사를 꾸미면 ‘걷는 사람’이 돼요."},{"prompt":"저기에서 사진을 찍는 사람이 제 친구예요.","options":["O","X"],"answer":0,"note":"지금 하는 동작은 ‘찍는’으로 명사를 꾸며요."},{"prompt":"저기에서 사진을 찍은 사람이 제 친구예요. (지금 사진을 찍는 중이다.)","options":["O","X"],"answer":1,"note":"지금 찍고 있다면 ‘사진을 찍는 사람’이라고 해요."},{"prompt":"날씨가 좋으면 바다에 가고 싶어요.","options":["O","X"],"answer":0,"note":"‘좋으면’은 조건이고 ‘가고 싶어요’는 내가 원하는 일이에요."},{"prompt":"시간이 있으면 같이 가요.","options":["O","X"],"answer":0,"note":"‘-으면’은 같이 가기 위한 조건을 말해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', (grammarMode ? '문제 ' : '문제 · Question · Câu ') + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

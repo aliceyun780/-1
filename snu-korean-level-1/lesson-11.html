@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 1B · 11과 감기에 걸렸어요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button span{display:block;font-size:15px;font-weight:400}#mode-heading span{font-size:15px;font-weight:400}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 1B · 11과</p><h1>감기에 걸렸어요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="en">Enable JavaScript to take the quiz.</span> <span lang="vi">Bật JavaScript để làm bài.</span></noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?<span class="translation" lang="en">Choose a quiz.</span><span class="translation" lang="vi">Chọn bài ôn tập.</span></h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제<span lang="en">Vocabulary · 20 questions</span><span lang="vi">Từ vựng · 20 câu</span></button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span><span lang="vi">Chọn bài ôn tập</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span><span lang="vi">Chấm điểm</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 1B 본교재 및 단어장 11과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"chest","vi":"Ngực","options":["발","코","입","가슴"],"answer":3,"note":"가슴 = chest / Ngực"},{"prompt":"leg","vi":"Chân","options":["손","허리","다리","팔"],"answer":2,"note":"다리 = leg / Chân"},{"prompt":"head","vi":"Đầu","options":["무릎","머리","손","입"],"answer":1,"note":"머리 = head / Đầu"},{"prompt":"neck","vi":"Cổ","options":["가슴","귀","머리","목"],"answer":3,"note":"목 = neck / Cổ"},{"prompt":"body","vi":"Cơ thể","options":["몸","얼굴","팔","기침(을) 하다"],"answer":0,"note":"몸 = body / Cơ thể"},{"prompt":"knee","vi":"đầu gối","options":["무릎","목","손","발"],"answer":0,"note":"무릎 = knee / đầu gối"},{"prompt":"foot","vi":"bàn chân","options":["몸","콧물이 나다","발","입"],"answer":2,"note":"발 = foot / bàn chân"},{"prompt":"stomach","vi":"Bụng","options":["눈","귀","배","가슴"],"answer":2,"note":"배 = stomach / Bụng"},{"prompt":"hand","vi":"Bàn tay","options":["팔","배","목","손"],"answer":3,"note":"손 = hand / Bàn tay"},{"prompt":"shoulder","vi":"Vai","options":["기침(을) 하다","입","어깨","발"],"answer":2,"note":"어깨 = shoulder / Vai"},{"prompt":"arm","vi":"Cánh tay","options":["귀","팔","콧물이 나다","발"],"answer":1,"note":"팔 = arm / Cánh tay"},{"prompt":"waist","vi":"Eo","options":["입","코","허리","목"],"answer":2,"note":"허리 = waist / Eo"},{"prompt":"ear","vi":"Tai","options":["목","귀","손","발"],"answer":1,"note":"귀 = ear / Tai"},{"prompt":"eye","vi":"mắt","options":["어깨","눈","허리","콧물이 나다"],"answer":1,"note":"눈 = eye / mắt"},{"prompt":"face","vi":"khuôn mặt","options":["얼굴","허리","코","배"],"answer":0,"note":"얼굴 = face / khuôn mặt"},{"prompt":"mouth","vi":"Miệng","options":["발","입","무릎","팔"],"answer":1,"note":"입 = mouth / Miệng"},{"prompt":"nose","vi":"Mũi","options":["코","가슴","귀","허리"],"answer":0,"note":"코 = nose / Mũi"},{"prompt":"to cough","vi":"Ho","options":["몸","다리","목","기침(을) 하다"],"answer":3,"note":"기침(을) 하다 = to cough / Ho"},{"prompt":"to have a sore throat","vi":"Đau họng, viêm họng","options":["허리","목","얼굴","목이 아프다"],"answer":3,"note":"목이 아프다 = to have a sore throat / Đau họng, viêm họng"},{"prompt":"to have a runny nose","vi":"chảy nước mũi","options":["콧물이 나다","머리","목","몸"],"answer":0,"note":"콧물이 나다 = to have a runny nose / chảy nước mũi"},{"prompt":"약을 먹어야 돼요. (약을 먹지 말라는 뜻이다.)","options":["O","X"],"answer":1,"note":"약을 먹어야 한다는 뜻이에요. 먹지 말라는 말은 ‘약을 먹지 마세요’예요."},{"prompt":"배가 아프어요.","options":["O","X"],"answer":1,"note":"‘아프다’는 ㅡ가 빠져 ‘아파요’가 돼요."},{"prompt":"여기에서 뛰지 마세요.","options":["O","X"],"answer":0,"note":"‘-지 마세요’로 하지 말아야 할 일을 말해요."},{"prompt":"오늘은 집에서 쉬어야 돼요.","options":["O","X"],"answer":0,"note":"지금 필요한 행동을 ‘쉬어야 돼요’라고 말해요."},{"prompt":"물만 마셨어요. (물과 주스를 모두 마셨다는 뜻이다.)","options":["O","X"],"answer":1,"note":"둘 다 마셨다면 ‘물과 주스를 마셨어요’라고 해요."},{"prompt":"약을 먹어야 돼요.","options":["O","X"],"answer":0,"note":"‘-어야 돼요’는 꼭 해야 하는 일을 말해요."},{"prompt":"오늘은 물만 마셨어요.","options":["O","X"],"answer":0,"note":"‘물만’은 물 이외의 것은 마시지 않았다는 뜻이에요."},{"prompt":"오늘은 배가 고파요.","options":["O","X"],"answer":0,"note":"‘고프다’에 ‘-아요’를 붙이면 ㅡ가 빠져 ‘고파요’가 돼요."},{"prompt":"여기에서 뛰지 마세요. (뛰어도 괜찮다는 안내이다.)","options":["O","X"],"answer":1,"note":"‘뛰지 마세요’는 뛰지 말라는 뜻이에요."},{"prompt":"배가 아파요. (‘아프다’가 바르게 활용됐다.)","options":["O","X"],"answer":0,"note":"‘아프다’에 ‘-아요’가 붙으면 ㅡ가 빠져 ‘아파요’가 돼요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', (grammarMode ? '문제 ' : '문제 · Question · Câu ') + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

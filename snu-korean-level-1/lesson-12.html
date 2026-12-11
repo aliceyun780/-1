@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 1B · 12과 여보세요</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button span{display:block;font-size:15px;font-weight:400}#mode-heading span{font-size:15px;font-weight:400}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 1B · 12과</p><h1>여보세요</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="en">Enable JavaScript to take the quiz.</span> <span lang="vi">Bật JavaScript để làm bài.</span></noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?<span class="translation" lang="en">Choose a quiz.</span><span class="translation" lang="vi">Chọn bài ôn tập.</span></h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제<span lang="en">Vocabulary · 20 questions</span><span lang="vi">Từ vựng · 20 câu</span></button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span><span lang="vi">Chọn bài ôn tập</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span><span lang="vi">Chấm điểm</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 1B 본교재 및 단어장 12과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"zero","vi":"Số không","options":["이따","공","사무실","뭘요"],"answer":1,"note":"공 = zero / Số không"},{"prompt":"Excuse me, but who's calling, please?","vi":"Xin lỗi nhưng ai vậy ạ? (Xin hỏi ai đấy ạ?)","options":["이따","여행사","실례지만 누구세요?","뭘요"],"answer":2,"note":"실례지만 누구세요? = Excuse me, but who's calling, please? / Xin lỗi nhưng ai vậy ạ? (Xin hỏi ai đấy ạ?)"},{"prompt":"hello (on the phone)","vi":"a lô","options":["휴대폰 번호","문자를 받다","여보세요","뭘요"],"answer":2,"note":"여보세요 = hello (on the phone) / a lô"},{"prompt":"telephone number (general)","vi":"số điện thoại nói chung","options":["전화번호","사무실","뭘요","늦잠"],"answer":0,"note":"전화번호 = telephone number (general) / số điện thoại nói chung"},{"prompt":"mobile phone number","vi":"số điện thoại di động","options":["사무실","오랜만이에요","여행사","휴대폰 번호"],"answer":3,"note":"휴대폰 번호 = mobile phone number / số điện thoại di động"},{"prompt":"to receive a text message","vi":"nhận tin nhắn","options":["왜","문자를 받다","여행사","여보세요"],"answer":1,"note":"문자를 받다 = to receive a text message / nhận tin nhắn"},{"prompt":"to send a text message","vi":"gửi tin nhắn","options":["사무실","여보세요","문자를 보내다","늦잠"],"answer":2,"note":"문자를 보내다 = to send a text message / gửi tin nhắn"},{"prompt":"to answer the phone","vi":"Nhận điện thoại","options":["조금 전","공","전화를 받다","사무실"],"answer":2,"note":"전화를 받다 = to answer the phone / Nhận điện thoại"},{"prompt":"to phone","vi":"Điện thoại, gọi điện","options":["전화(를) 하다","사무실","휴대폰 번호","일"],"answer":0,"note":"전화(를) 하다 = to phone / Điện thoại, gọi điện"},{"prompt":"that's right","vi":"Đúng vậy, thật vậy","options":["그렇습니다","문자를 받다","이따","전화(를) 하다"],"answer":0,"note":"그렇습니다 = that's right / Đúng vậy, thật vậy"},{"prompt":"It's been a long time","vi":"Lâu lắm rồi mới gặp, Đã lâu rồi mới gặp","options":["문자를 받다","오랜만이에요","여보세요","늦잠"],"answer":1,"note":"오랜만이에요 = It's been a long time / Lâu lắm rồi mới gặp, Đã lâu rồi mới gặp"},{"prompt":"a matter or task","vi":"việc","options":["일","문자를 받다","전화번호","전화를 받다"],"answer":0,"note":"일 = a matter or task / việc"},{"prompt":"office","vi":"Văn phòng","options":["조금 전","사무실","전화번호","전화를 받다"],"answer":1,"note":"사무실 = office / Văn phòng"},{"prompt":"don’t mention it","vi":"không có gì","options":["왜","전화번호","전화(를) 하다","뭘요"],"answer":3,"note":"뭘요 = don’t mention it / không có gì"},{"prompt":"not to taste good","vi":"không ngon","options":["맛없다","그렇습니다","전화(를) 하다","뭘요"],"answer":0,"note":"맛없다 = not to taste good / không ngon"},{"prompt":"why","vi":"tại sao","options":["실례지만 누구세요?","왜","여행사","이따"],"answer":1,"note":"왜 = why / tại sao"},{"prompt":"a little while ago","vi":"Một lúc trước, lúc nãy, ban nãy, vừa nãy","options":["왜","오랜만이에요","휴대폰 번호","조금 전"],"answer":3,"note":"조금 전 = a little while ago / Một lúc trước, lúc nãy, ban nãy, vừa nãy"},{"prompt":"oversleeping","vi":"ngủ dậy muộn","options":["실례지만 누구세요?","이따","문자를 받다","늦잠"],"answer":3,"note":"늦잠 = oversleeping / ngủ dậy muộn"},{"prompt":"travel agency","vi":"Công ty du lịch","options":["실례지만 누구세요?","문자를 보내다","여행사","문자를 받다"],"answer":2,"note":"여행사 = travel agency / Công ty du lịch"},{"prompt":"later","vi":"Một lát nữa, chút nữa, một lát sau","options":["사무실","여행사","왜","이따"],"answer":3,"note":"이따 = later / Một lát nữa, chút nữa, một lát sau"},{"prompt":"내일 시험이지요?","options":["O","X"],"answer":0,"note":"상대에게 이미 알고 있는 내용을 확인하며 물어요."},{"prompt":"오늘 아파서 학교에 못 가요.","options":["O","X"],"answer":0,"note":"‘아파서’가 학교에 못 가는 이유예요."},{"prompt":"내일 시험지요? (명사 ‘시험’ 뒤에 확인하는 표현을 바르게 붙였다.)","options":["O","X"],"answer":1,"note":"받침 있는 ‘시험’ 뒤에는 ‘이지요?’를 붙여요."},{"prompt":"지금 숙제를 하고 있어요.","options":["O","X"],"answer":0,"note":"‘-고 있다’는 지금 진행 중인 행동을 말해요."},{"prompt":"지금 전화를 하고 있어요. (전화를 이미 끊은 상태다.)","options":["O","X"],"answer":1,"note":"‘하고 있어요’는 아직 전화하는 중이에요. 끝났다면 ‘전화를 끊었어요’라고 해요."},{"prompt":"지금 버스를 기다리고 있지요?","options":["O","X"],"answer":0,"note":"기다리는 중인지 ‘-지요?’로 확인하는 말이에요."},{"prompt":"학교에 못 가요. (갈 수 있지만 그냥 안 간다.)","options":["O","X"],"answer":1,"note":"‘못 가요’는 사정이나 능력 때문에 갈 수 없다는 뜻이에요. 그냥 가지 않으면 ‘안 가요’라고 해요."},{"prompt":"아팠어서 학교에 못 갔어요.","options":["O","X"],"answer":1,"note":"이유에는 ‘아파서’를 써요. 과거는 뒤에서 ‘못 갔어요’로 표시해요."},{"prompt":"지금 숙제를 했어요. (숙제가 아직 진행 중이다.)","options":["O","X"],"answer":1,"note":"진행 중이라면 ‘숙제를 하고 있어요’라고 말해요."},{"prompt":"버스가 없어서 학교에 못 가요.","options":["O","X"],"answer":0,"note":"이유를 먼저 말하고 할 수 없는 행동을 ‘못 가요’라고 말해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', (grammarMode ? '문제 ' : '문제 · Question · Câu ') + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

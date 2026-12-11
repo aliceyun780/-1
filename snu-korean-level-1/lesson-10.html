@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 1B · 10과 지금 몇 시예요?</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button span{display:block;font-size:15px;font-weight:400}#mode-heading span{font-size:15px;font-weight:400}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 1B · 10과</p><h1>지금 몇 시예요?</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요. <span lang="en">Enable JavaScript to take the quiz.</span> <span lang="vi">Bật JavaScript để làm bài.</span></noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?<span class="translation" lang="en">Choose a quiz.</span><span class="translation" lang="vi">Chọn bài ôn tập.</span></h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제<span lang="en">Vocabulary · 20 questions</span><span lang="vi">Từ vựng · 20 câu</span></button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span><span lang="vi">Chọn bài ôn tập</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span><span lang="vi">Chấm điểm</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 1B 본교재 및 단어장 10과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt":"dawn or very early morning","vi":"rạng sáng","options":["밤","새벽","버스를 기다리다","운전하다"],"answer":1,"note":"새벽 = dawn or very early morning / rạng sáng"},{"prompt":"morning","vi":"Buổi sáng","options":["오후","버스를 타다","아침","샤워하다"],"answer":2,"note":"아침 = morning / Buổi sáng"},{"prompt":"daytime","vi":"ban ngày","options":["오전","빨래하다","낮","세수하다"],"answer":2,"note":"낮 = daytime / ban ngày"},{"prompt":"evening","vi":"Buổi tối","options":["오후","저녁","낮","세수하다"],"answer":1,"note":"저녁 = evening / Buổi tối"},{"prompt":"night","vi":"ban đêm","options":["버스를 기다리다","밤","운전하다","빨래하다"],"answer":1,"note":"밤 = night / ban đêm"},{"prompt":"A.M. (before noon)","vi":"trước 12 giờ trưa","options":["운전하다","새벽","오전","샤워하다"],"answer":2,"note":"오전 = A.M. (before noon) / trước 12 giờ trưa"},{"prompt":"P.M. (after noon)","vi":"sau 12 giờ trưa","options":["빨래하다","버스를 타다","밤","오후"],"answer":3,"note":"오후 = P.M. (after noon) / sau 12 giờ trưa"},{"prompt":"to wait for a bus","vi":"Đợi xe buýt","options":["버스를 기다리다","저녁","아침","시"],"answer":0,"note":"버스를 기다리다 = to wait for a bus / Đợi xe buýt"},{"prompt":"to take a bus","vi":"Đi xe buýt (lên xe bus)","options":["버스를 타다","샤워하다","저녁","새벽"],"answer":0,"note":"버스를 타다 = to take a bus / Đi xe buýt (lên xe bus)"},{"prompt":"to do the laundry","vi":"Giặt giũ, giặt quần áo","options":["오전","운전하다","요리하다","빨래하다"],"answer":3,"note":"빨래하다 = to do the laundry / Giặt giũ, giặt quần áo"},{"prompt":"to take a shower","vi":"Tắm vòi sen","options":["일어나다","버스를 기다리다","샤워하다","밤"],"answer":2,"note":"샤워하다 = to take a shower / Tắm vòi sen"},{"prompt":"to wash one’s face","vi":"rửa mặt","options":["세수하다","운전하다","오전","회의하다"],"answer":0,"note":"세수하다 = to wash one’s face / rửa mặt"},{"prompt":"to cook","vi":"Nấu ăn, nấu nướng","options":["시","컴퓨터를 하다","오전","요리하다"],"answer":3,"note":"요리하다 = to cook / Nấu ăn, nấu nướng"},{"prompt":"to drive","vi":"Lái xe","options":["청소하다","낮","요리하다","운전하다"],"answer":3,"note":"운전하다 = to drive / Lái xe"},{"prompt":"to get up","vi":"thức dậy","options":["일어나다","전화하다","새벽","세수하다"],"answer":0,"note":"일어나다 = to get up / thức dậy"},{"prompt":"to call","vi":"Gọi điện, điện thoại","options":["세수하다","전화하다","샤워하다","새벽"],"answer":1,"note":"전화하다 = to call / Gọi điện, điện thoại"},{"prompt":"to clean","vi":"Dọn dẹp, quét dọn nhà cửa","options":["저녁","낮","새벽","청소하다"],"answer":3,"note":"청소하다 = to clean / Dọn dẹp, quét dọn nhà cửa"},{"prompt":"to use a computer","vi":"Làm việc trên máy tính, Sử dụng máy tính","options":["버스를 타다","일어나다","컴퓨터를 하다","청소하다"],"answer":2,"note":"컴퓨터를 하다 = to use a computer / Làm việc trên máy tính, Sử dụng máy tính"},{"prompt":"to hold a meeting","vi":"họp","options":["회의하다","샤워하다","오후","시"],"answer":0,"note":"회의하다 = to hold a meeting / họp"},{"prompt":"o’clock (unit for hours)","vi":"giờ (đơn vị chỉ giờ)","options":["전화하다","시","운전하다","아침"],"answer":1,"note":"시 = o’clock (unit for hours) / giờ (đơn vị chỉ giờ)"},{"prompt":"내일 친구와 영화를 볼 거예요.","options":["O","X"],"answer":0,"note":"‘볼 거예요’로 앞으로의 계획을 말해요."},{"prompt":"오전 열 시에서 오후 두 시까지 일해요. (시간의 시작에 이 과의 표현을 쓴다.)","options":["O","X"],"answer":1,"note":"시간의 시작을 나타내는 이 과의 표현은 ‘오전 열 시부터’예요."},{"prompt":"아홉 시부터 열두 시까지 일해요. (열두 시에 일을 시작한다.)","options":["O","X"],"answer":1,"note":"‘부터’ 앞의 아홉 시가 시작이에요. ‘까지’ 앞의 열두 시는 끝이에요."},{"prompt":"지금은 세 시 이십 분이에요.","options":["O","X"],"answer":0,"note":"시간의 ‘시’에는 ‘세’, 분의 ‘분’에는 ‘이십’을 써요."},{"prompt":"아홉 시부터 열두 시까지 일해요.","options":["O","X"],"answer":0,"note":"‘부터’는 시작, ‘까지’는 끝을 나타내요."},{"prompt":"지금 한 시 반이에요.","options":["O","X"],"answer":0,"note":"‘한 시 반’은 한 시 삼십 분이에요."},{"prompt":"친구를 만났어서 같이 저녁을 먹었어요.","options":["O","X"],"answer":1,"note":"이 순서에서는 ‘친구를 만나서 같이 저녁을 먹었어요’라고 해요. 과거는 마지막 동사에 나타내요."},{"prompt":"지금은 삼 시 스무 분이에요.","options":["O","X"],"answer":1,"note":"‘세 시 이십 분’이 맞아요. 시와 분에 쓰는 수가 달라요."},{"prompt":"어제 친구와 영화를 볼 거예요. (이미 본 영화 이야기이다.)","options":["O","X"],"answer":1,"note":"이미 봤다면 ‘어제 친구와 영화를 봤어요’라고 해요."},{"prompt":"친구를 만나서 같이 저녁을 먹어요.","options":["O","X"],"answer":0,"note":"친구를 만난 뒤 함께 밥을 먹는 두 행동을 연결해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', (grammarMode ? '문제 ' : '문제 · Question · Câu ') + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi.');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng' : '오답 · Incorrect · Sai');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>
