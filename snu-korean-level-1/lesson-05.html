@@ -26,7 +26,7 @@
 </main>
 <script>
 'use strict';
-const questions = [{"prompt": "one", "vi": "Một", "options": ["주말", "십", "일", "토요일"], "answer": 2, "note": "일 = one / Một / нэг (1) / တစ် (၁)", "mn": "нэг (1)", "my": "တစ် (၁)"}, {"prompt": "two", "vi": "Hai", "options": ["이", "생일", "일요일", "삼"], "answer": 0, "note": "이 = two / Hai / хоёр (2) / နှစ် (၂)", "mn": "хоёр (2)", "my": "နှစ် (၂)"}, {"prompt": "three", "vi": "Ba", "options": ["육", "월요일", "삼", "오"], "answer": 2, "note": "삼 = three / Ba / гурав (3) / သုံး (၃)", "mn": "гурав (3)", "my": "သုံး (၃)"}, {"prompt": "four", "vi": "Bốn", "options": ["사", "일", "화요일", "며칠"], "answer": 0, "note": "사 = four / Bốn / дөрөв (4) / လေး (၄)", "mn": "дөрөв (4)", "my": "လေး (၄)"}, {"prompt": "five", "vi": "Năm", "options": ["오", "목요일", "화요일", "칠"], "answer": 0, "note": "오 = five / Năm / тав (5) / ငါး (၅)", "mn": "тав (5)", "my": "ငါး (၅)"}, {"prompt": "six", "vi": "Sáu", "options": ["칠", "육", "월요일", "토요일"], "answer": 1, "note": "육 = six / Sáu / зургаа (6) / ခြောက် (၆)", "mn": "зургаа (6)", "my": "ခြောက် (၆)"}, {"prompt": "seven (Sino-Korean)", "vi": "bảy (số Hán-Hàn)", "options": ["육", "칠", "구", "화요일"], "answer": 1, "note": "칠 = seven (Sino-Korean) / bảy (số Hán-Hàn) / долоо (7) / ခုနစ် (၇)", "mn": "долоо (7)", "my": "ခုနစ် (၇)"}, {"prompt": "eight", "vi": "Tám", "options": ["금요일", "칠", "팔", "월요일"], "answer": 2, "note": "팔 = eight / Tám / найм (8) / ရှစ် (၈)", "mn": "найм (8)", "my": "ရှစ် (၈)"}, {"prompt": "nine", "vi": "Chín", "options": ["화요일", "구", "육", "월요일"], "answer": 1, "note": "구 = nine / Chín / ес (9) / ကိုး (၉)", "mn": "ес (9)", "my": "ကိုး (၉)"}, {"prompt": "ten", "vi": "Mười", "options": ["십", "월요일", "구", "며칠"], "answer": 0, "note": "십 = ten / Mười / арав (10) / တစ်ဆယ် (၁၀)", "mn": "арав (10)", "my": "တစ်ဆယ် (၁၀)"}, {"prompt": "Monday", "vi": "Thứ Hai", "options": ["팔", "수요일", "칠", "월요일"], "answer": 3, "note": "월요일 = Monday / Thứ Hai / даваа гараг / တနင်္လာနေ့", "mn": "даваа гараг", "my": "တနင်္လာနေ့"}, {"prompt": "Tuesday", "vi": "Thứ Ba", "options": ["육", "금요일", "화요일", "월요일"], "answer": 2, "note": "화요일 = Tuesday / Thứ Ba / мягмар гараг / အင်္ဂါနေ့", "mn": "мягмар гараг", "my": "အင်္ဂါနေ့"}, {"prompt": "Wednesday", "vi": "Thứ Tư", "options": ["십", "주말", "칠", "수요일"], "answer": 3, "note": "수요일 = Wednesday / Thứ Tư / лхагва гараг / ဗုဒ္ဓဟူးနေ့", "mn": "лхагва гараг", "my": "ဗုဒ္ဓဟူးနေ့"}, {"prompt": "Thursday", "vi": "thứ Năm", "options": ["목요일", "일요일", "월요일", "구"], "answer": 0, "note": "목요일 = Thursday / thứ Năm / пүрэв гараг / ကြာသပတေးနေ့", "mn": "пүрэв гараг", "my": "ကြာသပတေးနေ့"}, {"prompt": "Friday", "vi": "thứ Sáu", "options": ["화요일", "목요일", "수요일", "금요일"], "answer": 3, "note": "금요일 = Friday / thứ Sáu / баасан гараг / သောကြာနေ့", "mn": "баасан гараг", "my": "သောကြာနေ့"}, {"prompt": "Saturday", "vi": "thứ Bảy", "options": ["주말", "월요일", "토요일", "칠"], "answer": 2, "note": "토요일 = Saturday / thứ Bảy / бямба гараг / စနေနေ့", "mn": "бямба гараг", "my": "စနေနေ့"}, {"prompt": "Sunday", "vi": "Chủ Nhật", "options": ["십", "일요일", "목요일", "이"], "answer": 1, "note": "일요일 = Sunday / Chủ Nhật / ням гараг / တနင်္ဂနွေနေ့", "mn": "ням гараг", "my": "တနင်္ဂနွေနေ့"}, {"prompt": "weekend", "vi": "Cuối tuần", "options": ["금요일", "목요일", "구", "주말"], "answer": 3, "note": "주말 = weekend / Cuối tuần / амралтын өдөр / စနေ၊ တနင်္ဂနွေ (ပိတ်ရက်)", "mn": "амралтын өдөр", "my": "စနေ၊ တနင်္ဂနွေ (ပိတ်ရက်)"}, {"prompt": "what date", "vi": "ngày mấy", "options": ["칠", "목요일", "육", "며칠"], "answer": 3, "note": "며칠 = what date / ngày mấy / хэдний өдөр / ဘယ်နေ့ (ရက်စွဲ)", "mn": "хэдний өдөр", "my": "ဘယ်နေ့ (ရက်စွဲ)"}, {"prompt": "birthday", "vi": "sinh nhật", "options": ["금요일", "생일", "일요일", "주말"], "answer": 1, "note": "생일 = birthday / sinh nhật / төрсөн өдөр / မွေးနေ့", "mn": "төрсөн өдөр", "my": "မွေးနေ့"}, {"prompt": "어제 저녁을 먹고 텔레비전을 봤어요.", "options": ["O", "X"], "answer": 0, "note": "‘-고’ 앞에는 과거형을 쓰지 않아요."}, {"prompt": "일요일에 집에서 쉬었어요.", "options": ["O", "X"], "answer": 0, "note": "‘쉬다’의 과거형은 ‘쉬었어요’예요."}, {"prompt": "지난 주말에 영화를 봐었어요.", "options": ["O", "X"], "answer": 1, "note": "‘봤어요’예요. ‘보-+-았어요’가 줄어서 ‘봤어요’가 돼요."}, {"prompt": "저는 월요일에 친구를 만났어요.", "options": ["O", "X"], "answer": 0, "note": "요일 뒤에는 ‘에’를 써요."}, {"prompt": "어제에 친구를 만났어요.", "options": ["O", "X"], "answer": 1, "note": "‘어제 친구를 만났어요.’ ‘어제, 오늘, 내일’ 뒤에는 ‘에’를 쓰지 않아요."}, {"prompt": "어제 숙제를 했고 잤어요.", "options": ["O", "X"], "answer": 1, "note": "‘숙제를 하고 잤어요’예요. 과거 이야기라도 ‘-고’ 앞에는 보통 과거형을 쓰지 않아요."}, {"prompt": "지난주에 시험을 봤어요.", "options": ["O", "X"], "answer": 0, "note": "‘시험을 보다’의 과거형은 ‘시험을 봤어요’예요."}, {"prompt": "오늘은 5월 10일이에요.", "options": ["O", "X"], "answer": 0, "note": "5월은 ‘오월’, 10일은 ‘십일’이라고 읽어요."}, {"prompt": "오늘은 육월 육일이에요.", "options": ["O", "X"], "answer": 1, "note": "‘유월 육일’이에요. 6월은 ‘유월’이라고 해요."}, {"prompt": "저는 어제 밥을 먹어요.", "options": ["O", "X"], "answer": 1, "note": "‘먹었어요’예요. ‘어제’에는 과거형을 써요."}];
+const questions = [{"prompt": "one", "vi": "Một", "options": ["주말", "십", "일", "토요일"], "answer": 2, "note": "일 = one / Một / нэг (1) / တစ် (၁)", "mn": "нэг (1)", "my": "တစ် (၁)"}, {"prompt": "two", "vi": "Hai", "options": ["이", "생일", "일요일", "삼"], "answer": 0, "note": "이 = two / Hai / хоёр (2) / နှစ် (၂)", "mn": "хоёр (2)", "my": "နှစ် (၂)"}, {"prompt": "three", "vi": "Ba", "options": ["육", "월요일", "삼", "오"], "answer": 2, "note": "삼 = three / Ba / гурав (3) / သုံး (၃)", "mn": "гурав (3)", "my": "သုံး (၃)"}, {"prompt": "four", "vi": "Bốn", "options": ["사", "일", "화요일", "며칠"], "answer": 0, "note": "사 = four / Bốn / дөрөв (4) / လေး (၄)", "mn": "дөрөв (4)", "my": "လေး (၄)"}, {"prompt": "five", "vi": "Năm", "options": ["오", "목요일", "화요일", "칠"], "answer": 0, "note": "오 = five / Năm / тав (5) / ငါး (၅)", "mn": "тав (5)", "my": "ငါး (၅)"}, {"prompt": "six", "vi": "Sáu", "options": ["칠", "육", "월요일", "토요일"], "answer": 1, "note": "육 = six / Sáu / зургаа (6) / ခြောက် (၆)", "mn": "зургаа (6)", "my": "ခြောက် (၆)"}, {"prompt": "seven (Sino-Korean)", "vi": "bảy (số Hán-Hàn)", "options": ["육", "칠", "구", "화요일"], "answer": 1, "note": "칠 = seven (Sino-Korean) / bảy (số Hán-Hàn) / долоо (7) / ခုနစ် (၇)", "mn": "долоо (7)", "my": "ခုနစ် (၇)"}, {"prompt": "eight", "vi": "Tám", "options": ["금요일", "칠", "팔", "월요일"], "answer": 2, "note": "팔 = eight / Tám / найм (8) / ရှစ် (၈)", "mn": "найм (8)", "my": "ရှစ် (၈)"}, {"prompt": "nine", "vi": "Chín", "options": ["화요일", "구", "육", "월요일"], "answer": 1, "note": "구 = nine / Chín / ес (9) / ကိုး (၉)", "mn": "ес (9)", "my": "ကိုး (၉)"}, {"prompt": "ten", "vi": "Mười", "options": ["십", "월요일", "구", "며칠"], "answer": 0, "note": "십 = ten / Mười / арав (10) / တစ်ဆယ် (၁၀)", "mn": "арав (10)", "my": "တစ်ဆယ် (၁၀)"}, {"prompt": "Monday", "vi": "Thứ Hai", "options": ["팔", "수요일", "칠", "월요일"], "answer": 3, "note": "월요일 = Monday / Thứ Hai / даваа гараг / တနင်္လာနေ့", "mn": "даваа гараг", "my": "တနင်္လာနေ့"}, {"prompt": "Tuesday", "vi": "Thứ Ba", "options": ["육", "금요일", "화요일", "월요일"], "answer": 2, "note": "화요일 = Tuesday / Thứ Ba / мягмар гараг / အင်္ဂါနေ့", "mn": "мягмар гараг", "my": "အင်္ဂါနေ့"}, {"prompt": "Wednesday", "vi": "Thứ Tư", "options": ["십", "주말", "칠", "수요일"], "answer": 3, "note": "수요일 = Wednesday / Thứ Tư / лхагва гараг / ဗုဒ္ဓဟူးနေ့", "mn": "лхагва гараг", "my": "ဗုဒ္ဓဟူးနေ့"}, {"prompt": "Thursday", "vi": "thứ Năm", "options": ["목요일", "일요일", "월요일", "구"], "answer": 0, "note": "목요일 = Thursday / thứ Năm / пүрэв гараг / ကြာသပတေးနေ့", "mn": "пүрэв гараг", "my": "ကြာသပတေးနေ့"}, {"prompt": "Friday", "vi": "thứ Sáu", "options": ["화요일", "목요일", "수요일", "금요일"], "answer": 3, "note": "금요일 = Friday / thứ Sáu / баасан гараг / သောကြာနေ့", "mn": "баасан гараг", "my": "သောကြာနေ့"}, {"prompt": "Saturday", "vi": "thứ Bảy", "options": ["주말", "월요일", "토요일", "칠"], "answer": 2, "note": "토요일 = Saturday / thứ Bảy / бямба гараг / စနေနေ့", "mn": "бямба гараг", "my": "စနေနေ့"}, {"prompt": "Sunday", "vi": "Chủ Nhật", "options": ["십", "일요일", "목요일", "이"], "answer": 1, "note": "일요일 = Sunday / Chủ Nhật / ням гараг / တနင်္ဂနွေနေ့", "mn": "ням гараг", "my": "တနင်္ဂနွေနေ့"}, {"prompt": "weekend", "vi": "Cuối tuần", "options": ["금요일", "목요일", "구", "주말"], "answer": 3, "note": "주말 = weekend / Cuối tuần / амралтын өдөр / စနေ၊ တနင်္ဂနွေ (ပိတ်ရက်)", "mn": "амралтын өдөр", "my": "စနေ၊ တနင်္ဂနွေ (ပိတ်ရက်)"}, {"prompt": "what date", "vi": "ngày mấy", "options": ["칠", "목요일", "육", "며칠"], "answer": 3, "note": "며칠 = what date / ngày mấy / хэдний өдөр / ဘယ်နေ့ (ရက်စွဲ)", "mn": "хэдний өдөр", "my": "ဘယ်နေ့ (ရက်စွဲ)"}, {"prompt": "birthday", "vi": "sinh nhật", "options": ["금요일", "생일", "일요일", "주말"], "answer": 1, "note": "생일 = birthday / sinh nhật / төрсөн өдөр / မွေးနေ့", "mn": "төрсөн өдөр", "my": "မွေးနေ့"}, {"prompt": "어제 저녁을 먹고 텔레비전을 봤어요.", "options": ["O", "X"], "answer": 0, "note": "맞는 문장이에요. ‘먹고’ 뒤에 ‘봤어요’를 써요."}, {"prompt": "일요일에 집에서 쉬었어요.", "options": ["O", "X"], "answer": 0, "note": "맞는 문장이에요. ‘쉬다’ → ‘쉬었어요’예요."}, {"prompt": "지난 주말에 영화를 봐었어요.", "options": ["O", "X"], "answer": 1, "note": "‘봤어요’가 맞아요. ‘보다’ → ‘봤어요’예요."}, {"prompt": "저는 월요일에 친구를 만났어요.", "options": ["O", "X"], "answer": 0, "note": "맞는 문장이에요. ‘월요일에’예요."}, {"prompt": "어제에 친구를 만났어요.", "options": ["O", "X"], "answer": 1, "note": "‘어제 친구를 만났어요.’가 맞아요. ‘어제, 오늘, 내일’ 뒤에는 ‘에’를 안 써요."}, {"prompt": "어제 숙제를 했고 잤어요.", "options": ["O", "X"], "answer": 1, "note": "‘숙제를 하고 잤어요.’가 맞아요. ‘-고’ 앞에는 ‘했’을 안 써요."}, {"prompt": "지난주에 시험을 봤어요.", "options": ["O", "X"], "answer": 0, "note": "맞는 문장이에요. ‘시험을 보다’ → ‘시험을 봤어요’예요."}, {"prompt": "오늘은 5월 10일이에요.", "options": ["O", "X"], "answer": 0, "note": "맞는 문장이에요. ‘오월 십일’이라고 읽어요."}, {"prompt": "오늘은 육월 육일이에요.", "options": ["O", "X"], "answer": 1, "note": "‘유월 육일’이 맞아요. 6월은 ‘유월’이에요."}, {"prompt": "저는 어제 밥을 먹어요.", "options": ["O", "X"], "answer": 1, "note": "‘먹었어요’가 맞아요. ‘어제’ 일은 ‘-었어요’로 말해요."}];
 const form = document.querySelector('#quiz');
 const container = document.querySelector('#questions');
 const result = document.querySelector('#result');
@@ -61,7 +61,7 @@ function render() {
   heading.tabIndex = -1;
   container.append(heading);
   const instruction = el('p', grammarMode
-    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    ? '문장이 맞으면 O, 틀리면 X를 고르세요. 하나를 고르면 바로 답과 설명이 나와요.'
     : '뜻에 맞는 한국어를 고르세요.');
   if (!grammarMode) {
     instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'), translation('Утгад тохирох солонгос үг эсвэл хэллэгийг сонгоно уу.', 'mn'), translation('အဓိပ္ပာယ်နှင့် ကိုက်ညီသော ကိုရီးယား စကားလုံး သို့မဟုတ် စကားစုကို ရွေးပါ။', 'my'));
@@ -89,7 +89,27 @@ function render() {
     container.append(field);
   });
 }
-form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+function showFeedback(index, value) {
+  const question = activeQuestions[index];
+  const correct = value === question.answer;
+  const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
+  const note = el('p', status + ' — ' + (grammarMode ? '답: ' : '') +
+    question.options[question.answer] + ' · ' + question.note);
+  note.className = correct ? 'feedback' : 'feedback wrong';
+  note.setAttribute('role', 'status');
+  fields[index].append(note);
+  return correct;
+}
+form.addEventListener('change', event => {
+  const field = event.target.closest('fieldset');
+  if (!field) return;
+  field.classList.remove('unanswered');
+  if (!grammarMode || graded) return;
+  showFeedback(fields.indexOf(field), Number(event.target.value));
+  field.disabled = true;
+  if (fields.every(item => item.disabled)) form.requestSubmit();
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (graded || form.hidden) return;
@@ -106,14 +126,9 @@ form.addEventListener('submit', event => {
   }
   let score = 0;
   activeQuestions.forEach((question, index) => {
-    const correct = Number(selections[index].value) === question.answer;
-    if (correct) score++;
-    const status = grammarMode ? (correct ? '정답' : '오답')
-      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
-    const note = el('p', status + ' — ' +
-      question.options[question.answer] + ' · ' + question.note);
-    note.className = correct ? 'feedback' : 'feedback wrong';
-    fields[index].append(note);
+    const value = Number(selections[index].value);
+    if (value === question.answer) score++;
+    if (!fields[index].querySelector('.feedback')) showFeedback(index, value);
     fields[index].disabled = true;
   });
   scores[grammarMode ? 'grammar' : 'vocab'] = score;

@@ -61,7 +61,7 @@ function render() {
   heading.tabIndex = -1;
   container.append(heading);
   const instruction = el('p', grammarMode
-    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    ? '문장이 맞으면 O, 틀리면 X를 고르세요. 하나를 고르면 바로 답과 설명이 나와요.'
     : '뜻에 맞는 한국어를 고르세요.');
   container.append(instruction);
   activeQuestions.forEach((question, index) => {
@@ -86,7 +86,27 @@ function render() {
     container.append(field);
   });
 }
-form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+function showFeedback(index, value) {
+  const question = activeQuestions[index];
+  const correct = value === question.answer;
+  const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
+  const note = el('p', status + ' — ' + (grammarMode ? '답: ' : '') +
+    question.options[question.answer] + ' · ' + question.note);
+  note.className = correct ? 'feedback' : 'feedback wrong';
+  note.setAttribute('role', 'status');
+  fields[index].append(note);
+  return correct;
+}
+form.addEventListener('change', event => {
+  const field = event.target.closest('fieldset');
+  if (!field) return;
+  field.classList.remove('unanswered');
+  if (!grammarMode || graded) return;
+  showFeedback(fields.indexOf(field), Number(event.target.value));
+  field.disabled = true;
+  if (fields.every(item => item.disabled)) form.requestSubmit();
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (graded || form.hidden) return;
@@ -103,14 +123,9 @@ form.addEventListener('submit', event => {
   }
   let score = 0;
   activeQuestions.forEach((question, index) => {
-    const correct = Number(selections[index].value) === question.answer;
-    if (correct) score++;
-    const status = grammarMode ? (correct ? '정답' : '오답')
-      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
-    const note = el('p', status + ' — ' +
-      question.options[question.answer] + ' · ' + question.note);
-    note.className = correct ? 'feedback' : 'feedback wrong';
-    fields[index].append(note);
+    const value = Number(selections[index].value);
+    if (value === question.answer) score++;
+    if (!fields[index].querySelector('.feedback')) showFeedback(index, value);
     fields[index].disabled = true;
   });
   scores[grammarMode ? 'grammar' : 'vocab'] = score;
