@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4B · 10과 옛날이야기와 신화</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic","Noto Sans Myanmar","Myanmar Text","Myanmar Sangam MN",Padauk,sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4B · 10과</p><h1>옛날이야기와 신화</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span><spanNone lang="mn">Дахин оролдох</span><spanNone lang="my">ထပ်ဖြေရန်</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4B 본교재 및 단어장 10과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt": "to have many fears", "vi": "nhút nhát", "mn": "айдас ихтэй байх", "my": "ကြောက်တတ်သည်", "options": ["겁이 많다", "영리하다", "이기적이다", "(아기를) 달래다"], "answer": 0, "note": "겁이 많다 = to have many fears / nhút nhát / айдас ихтэй байх / ကြောက်တတ်သည်"}, {"prompt": "to have a lot of patience", "vi": "có tính nhẫn nại", "mn": "маш тэвчээртэй", "my": "သည်းခံစိတ်ရှိသည်", "options": ["복수를 하다", "욕심이 많다", "참을성이 많다", "곶감"], "answer": 2, "note": "참을성이 많다 = to have a lot of patience / có tính nhẫn nại / маш тэвчээртэй / သည်းခံစိတ်ရှိသည်"}, {"prompt": "to be exemplary", "vi": "tính gương mẫu", "mn": "үлгэр жишээч", "my": "စံပြဖြစ်သည်", "options": ["은혜를 갚다", "벌을 받다", "모범적이다", "다스리다"], "answer": 2, "note": "모범적이다 = to be exemplary / tính gương mẫu / үлгэр жишээч / စံပြဖြစ်သည်"}, {"prompt": "to be clever/bright", "vi": "lanh lợi, sáng dạ", "mn": "цовоо сэргэлэн, ухаантай", "my": "ဉာဏ်ကောင်းသည်", "options": ["곶감", "은혜를 갚다", "영리하다", "다스리다"], "answer": 2, "note": "영리하다 = to be clever/bright / lanh lợi, sáng dạ / цовоо сэргэлэн, ухаантай / ဉာဏ်ကောင်းသည်"}, {"prompt": "to prey on", "vi": "ăn thịt", "mn": "барьж идэх", "my": "ဖမ်းစားသည်", "options": ["완벽하다", "잡아먹다", "겁이 많다", "참을성이 많다"], "answer": 1, "note": "잡아먹다 = to prey on / ăn thịt / барьж идэх / ဖမ်းစားသည်"}, {"prompt": "to rule", "vi": "cai trị", "mn": "захирах, удирдах", "my": "အုပ်ချုပ်သည်", "options": ["(아기를) 달래다", "곶감", "이기적이다", "다스리다"], "answer": 3, "note": "다스리다 = to rule / cai trị / захирах, удирдах / အုပ်ချုပ်သည်"}, {"prompt": "myth", "vi": "thần thoại", "mn": "домог", "my": "ဒဏ္ဍာရီ", "options": ["복수를 하다", "놀림을 받다", "신화", "나그네"], "answer": 2, "note": "신화 = myth / thần thoại / домог / ဒဏ္ဍာရီ"}, {"prompt": "to take revenge", "vi": "trả thù", "mn": "өшөө авах", "my": "လက်စားချေသည်", "options": ["곶감", "욕심이 많다", "복수를 하다", "완벽하다"], "answer": 2, "note": "복수를 하다 = to take revenge / trả thù / өшөө авах / လက်စားချေသည်"}, {"prompt": "to lack maturity", "vi": "trẻ con, chưa chững chạc", "mn": "төлөвшөөгүй", "my": "မရင့်ကျက်သေးဘူး", "options": ["나그네", "철이 없다", "신화", "벌을 받다"], "answer": 1, "note": "철이 없다 = to lack maturity / trẻ con, chưa chững chạc / төлөвшөөгүй / မရင့်ကျက်သေးဘူး"}, {"prompt": "traveler", "vi": "du khách", "mn": "аянчин, жуулчин", "my": "ခရီးသွား", "options": ["신화", "나그네", "복수를 하다", "은혜를 갚다"], "answer": 1, "note": "나그네 = traveler / du khách / аянчин, жуулчин / ခရီးသွား"}, {"prompt": "to be ridiculed/teased", "vi": "bị trêu đùa", "mn": "гоочлуулах, шоглуулах", "my": "အစချောက်ခံရသည်", "options": ["잡아먹다", "참을성이 많다", "놀림을 받다", "신화"], "answer": 2, "note": "놀림을 받다 = to be ridiculed/teased / bị trêu đùa / гоочлуулах, шоглуулах / အစချောက်ခံရသည်"}, {"prompt": "to pacify (a baby)", "vi": "dỗ dành (trẻ con)", "mn": "хүүхэд аргадах", "my": "(ကလေးကို) ချော့သည်", "options": ["의리가 있다", "복수를 하다", "(아기를) 달래다", "곶감"], "answer": 2, "note": "(아기를) 달래다 = to pacify (a baby) / dỗ dành (trẻ con) / хүүхэд аргадах / (ကလေးကို) ချော့သည်"}, {"prompt": "to be selfish", "vi": "ích kỉ", "mn": "хувиа хичээсэн", "my": "တစ်ကိုယ်ကောင်းဆန်သည်", "options": ["(아기를) 달래다", "잡아먹다", "이기적이다", "나그네"], "answer": 2, "note": "이기적이다 = to be selfish / ích kỉ / хувиа хичээсэн / တစ်ကိုယ်ကောင်းဆန်သည်"}, {"prompt": "to be faithful", "vi": "có nghĩa khí", "mn": "үнэнч байдалтай", "my": "သစ္စာရှိသည်", "options": ["나그네", "은혜를 갚다", "의리가 있다", "복수를 하다"], "answer": 2, "note": "의리가 있다 = to be faithful / có nghĩa khí / үнэнч байдалтай / သစ္စာရှိသည်"}, {"prompt": "to be perfect", "vi": "hoàn hảo", "mn": "бүрэн төгс", "my": "ပြီးပြည့်စုံသည်", "options": ["다스리다", "완벽하다", "어리석다", "철이 없다"], "answer": 1, "note": "완벽하다 = to be perfect / hoàn hảo / бүрэн төгс / ပြီးပြည့်စုံသည်"}, {"prompt": "dried persimmon", "vi": "hồng khô", "mn": "хатаасан илжгэн чих", "my": "တည်သီးခြောက်", "options": ["은혜를 갚다", "겁이 많다", "곶감", "이기적이다"], "answer": 2, "note": "곶감 = dried persimmon / hồng khô / хатаасан илжгэн чих / တည်သီးခြောက်"}, {"prompt": "to receive punishment", "vi": "nhận hình phạt", "mn": "шийтгэл авах, шийтгүүлэх", "my": "အပြစ်ဒဏ်ခံရသည်", "options": ["잡아먹다", "벌을 받다", "신화", "참을성이 많다"], "answer": 1, "note": "벌을 받다 = to receive punishment / nhận hình phạt / шийтгэл авах, шийтгүүлэх / အပြစ်ဒဏ်ခံရသည်"}, {"prompt": "to repay a kindness", "vi": "trả ơn", "mn": "ачийг хариулах", "my": "ကျေးဇူးဆပ်သည်", "options": ["놀림을 받다", "은혜를 갚다", "철이 없다", "욕심이 많다"], "answer": 1, "note": "은혜를 갚다 = to repay a kindness / trả ơn / ачийг хариулах / ကျေးဇူးဆပ်သည်"}, {"prompt": "to be foolish", "vi": "ngốc, dại", "mn": "тэнэг, мулгуу", "my": "မိုက်မဲသည်", "options": ["욕심이 많다", "어리석다", "의리가 있다", "철이 없다"], "answer": 1, "note": "어리석다 = to be foolish / ngốc, dại / тэнэг, мулгуу / မိုက်မဲသည်"}, {"prompt": "to be greedy", "vi": "nhiều tham vọng", "mn": "маш их шуналтай", "my": "လောဘကြီးသည်", "options": ["(아기를) 달래다", "이기적이다", "욕심이 많다", "곶감"], "answer": 2, "note": "욕심이 많다 = to be greedy / nhiều tham vọng / маш их шуналтай / လောဘကြီးသည်"}, {"prompt": "그 사람이 거짓말을 하는 리가 없어요.", "options": ["O", "X"], "answer": 1, "note": "‘할 리가 없어요’예요. ‘리’ 앞에는 ‘-(으)ㄹ’을 써요."}, {"prompt": "그 사람은 키가 작나 힘이 세요.", "options": ["O", "X"], "answer": 1, "note": "‘작으나’예요. 받침이 있으면 ‘-으나’를 써요."}, {"prompt": "10년 만에 고향 친구를 만났어요.", "options": ["O", "X"], "answer": 0, "note": "어떤 일이 있고 나서 시간이 얼마나 지났는지 ‘N 만에’로 말해요."}, {"prompt": "이틀에 만에 숙제를 다 끝냈어요.", "options": ["O", "X"], "answer": 1, "note": "‘이틀 만에’예요. ‘만에’ 앞에는 ‘에’를 쓰지 않아요."}, {"prompt": "아이는 집에 오기가 무섭게 컴퓨터를 켰어요.", "options": ["O", "X"], "answer": 0, "note": "앞의 일이 끝나자마자 바로 뒤의 일을 할 때 ‘-기가 무섭게’를 써요."}, {"prompt": "수업이 끝나기가 무섭게 집으로 오세요.", "options": ["O", "X"], "answer": 1, "note": "‘-기가 무섭게’ 뒤에는 명령문을 쓰지 않아요. ‘끝나자마자 오세요’라고 해요."}, {"prompt": "성실한 민수 씨가 약속을 잊어버렸을 리가 없어요.", "options": ["O", "X"], "answer": 0, "note": "그럴 가능성이 전혀 없다고 확신할 때 ‘-(으)ㄹ 리가 없다’를 써요."}, {"prompt": "그 이야기는 슬프나 아름다워요.", "options": ["O", "X"], "answer": 0, "note": "앞뒤 내용이 반대될 때 글에서 ‘-(으)나’를 써요."}, {"prompt": "수업이 끝났기가 무섭게 학생들이 나갔어요.", "options": ["O", "X"], "answer": 1, "note": "‘끝나기가 무섭게’예요. ‘-기가 무섭게’ 앞에는 과거형을 쓰지 않아요."}, {"prompt": "호랑이는 힘이 세나 곶감을 무서워했어요.", "options": ["O", "X"], "answer": 0, "note": "‘-(으)나’는 ‘-지만’과 비슷한 뜻이에요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'), translation('Утгад тохирох солонгос үг эсвэл хэллэгийг сонгоно уу.', 'mn'), translation('အဓိပ္ပာယ်နှင့် ကိုက်ညီသော ကိုရီးယား စကားလုံး သို့မဟုတ် စကားစုကို ရွေးပါ။', 'my'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    if (question.mn) prompt.append(translation(question.mn, 'mn'));
+    if (question.my) prompt.append(translation(question.my, 'my'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi. / Бүх асуултад хариулна уу. / မေးခွန်းအားလုံးကို ဖြေပါ။');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm · Оноо · ရမှတ် ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4B · 15과 동물과 식물</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic","Noto Sans Myanmar","Myanmar Text","Myanmar Sangam MN",Padauk,sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4B · 15과</p><h1>동물과 식물</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span><spanNone lang="mn">Дахин оролдох</span><spanNone lang="my">ထပ်ဖြေရန်</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4B 본교재 및 단어장 15과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt": "instinct", "vi": "bản năng", "mn": "зөн, төрөлх чанар", "my": "ပင်ကိုယ်ဗီဇ", "options": ["충성심", "본능", "동정심", "번식하다"], "answer": 1, "note": "본능 = instinct / bản năng / зөн, төрөлх чанар / ပင်ကိုယ်ဗီဇ"}, {"prompt": "pet", "vi": "thú cưng", "mn": "гэрийн тэжээвэр амьтан", "my": "အိမ်မွေးတိရစ္ဆာန်", "options": ["학대하다", "훈련시키다", "호기심", "애완동물"], "answer": 3, "note": "애완동물 = pet / thú cưng / гэрийн тэжээвэр амьтан / အိမ်မွေးတိရစ္ဆာန်"}, {"prompt": "to train (someone)", "vi": "huấn luyện", "mn": "сургах, дасгалжуулах", "my": "လေ့ကျင့်ပေးသည်", "options": ["국화", "짖다", "훈련시키다", "호기심"], "answer": 2, "note": "훈련시키다 = to train (someone) / huấn luyện / сургах, дасгалжуулах / လေ့ကျင့်ပေးသည်"}, {"prompt": "to become extinct/die out", "vi": "bị tuyệt chủng", "mn": "устах", "my": "မျိုးသုဉ်းသည်", "options": ["인내심", "멸종되다", "짖다", "국화"], "answer": 1, "note": "멸종되다 = to become extinct/die out / bị tuyệt chủng / устах / မျိုးသုဉ်းသည်"}, {"prompt": "to be brave", "vi": "dũng cảm", "mn": "эр зоригтой, эрэлхэг", "my": "သတ္တိရှိသည်", "options": ["관리가 힘들다", "학대하다", "용감하다", "(물 주기가) 번거롭다"], "answer": 2, "note": "용감하다 = to be brave / dũng cảm / эр зоригтой, эрэлхэг / သတ္တိရှိသည်"}, {"prompt": "to become emotionally stable", "vi": "ổn định tình cảm", "mn": "сэтгэл санааны хувьд тогтвортой байх", "my": "စိတ်ခံစားမှု တည်ငြိမ်သည်", "options": ["훈련시키다", "멸종되다", "경쟁심", "정서적으로 안정되다"], "answer": 3, "note": "정서적으로 안정되다 = to become emotionally stable / ổn định tình cảm / сэтгэл санааны хувьд тогтвортой байх / စိတ်ခံစားမှု တည်ငြိမ်သည်"}, {"prompt": "patriotism", "vi": "lòng yêu nước", "mn": "эх оронч сэтгэл", "my": "မျိုးချစ်စိတ်", "options": ["진화하다", "(물 주기가) 번거롭다", "번식하다", "애국심"], "answer": 3, "note": "애국심 = patriotism / lòng yêu nước / эх оронч сэтгэл / မျိုးချစ်စိတ်"}, {"prompt": "sympathy", "vi": "lòng đồng cảm", "mn": "өрөвдөх сэтгэл", "my": "ကရုဏာစိတ်", "options": ["훈련시키다", "동정심", "진화하다", "본능"], "answer": 1, "note": "동정심 = sympathy / lòng đồng cảm / өрөвдөх сэтгэл / ကရုဏာစိတ်"}, {"prompt": "curiosity", "vi": "tính hiếu kì", "mn": "сониуч сэтгэл", "my": "စူးစမ်းလိုစိတ်", "options": ["호기심", "진화하다", "관리가 힘들다", "훈련시키다"], "answer": 0, "note": "호기심 = curiosity / tính hiếu kì / сониуч сэтгэл / စူးစမ်းလိုစိတ်"}, {"prompt": "to reproduce", "vi": "sinh sôi, nảy nở", "mn": "үржих", "my": "မျိုးပွားသည်", "options": ["경쟁심", "충성심", "번식하다", "애국심"], "answer": 2, "note": "번식하다 = to reproduce / sinh sôi, nảy nở / үржих / မျိုးပွားသည်"}, {"prompt": "to lessen loneliness", "vi": "xoa dịu nỗi cô đơn", "mn": "ганцаардлаа тайвшруулах", "my": "အထီးကျန်မှုကို ဖြေသိမ့်သည်", "options": ["외로움을 달래다", "용감하다", "훈련시키다", "동정심"], "answer": 0, "note": "외로움을 달래다 = to lessen loneliness / xoa dịu nỗi cô đơn / ганцаардлаа тайвшруулах / အထီးကျန်မှုကို ဖြေသိမ့်သည်"}, {"prompt": "loyalty", "vi": "lòng trung thành", "mn": "үнэнч сэтгэл", "my": "သစ္စာစောင့်သိစိတ်", "options": ["애완동물", "호기심", "짖다", "충성심"], "answer": 3, "note": "충성심 = loyalty / lòng trung thành / үнэнч сэтгэл / သစ္စာစောင့်သိစိတ်"}, {"prompt": "to evolve", "vi": "tiến hóa", "mn": "хувьсан өөрчлөгдөх", "my": "ဆင့်ကဲပြောင်းလဲသည်", "options": ["학대하다", "진화하다", "(물 주기가) 번거롭다", "짖다"], "answer": 1, "note": "진화하다 = to evolve / tiến hóa / хувьсан өөрчлөгдөх / ဆင့်ကဲပြောင်းလဲသည်"}, {"prompt": "(of watering) to be bothersome", "vi": "phức tạp việc tưới nước", "mn": "(услах нь) төвөгтэй байх", "my": "(ရေလောင်းရတာ) အလုပ်ရှုပ်သည်", "options": ["학대하다", "진화하다", "(물 주기가) 번거롭다", "충성심"], "answer": 2, "note": "(물 주기가) 번거롭다 = (of watering) to be bothersome / phức tạp việc tưới nước / (услах нь) төвөгтэй байх / (ရေလောင်းရတာ) အလုပ်ရှုပ်သည်"}, {"prompt": "national flower", "vi": "quốc hoa", "mn": "төрийн цэцэг", "my": "အမျိုးသားပန်း", "options": ["국화", "관리가 힘들다", "훈련시키다", "학대하다"], "answer": 0, "note": "국화 = national flower / quốc hoa / төрийн цэцэг / အမျိုးသားပန်း"}, {"prompt": "competitiveness", "vi": "tính cạnh tranh", "mn": "өрсөлдөх сэтгэл", "my": "ယှဉ်ပြိုင်လိုစိတ်", "options": ["애완동물", "경쟁심", "관리가 힘들다", "짖다"], "answer": 1, "note": "경쟁심 = competitiveness / tính cạnh tranh / өрсөлдөх сэтгэл / ယှဉ်ပြိုင်လိုစိတ်"}, {"prompt": "to abuse", "vi": "ngược đãi", "mn": "дарамтлах, зовоох", "my": "ညှဉ်းပန်းနှိပ်စက်သည်", "options": ["학대하다", "멸종되다", "호기심", "동정심"], "answer": 0, "note": "학대하다 = to abuse / ngược đãi / дарамтлах, зовоох / ညှဉ်းပန်းနှိပ်စက်သည်"}, {"prompt": "to bark/howl", "vi": "sủa", "mn": "хуцах", "my": "ဟောင်သည်", "options": ["애완동물", "경쟁심", "짖다", "충성심"], "answer": 2, "note": "짖다 = to bark/howl / sủa / хуцах / ဟောင်သည်"}, {"prompt": "to be difficult to manage", "vi": "khó quản lí", "mn": "арчлахад хэцүү байх", "my": "ထိန်းသိမ်းရ ခက်သည်", "options": ["진화하다", "관리가 힘들다", "학대하다", "용감하다"], "answer": 1, "note": "관리가 힘들다 = to be difficult to manage / khó quản lí / арчлахад хэцүү байх / ထိန်းသိမ်းရ ခက်သည်"}, {"prompt": "patience", "vi": "tính nhẫn nại", "mn": "тэвчээр хатуужил, хүлцэл", "my": "သည်းခံစိတ်", "options": ["(물 주기가) 번거롭다", "인내심", "관리가 힘들다", "용감하다"], "answer": 1, "note": "인내심 = patience / tính nhẫn nại / тэвчээр хатуужил, хүлцэл / သည်းခံစိတ်"}, {"prompt": "그 아이는 호기심스러워요.", "options": ["O", "X"], "answer": 1, "note": "‘호기심이 많아요’예요. ‘호기심’은 명사라서 ‘-스럽다’를 붙이지 않아요."}, {"prompt": "우리 강아지는 호기심이 많아요.", "options": ["O", "X"], "answer": 0, "note": "‘-심’은 ‘그런 마음’이라는 뜻이에요."}, {"prompt": "날씨가 춥으므로 따뜻한 옷을 준비해야 한다.", "options": ["O", "X"], "answer": 1, "note": "‘추우므로’예요. ‘춥다’는 ‘ㅂ’ 불규칙이에요."}, {"prompt": "이 동물은 멸종 위기에 있으므로 보호해야 한다.", "options": ["O", "X"], "answer": 0, "note": "글에서 이유를 말할 때 ‘-(으)므로’를 써요."}, {"prompt": "걱정만 할 게 아니라 방법을 찾아보세요.", "options": ["O", "X"], "answer": 0, "note": "앞의 행동 대신 뒤의 행동을 권할 때 ‘-(으)ㄹ 게 아니라’를 써요."}, {"prompt": "이번 공연은 지난번 공연을 못해요.", "options": ["O", "X"], "answer": 1, "note": "‘지난번 공연만 못해요’예요. 비교할 때는 ‘N만 못하다’를 써요."}, {"prompt": "부모로서 아이를 잘 키워야 해요.", "options": ["O", "X"], "answer": 0, "note": "자격이나 지위는 ‘N(으)로서’로 말해요."}, {"prompt": "학생으로써 공부를 열심히 해야 해요.", "options": ["O", "X"], "answer": 1, "note": "‘학생으로서’예요. 자격을 말할 때는 ‘(으)로서’를 써요."}, {"prompt": "이 식당 음식은 예전만 못해요.", "options": ["O", "X"], "answer": 0, "note": "비교 대상보다 덜하다고 말할 때 ‘N만 못하다’를 써요."}, {"prompt": "어제는 집에만 있을 게 아니라 밖에 나갔어요.", "options": ["O", "X"], "answer": 1, "note": "‘-(으)ㄹ 게 아니라’ 뒤에는 명령, 제안, 의지가 와요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'), translation('Утгад тохирох солонгос үг эсвэл хэллэгийг сонгоно уу.', 'mn'), translation('အဓိပ္ပာယ်နှင့် ကိုက်ညီသော ကိုရီးယား စကားလုံး သို့မဟုတ် စကားစုကို ရွေးပါ။', 'my'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    if (question.mn) prompt.append(translation(question.mn, 'mn'));
+    if (question.my) prompt.append(translation(question.my, 'my'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi. / Бүх асуултад хариулна уу. / မေးခွန်းအားလုံးကို ဖြေပါ။');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm · Оноо · ရမှတ် ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

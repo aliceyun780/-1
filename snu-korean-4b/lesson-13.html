@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4B · 13과 여행의 즐거움</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic","Noto Sans Myanmar","Myanmar Text","Myanmar Sangam MN",Padauk,sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4B · 13과</p><h1>여행의 즐거움</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span><spanNone lang="mn">Дахин оролдох</span><spanNone lang="my">ထပ်ဖြေရန်</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4B 본교재 및 단어장 13과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt": "night and day", "vi": "bất kể ngày đêm", "mn": "өдөр шөнөгүй", "my": "နေ့မအား ညမအား", "options": ["밤낮없이", "머리가 맑아지다", "풍경", "일출"], "answer": 0, "note": "밤낮없이 = night and day / bất kể ngày đêm / өдөр шөнөгүй / နေ့မအား ညမအား"}, {"prompt": "sunrise", "vi": "bình minh, mặt trời mọc", "mn": "нар мандах", "my": "နေထွက်ချိန်", "options": ["말없이", "일출", "궁궐", "바람에 날리다"], "answer": 1, "note": "일출 = sunrise / bình minh, mặt trời mọc / нар мандах / နေထွက်ချိန်"}, {"prompt": "endlessly", "vi": "vô tận, không điểm dừng", "mn": "төгсгөлгүй", "my": "အဆုံးမရှိ", "options": ["끊임없이", "끝없이 펼쳐지다", "머리가 맑아지다", "끝없이"], "answer": 3, "note": "끝없이 = endlessly / vô tận, không điểm dừng / төгсгөлгүй / အဆုံးမရှိ"}, {"prompt": "innumerably", "vi": "vô số", "mn": "тоо томшгүй", "my": "မရေမတွက်နိုင်အောင်", "options": ["일출", "반하다", "수없이", "줄지어 서 있다"], "answer": 2, "note": "수없이 = innumerably / vô số / тоо томшгүй / မရေမတွက်နိုင်အောင်"}, {"prompt": "to be calm minded/composed", "vi": "trở nên điềm tĩnh hơn", "mn": "сэтгэл тайван болох", "my": "စိတ်ငြိမ်လာသည်", "options": ["마음이 차분해지다", "끝없이", "꽃으로 가득하다", "반하다"], "answer": 0, "note": "마음이 차분해지다 = to be calm minded/composed / trở nên điềm tĩnh hơn / сэтгэл тайван болох / စိတ်ငြိမ်လာသည်"}, {"prompt": "delicacy", "vi": "vị đặc biệt", "mn": "онцгой амттан", "my": "ထူးခြားသော စားစရာ", "options": ["별미", "말없이", "반하다", "기분이 상쾌해지다"], "answer": 0, "note": "별미 = delicacy / vị đặc biệt / онцгой амттан / ထူးခြားသော စားစရာ"}, {"prompt": "without a word", "vi": "không nói một lời", "mn": "чимээгүй, дуугүй", "my": "စကားမပြောဘဲ", "options": ["줄지어 서 있다", "말없이", "밤낮없이", "반하다"], "answer": 1, "note": "말없이 = without a word / không nói một lời / чимээгүй, дуугүй / စကားမပြောဘဲ"}, {"prompt": "to be endlessly spread out", "vi": "trải dài vô tận", "mn": "эцэс төгсгөлгүй дэлгэгдэх", "my": "အဆုံးမရှိ ဖြန့်ကျက်နေသည်", "options": ["풍경", "바람에 날리다", "끝없이 펼쳐지다", "빨갛게 물들다"], "answer": 2, "note": "끝없이 펼쳐지다 = to be endlessly spread out / trải dài vô tận / эцэс төгсгөлгүй дэлгэгдэх / အဆုံးမရှိ ဖြန့်ကျက်နေသည်"}, {"prompt": "to be dyed red", "vi": "nhuộm đỏ", "mn": "улаанаар будагдах", "my": "နီရဲစွာ အရောင်ပြောင်းသည်", "options": ["빨갛게 물들다", "관람객", "일출", "머리가 맑아지다"], "answer": 0, "note": "빨갛게 물들다 = to be dyed red / nhuộm đỏ / улаанаар будагдах / နီရဲစွာ အရောင်ပြောင်းသည်"}, {"prompt": "to flap in the wind", "vi": "bay theo gió", "mn": "салхинд хийсэх", "my": "လေထဲ လွင့်သည်", "options": ["일출", "꽃으로 가득하다", "풍경", "바람에 날리다"], "answer": 3, "note": "바람에 날리다 = to flap in the wind / bay theo gió / салхинд хийсэх / လေထဲ လွင့်သည်"}, {"prompt": "palace", "vi": "cung điện", "mn": "хааны ордон", "my": "နန်းတော်", "options": ["꽃으로 가득하다", "끊임없이", "관람객", "궁궐"], "answer": 3, "note": "궁궐 = palace / cung điện / хааны ордон / နန်းတော်"}, {"prompt": "spectator; viewer", "vi": "khách tham quan", "mn": "үзэгч", "my": "ကြည့်ရှုသူ", "options": ["일출", "관람객", "말없이", "줄지어 서 있다"], "answer": 1, "note": "관람객 = spectator; viewer / khách tham quan / үзэгч / ကြည့်ရှုသူ"}, {"prompt": "to be enamored; to have a crush on", "vi": "phải lòng", "mn": "сэтгэл татагдах, дурлах", "my": "စွဲလမ်းသည် / ချစ်မိသည်", "options": ["바람에 날리다", "꽃으로 가득하다", "반하다", "수없이"], "answer": 2, "note": "반하다 = to be enamored; to have a crush on / phải lòng / сэтгэл татагдах, дурлах / စွဲလမ်းသည် / ချစ်မိသည်"}, {"prompt": "to feel liberated", "vi": "cảm thấy sảng khoái", "mn": "сэтгэл зүрх онгойх", "my": "ရင်ထဲ ပေါ့ပါးသွားသည်", "options": ["빨갛게 물들다", "반하다", "가슴이 뻥 뚫리다", "관람객"], "answer": 2, "note": "가슴이 뻥 뚫리다 = to feel liberated / cảm thấy sảng khoái / сэтгэл зүрх онгойх / ရင်ထဲ ပေါ့ပါးသွားသည်"}, {"prompt": "to be standing in lines", "vi": "đứng/xếp thành hàng", "mn": "эгнээ үүсгэн зогсох", "my": "တန်းစီ ရပ်နေသည်", "options": ["궁궐", "끝없이", "기분이 상쾌해지다", "줄지어 서 있다"], "answer": 3, "note": "줄지어 서 있다 = to be standing in lines / đứng/xếp thành hàng / эгнээ үүсгэн зогсох / တန်းစီ ရပ်နေသည်"}, {"prompt": "to have one's mind become clear", "vi": "đầu óc sáng suốt hơn", "mn": "толгой саруул болох", "my": "ခေါင်းကြည်လင်လာသည်", "options": ["머리가 맑아지다", "줄지어 서 있다", "꽃으로 가득하다", "풍경"], "answer": 0, "note": "머리가 맑아지다 = to have one's mind become clear / đầu óc sáng suốt hơn / толгой саруул болох / ခေါင်းကြည်လင်လာသည်"}, {"prompt": "scenery", "vi": "phong cảnh", "mn": "үзэмж, байгалийн үзэсгэлэн", "my": "ရှုခင်း", "options": ["줄지어 서 있다", "끝없이 펼쳐지다", "풍경", "밤낮없이"], "answer": 2, "note": "풍경 = scenery / phong cảnh / үзэмж, байгалийн үзэсгэлэн / ရှုခင်း"}, {"prompt": "ceaselessly", "vi": "không ngừng, không ngớt", "mn": "тасралтгүй, зогсолтгүй", "my": "မပြတ်မလပ်", "options": ["마음이 차분해지다", "밤낮없이", "가슴이 뻥 뚫리다", "끊임없이"], "answer": 3, "note": "끊임없이 = ceaselessly / không ngừng, không ngớt / тасралтгүй, зогсолтгүй / မပြတ်မလပ်"}, {"prompt": "to feel refreshed", "vi": "tâm trạng sảng khoái hơn", "mn": "сэтгэл сэргэх", "my": "စိတ်လန်းဆန်းလာသည်", "options": ["가슴이 뻥 뚫리다", "머리가 맑아지다", "기분이 상쾌해지다", "마음이 차분해지다"], "answer": 2, "note": "기분이 상쾌해지다 = to feel refreshed / tâm trạng sảng khoái hơn / сэтгэл сэргэх / စိတ်လန်းဆန်းလာသည်"}, {"prompt": "to be filled with flowers", "vi": "đầy hoa", "mn": "цэцгээр дүүрэн", "my": "ပန်းတွေ အပြည့်ရှိသည်", "options": ["꽃으로 가득하다", "관람객", "바람에 날리다", "말없이"], "answer": 0, "note": "꽃으로 가득하다 = to be filled with flowers / đầy hoa / цэцгээр дүүрэн / ပန်းတွေ အပြည့်ရှိသည်"}, {"prompt": "그는 끊임없게 노력했어요.", "options": ["O", "X"], "answer": 1, "note": "‘끊임없이’예요. ‘-없이’ 형태로 써요."}, {"prompt": "끝없이 펼쳐진 바다를 보니 가슴이 뻥 뚫렸어요.", "options": ["O", "X"], "answer": 0, "note": "‘-없이’는 ‘그것이 없는 상태로’라는 뜻의 부사를 만들어요."}, {"prompt": "줄을 서서 기다렸느니 차라리 다른 식당에 가겠어요.", "options": ["O", "X"], "answer": 1, "note": "‘기다리느니’예요. ‘-느니’ 앞에는 과거형을 쓰지 않아요."}, {"prompt": "이렇게 줄을 서서 기다리느니 차라리 다른 식당에 가겠어요.", "options": ["O", "X"], "answer": 0, "note": "둘 다 마음에 안 들지만 뒤의 것을 고를 때 ‘-느니 차라리’를 써요."}, {"prompt": "예상과 달리 날씨가 아주 맑았어요.", "options": ["O", "X"], "answer": 0, "note": "다른 것과 비교해서 차이를 말할 때 ‘N과/와 달리’를 써요."}, {"prompt": "비가 오는 김에 집에서 쉬었어요.", "options": ["O", "X"], "answer": 1, "note": "‘-는 김에’ 앞에는 내가 하는 행동이 와요. ‘비가 와서’라고 해요."}, {"prompt": "이 식당은 맛이면 맛, 분위기면 분위기 다 좋아요.", "options": ["O", "X"], "answer": 0, "note": "여러 면이 모두 좋을 때 ‘N(이)면 N, N(이)면 N’을 써요."}, {"prompt": "시장에 간 김에 과일도 샀어요.", "options": ["O", "X"], "answer": 0, "note": "어떤 일을 하는 기회에 다른 일도 할 때 ‘-는/(으)ㄴ 김에’를 써요."}, {"prompt": "예상을 달리 날씨가 아주 맑았어요.", "options": ["O", "X"], "answer": 1, "note": "‘예상과 달리’예요. ‘달리’ 앞에는 ‘과/와’를 써요."}, {"prompt": "이 호텔은 가격면 가격, 서비스면 서비스 다 좋아요.", "options": ["O", "X"], "answer": 1, "note": "‘가격이면 가격’이에요. 받침이 있으면 ‘이면’을 써요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'), translation('Утгад тохирох солонгос үг эсвэл хэллэгийг сонгоно уу.', 'mn'), translation('အဓိပ္ပာယ်နှင့် ကိုက်ညီသော ကိုရီးယား စကားလုံး သို့မဟုတ် စကားစုကို ရွေးပါ။', 'my'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    if (question.mn) prompt.append(translation(question.mn, 'mn'));
+    if (question.my) prompt.append(translation(question.my, 'my'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi. / Бүх асуултад хариулна уу. / မေးခွန်းအားလုံးကို ဖြေပါ။');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm · Оноо · ရမှတ် ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4B · 16과 과학의 신비</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic","Noto Sans Myanmar","Myanmar Text","Myanmar Sangam MN",Padauk,sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4B · 16과</p><h1>과학의 신비</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span><spanNone lang="mn">Дахин оролдох</span><spanNone lang="my">ထပ်ဖြေရန်</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4B 본교재 및 단어장 16과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt": "to become interested", "vi": "nảy sinh sự quan tâm", "mn": "сонирхол үүсэх", "my": "စိတ်ဝင်စားမှု ဖြစ်လာသည်", "options": ["이유가 밝혀지다", "외계인", "관심이 생기다", "목격하다"], "answer": 2, "note": "관심이 생기다 = to become interested / nảy sinh sự quan tâm / сонирхол үүсэх / စိတ်ဝင်စားမှု ဖြစ်လာသည်"}, {"prompt": "to have a reason become known", "vi": "lí do được làm sáng tỏ", "mn": "учир шалтгаан илрэх", "my": "အကြောင်းရင်း ပေါ်လာသည်", "options": ["부정확하다", "이유가 밝혀지다", "보조개", "외계인"], "answer": 1, "note": "이유가 밝혀지다 = to have a reason become known / lí do được làm sáng tỏ / учир шалтгаан илрэх / အကြောင်းရင်း ပေါ်လာသည်"}, {"prompt": "twins", "vi": "sinh đôi", "mn": "ихэр хүүхэд", "my": "အမွှာ", "options": ["불규칙하다", "이론적으로 가능하다", "골치가 아프다", "쌍둥이"], "answer": 3, "note": "쌍둥이 = twins / sinh đôi / ихэр хүүхэд / အမွှာ"}, {"prompt": "to be irregular", "vi": "bất quy tắc", "mn": "дүрэм бус байх", "my": "ပုံမှန်မဟုတ်ဘူး", "options": ["유전", "불규칙하다", "현실적으로 불가능하다", "신비롭게 느껴지다"], "answer": 1, "note": "불규칙하다 = to be irregular / bất quy tắc / дүрэм бус байх / ပုံမှန်မဟုတ်ဘူး"}, {"prompt": "to be inaccurate/imprecise", "vi": "không chính xác", "mn": "нарийвчлалгүй", "my": "မတိကျဘူး", "options": ["목격하다", "골치가 아프다", "부정확하다", "흥미가 없다"], "answer": 2, "note": "부정확하다 = to be inaccurate/imprecise / không chính xác / нарийвчлалгүй / မတိကျဘူး"}, {"prompt": "to wonder about a principle", "vi": "tò mò về nguyên lí", "mn": "зарчмыг нь мэдэхийг хүсэх", "my": "သဘောတရားကို သိချင်သည်", "options": ["원리가 궁금하다", "관심이 생기다", "불가능하다", "이론적으로 가능하다"], "answer": 0, "note": "원리가 궁금하다 = to wonder about a principle / tò mò về nguyên lí / зарчмыг нь мэдэхийг хүсэх / သဘောတရားကို သိချင်သည်"}, {"prompt": "to be unfair", "vi": "không công bằng", "mn": "эрх тэгш бус", "my": "မတရားဘူး", "options": ["이론적으로 가능하다", "불규칙하다", "불공평하다", "불확실하다"], "answer": 2, "note": "불공평하다 = to be unfair / không công bằng / эрх тэгш бус / မတရားဘူး"}, {"prompt": "extraterrestrial; alien", "vi": "người ngoài hành tinh", "mn": "харь гаригийн хүн", "my": "ဂြိုဟ်သား", "options": ["흥미가 없다", "유전", "외계인", "실제로 존재하다"], "answer": 2, "note": "외계인 = extraterrestrial; alien / người ngoài hành tinh / харь гаригийн хүн / ဂြိုဟ်သား"}, {"prompt": "to actually exist", "vi": "tồn tại trong thực tế", "mn": "бодитоор оршин байх", "my": "တကယ် တည်ရှိသည်", "options": ["불공평하다", "외계인", "실제로 존재하다", "불규칙하다"], "answer": 2, "note": "실제로 존재하다 = to actually exist / tồn tại trong thực tế / бодитоор оршин байх / တကယ် တည်ရှိသည်"}, {"prompt": "to be possible theoretically", "vi": "có khả năng về mặt lí thuyết", "mn": "онолын хувьд боломжтой байх", "my": "သီအိုရီအရ ဖြစ်နိုင်သည်", "options": ["골치가 아프다", "쌍둥이", "흥미가 없다", "이론적으로 가능하다"], "answer": 3, "note": "이론적으로 가능하다 = to be possible theoretically / có khả năng về mặt lí thuyết / онолын хувьд боломжтой байх / သီအိုရီအရ ဖြစ်နိုင်သည်"}, {"prompt": "to be uninteresting", "vi": "không có hứng thú", "mn": "сонирхолгүй байх", "my": "စိတ်ဝင်စားမှု မရှိဘူး", "options": ["원리가 궁금하다", "골치가 아프다", "흥미가 없다", "관심이 생기다"], "answer": 2, "note": "흥미가 없다 = to be uninteresting / không có hứng thú / сонирхолгүй байх / စိတ်ဝင်စားမှု မရှိဘူး"}, {"prompt": "to have a headache; to be annoyed", "vi": "đau đầu", "mn": "толгой өвдөх", "my": "ခေါင်းကိုက်စရာ ဖြစ်သည်", "options": ["골치가 아프다", "불가능하다", "외계인", "이론적으로 가능하다"], "answer": 0, "note": "골치가 아프다 = to have a headache; to be annoyed / đau đầu / толгой өвдөх / ခေါင်းကိုက်စရာ ဖြစ်သည်"}, {"prompt": "to be impossible in reality", "vi": "không có khả năng trong thực tế", "mn": "бодит байдал дээр боломжгүй байх", "my": "လက်တွေ့တွင် မဖြစ်နိုင်ဘူး", "options": ["이유가 밝혀지다", "현실적으로 불가능하다", "목격하다", "보조개"], "answer": 1, "note": "현실적으로 불가능하다 = to be impossible in reality / không có khả năng trong thực tế / бодит байдал дээр боломжгүй байх / လက်တွေ့တွင် မဖြစ်နိုင်ဘူး"}, {"prompt": "to come to feel that something is marvelous", "vi": "cảm thấy kì bí", "mn": "нууцлаг санагдах", "my": "ထူးဆန်းအံ့ဩဖွယ် ခံစားရသည်", "options": ["이론적으로 가능하다", "신비롭게 느껴지다", "불가능하다", "보조개"], "answer": 1, "note": "신비롭게 느껴지다 = to come to feel that something is marvelous / cảm thấy kì bí / нууцлаг санагдах / ထူးဆန်းအံ့ဩဖွယ် ခံစားရသည်"}, {"prompt": "heredity", "vi": "sự di truyền", "mn": "удамшил", "my": "မျိုးရိုးလိုက်ခြင်း", "options": ["이론적으로 가능하다", "이유가 밝혀지다", "목격하다", "유전"], "answer": 3, "note": "유전 = heredity / sự di truyền / удамшил / မျိုးရိုးလိုက်ခြင်း"}, {"prompt": "to be uncertain", "vi": "không chắc chắn", "mn": "тодорхой бус", "my": "မသေချာဘူး", "options": ["현실적으로 불가능하다", "불확실하다", "불가능하다", "목격하다"], "answer": 1, "note": "불확실하다 = to be uncertain / không chắc chắn / тодорхой бус / မသေချာဘူး"}, {"prompt": "to inherit", "vi": "được kế thừa", "mn": "өвлөн авах", "my": "အမွေဆက်ခံရသည်", "options": ["실제로 존재하다", "물려받다", "신비롭게 느껴지다", "불공평하다"], "answer": 1, "note": "물려받다 = to inherit / được kế thừa / өвлөн авах / အမွေဆက်ခံရသည်"}, {"prompt": "dimple", "vi": "lúm đồng tiền", "mn": "хацрын хонхорхой", "my": "ပါးချိုင့်", "options": ["외계인", "불가능하다", "보조개", "실제로 존재하다"], "answer": 2, "note": "보조개 = dimple / lúm đồng tiền / хацрын хонхорхой / ပါးချိုင့်"}, {"prompt": "to be impossible", "vi": "không có khả năng", "mn": "боломжгүй", "my": "မဖြစ်နိုင်ဘူး", "options": ["외계인", "불가능하다", "보조개", "불공평하다"], "answer": 1, "note": "불가능하다 = to be impossible / không có khả năng / боломжгүй / မဖြစ်နိုင်ဘူး"}, {"prompt": "to witness", "vi": "chứng kiến", "mn": "нүдээр харах", "my": "မျက်မြင် တွေ့ရှိသည်", "options": ["원리가 궁금하다", "이론적으로 가능하다", "물려받다", "목격하다"], "answer": 3, "note": "목격하다 = to witness / chứng kiến / нүдээр харах / မျက်မြင် တွေ့ရှိသည်"}, {"prompt": "그 실험 결과는 아직 불확실해요.", "options": ["O", "X"], "answer": 0, "note": "‘불-’은 ‘아니다’의 뜻을 더해요."}, {"prompt": "저는 친구로부터 편지를 보냈어요.", "options": ["O", "X"], "answer": 1, "note": "‘친구에게 편지를 보냈어요’예요. ‘(으)로부터’는 받는 쪽에서 써요."}, {"prompt": "그 자료는 내용이 불정확해요.", "options": ["O", "X"], "answer": 1, "note": "‘부정확해요’예요. ‘ㄷ, ㅈ’으로 시작하는 말 앞에서는 ‘부-’를 써요."}, {"prompt": "설마 그 사람이 거짓말을 했겠어요?", "options": ["O", "X"], "answer": 0, "note": "그럴 리 없다고 믿을 때 ‘설마 -겠어요?’를 써요."}, {"prompt": "그 사람은 똑똑한다기보다는 성실해요.", "options": ["O", "X"], "answer": 1, "note": "‘똑똑하다기보다는’이에요. 형용사 뒤에는 ‘-다기보다는’을 써요."}, {"prompt": "오랜만에 친구로부터 편지를 받았어요.", "options": ["O", "X"], "answer": 0, "note": "출발점이나 보낸 사람은 ‘N(으)로부터’로 말해요."}, {"prompt": "설마 그 사람이 외계인겠어요?", "options": ["O", "X"], "answer": 1, "note": "‘외계인이겠어요?’예요. 받침이 있는 명사 뒤에는 ‘이겠어요’를 써요."}, {"prompt": "이 원리는 한 과학자에 의해 처음 밝혀졌어요.", "options": ["O", "X"], "answer": 0, "note": "피동문에서 행동하는 사람은 ‘N에 의해’로 말해요."}, {"prompt": "전화는 벨에게 의해 발명되었어요.", "options": ["O", "X"], "answer": 1, "note": "‘벨에 의해’예요. ‘의해’ 앞에는 ‘에’를 써요."}, {"prompt": "그 사람은 똑똑하다기보다는 노력을 많이 하는 편이에요.", "options": ["O", "X"], "answer": 0, "note": "앞의 말보다 뒤의 말이 더 맞다고 할 때 ‘-다기보다는’을 써요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'), translation('Утгад тохирох солонгос үг эсвэл хэллэгийг сонгоно уу.', 'mn'), translation('အဓိပ္ပာယ်နှင့် ကိုက်ညီသော ကိုရီးယား စကားလုံး သို့မဟုတ် စကားစုကို ရွေးပါ။', 'my'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    if (question.mn) prompt.append(translation(question.mn, 'mn'));
+    if (question.my) prompt.append(translation(question.my, 'my'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi. / Бүх асуултад хариулна уу. / မေးခွန်းအားလုံးကို ဖြေပါ။');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm · Оноо · ရမှတ် ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>

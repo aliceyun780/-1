@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 4B · 11과 언어와 생활</title>
+<style>
+:root{color-scheme:light;--ink:#311825;--pink:#9d1556;--edge:#eac8d9;--paper:#fff9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,"Malgun Gothic","Noto Sans Myanmar","Myanmar Text","Myanmar Sangam MN",Padauk,sans-serif}main{width:min(100% - 28px,760px);margin:28px auto 48px}header,fieldset,#result{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 22px}header{border-top:6px solid var(--pink)}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(25px,5vw,40px);line-height:1.3}h2{margin-top:30px;font-size:22px}fieldset{margin:0 0 18px;min-width:0}legend{font-weight:750;color:var(--pink);padding:0 6px}label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin:5px 0;border:1px solid var(--edge);border-radius:10px;cursor:pointer}label:has(input:checked){background:#fae6f0;border-color:var(--pink)}input{accent-color:var(--pink);width:18px;height:18px;flex:none}button{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 8px 6px 0}button:focus-visible,input:focus-visible{outline:3px solid #174e88;outline-offset:4px}#result{margin-top:12px;font-weight:700}.feedback{margin:10px 0 0;border-left:4px solid #1d7953;padding:7px 10px;background:#edf9f2}.feedback.wrong{border-color:#a02a40;background:#fff0f2}.unanswered{border-color:#a02a40}footer{margin-top:24px;font-size:13px} .translation{display:block;color:#684355}
+#modes{margin-top:20px;padding:20px 22px;background:#fff;border:1px solid var(--edge);border-radius:18px}#modes h2{margin:0 0 12px}#modes button{display:block;width:100%;text-align:left;background:#fae6f0;color:#741541;border:1px solid #e3a9c6;padding:14px 18px;margin:10px 0}#modes button:hover{background:#f6d7e8}#quiz button span{font-size:14px;font-weight:400;display:block}#quiz.grammar button span[lang]{display:none}#mode-scores{margin-top:14px}#back{margin-top:14px;background:#fff;color:var(--pink);border:1px solid var(--edge)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><p>서울대 한국어 4B · 11과</p><h1>언어와 생활</h1></header>
+<noscript>퀴즈를 열려면 JavaScript를 켜 주세요.</noscript>
+<section id="modes" aria-labelledby="mode-heading" hidden>
+<h2 id="mode-heading" tabindex="-1">무엇을 복습할까요?</h2>
+<button type="button" data-mode="vocab">어휘 퀴즈 · 20문제</button>
+<button type="button" data-mode="grammar">문법 OX 퀴즈 · 10문제</button>
+<p id="mode-scores" hidden></p>
+</section>
+<form id="quiz" hidden><button type="button" id="back">퀴즈 선택으로 돌아가기<span lang="en">Choose a quiz</span></button><div id="questions"></div><button id="grade">채점하기<span lang="en">Check answers</span></button><button type="button" id="retry" hidden>다시 풀기<span lang="en">Try again</span><span lang="vi">Làm lại</span><spanNone lang="mn">Дахин оролдох</span><spanNone lang="my">ထပ်ဖြေရန်</span></button></form>
+<div id="result" role="status" tabindex="-1" hidden></div>
+<footer>출제 범위 · 서울대 한국어 4B 본교재 및 단어장 11과</footer>
+</main>
+<script>
+'use strict';
+const questions = [{"prompt": "to make sense", "vi": "có lí", "mn": "утга учиртай", "my": "ယုတ္တိရှိသည်", "options": ["친근한 느낌이 들다", "일리가 있다", "기분이 상하다", "소용이 없다"], "answer": 1, "note": "일리가 있다 = to make sense / có lí / утга учиртай / ယုတ္တိရှိသည်"}, {"prompt": "private life", "vi": "đời sống riêng tư", "mn": "хувийн амьдрал", "my": "ကိုယ်ရေးကိုယ်တာ ဘဝ", "options": ["기억력", "욕을 해 대다", "외래어를 사용하다", "사생활"], "answer": 3, "note": "사생활 = private life / đời sống riêng tư / хувийн амьдрал / ကိုယ်ရေးကိုယ်တာ ဘဝ"}, {"prompt": "to have a habit of using portmanteaus", "vi": "quen sử dụng từ viết tắt", "mn": "товчилсон үг хэрэглэх зуршилтай", "my": "အတိုကောက်စကား သုံးလေ့ရှိသည်", "options": ["부정적이다", "줄임말을 써 버릇하다", "표현이 풍부해지다", "욕을 해 대다"], "answer": 1, "note": "줄임말을 써 버릇하다 = to have a habit of using portmanteaus / quen sử dụng từ viết tắt / товчилсон үг хэрэглэх зуршилтай / အတိုကောက်စကား သုံးလေ့ရှိသည်"}, {"prompt": "to swear/curse out", "vi": "chửi mắng tới tấp", "mn": "харааж зүхэх", "my": "ဆဲဆိုနေသည်", "options": ["욕을 해 대다", "거짓말쟁이", "유행어를 따라 하다", "부정적이다"], "answer": 0, "note": "욕을 해 대다 = to swear/curse out / chửi mắng tới tấp / харааж зүхэх / ဆဲဆိုနေသည်"}, {"prompt": "to use a loanword", "vi": "sử dụng từ mượn", "mn": "гадаад үг хэрэглэх", "my": "ချေးငှားစကားလုံး သုံးသည်", "options": ["어휘력", "유행어를 따라 하다", "줄임말을 써 버릇하다", "외래어를 사용하다"], "answer": 3, "note": "외래어를 사용하다 = to use a loanword / sử dụng từ mượn / гадаад үг хэрэглэх / ချေးငှားစကားလုံး သုံးသည်"}, {"prompt": "to feel a sense of intimacy/familiarity", "vi": "có cảm giác thân thuộc", "mn": "нөхөрсөг мэдрэмж төрөх", "my": "ရင်းနှီးသလို ခံစားရသည်", "options": ["소용이 없다", "외래어를 사용하다", "줄임말을 써 버릇하다", "친근한 느낌이 들다"], "answer": 3, "note": "친근한 느낌이 들다 = to feel a sense of intimacy/familiarity / có cảm giác thân thuộc / нөхөрсөг мэдрэмж төрөх / ရင်းနှီးသလို ခံစားရသည်"}, {"prompt": "to have a misunderstanding", "vi": "nảy sinh hiểu lầm", "mn": "үл ойлголцол үүсэх", "my": "နားလည်မှုလွဲမှား ဖြစ်သည်", "options": ["오해가 생기다", "거짓말쟁이", "상상력", "친근한 느낌이 들다"], "answer": 0, "note": "오해가 생기다 = to have a misunderstanding / nảy sinh hiểu lầm / үл ойлголцол үүсэх / နားလည်မှုလွဲမှား ဖြစ်သည်"}, {"prompt": "to take offense", "vi": "bị tổn thương", "mn": "гомдох", "my": "စိတ်ထိခိုက်သည်", "options": ["표현력", "기분이 상하다", "유행어를 따라 하다", "일리가 있다"], "answer": 1, "note": "기분이 상하다 = to take offense / bị tổn thương / гомдох / စိတ်ထိခိုက်သည်"}, {"prompt": "vocabulary ability", "vi": "năng lực từ vựng", "mn": "үгийн сангийн баялаг", "my": "ဝေါဟာရ စွမ်းရည်", "options": ["기분이 상하다", "어휘력", "사생활", "친근한 느낌이 들다"], "answer": 1, "note": "어휘력 = vocabulary ability / năng lực từ vựng / үгийн сангийн баялаг / ဝေါဟာရ စွမ်းရည်"}, {"prompt": "to be negative", "vi": "tính tiêu cực", "mn": "сөрөг байх", "my": "အပျက်သဘောဆောင်သည်", "options": ["오해가 생기다", "소용이 없다", "이해력", "부정적이다"], "answer": 3, "note": "부정적이다 = to be negative / tính tiêu cực / сөрөг байх / အပျက်သဘောဆောင်သည်"}, {"prompt": "to have ample ability for expression", "vi": "biểu hiện phong phú", "mn": "илүү илэрхийлэлтэй болох", "my": "ဖော်ပြမှု ကြွယ်ဝလာသည်", "options": ["유행어를 따라 하다", "표현력", "대화가 끊기다", "표현이 풍부해지다"], "answer": 3, "note": "표현이 풍부해지다 = to have ample ability for expression / biểu hiện phong phú / илүү илэрхийлэлтэй болох / ဖော်ပြမှု ကြွယ်ဝလာသည်"}, {"prompt": "to follow language trends", "vi": "chạy theo từ thịnh hành", "mn": "шуугиан тарьсан үгийг дуурайх", "my": "ခေတ်စားစကားကို လိုက်ပြောသည်", "options": ["의사소통이 잘되다", "유행어를 따라 하다", "대화가 끊기다", "부정적이다"], "answer": 1, "note": "유행어를 따라 하다 = to follow language trends / chạy theo từ thịnh hành / шуугиан тарьсан үгийг дуурайх / ခေတ်စားစကားကို လိုက်ပြောသည်"}, {"prompt": "ability to understand", "vi": "khả năng hiểu", "mn": "ойлгох чадвар", "my": "နားလည်နိုင်စွမ်း", "options": ["부정적이다", "이해력", "친근한 느낌이 들다", "외래어를 사용하다"], "answer": 1, "note": "이해력 = ability to understand / khả năng hiểu / ойлгох чадвар / နားလည်နိုင်စွမ်း"}, {"prompt": "to be of no effect", "vi": "không có tác dụng", "mn": "хэрэггүй, дэмий", "my": "အသုံးမဝင်ဘူး", "options": ["소용이 없다", "기분이 상하다", "일리가 있다", "표현력"], "answer": 0, "note": "소용이 없다 = to be of no effect / không có tác dụng / хэрэггүй, дэмий / အသုံးမဝင်ဘူး"}, {"prompt": "ability to express", "vi": "khả năng biểu hiện", "mn": "илэрхийлэх чадвар", "my": "ဖော်ပြနိုင်စွမ်း", "options": ["기분이 상하다", "부정적이다", "어휘력", "표현력"], "answer": 3, "note": "표현력 = ability to express / khả năng biểu hiện / илэрхийлэх чадвар / ဖော်ပြနိုင်စွမ်း"}, {"prompt": "to communicate well", "vi": "giao tiếp trôi chảy", "mn": "харилцаа сайн байх", "my": "ဆက်သွယ်ပြောဆိုမှု အဆင်ပြေသည်", "options": ["의사소통이 잘되다", "기억력", "욕을 해 대다", "기분이 상하다"], "answer": 0, "note": "의사소통이 잘되다 = to communicate well / giao tiếp trôi chảy / харилцаа сайн байх / ဆက်သွယ်ပြောဆိုမှု အဆင်ပြေသည်"}, {"prompt": "to have a conversation stop", "vi": "cuộc nói chuyện bị gián đoạn", "mn": "яриа таслалдах", "my": "စကားဝိုင်း ပြတ်သွားသည်", "options": ["대화가 끊기다", "기분이 상하다", "표현력", "오해가 생기다"], "answer": 0, "note": "대화가 끊기다 = to have a conversation stop / cuộc nói chuyện bị gián đoạn / яриа таслалдах / စကားဝိုင်း ပြတ်သွားသည်"}, {"prompt": "liar", "vi": "kẻ nói dối", "mn": "худалч хүн", "my": "လိမ်တတ်သူ", "options": ["욕을 해 대다", "거짓말쟁이", "일리가 있다", "유행어를 따라 하다"], "answer": 1, "note": "거짓말쟁이 = liar / kẻ nói dối / худалч хүн / လိမ်တတ်သူ"}, {"prompt": "imagination", "vi": "khả năng tưởng tượng", "mn": "төсөөлөн бодох чадвар", "my": "စိတ်ကူးစွမ်းရည်", "options": ["상상력", "대화가 끊기다", "오해가 생기다", "줄임말을 써 버릇하다"], "answer": 0, "note": "상상력 = imagination / khả năng tưởng tượng / төсөөлөн бодох чадвар / စိတ်ကူးစွမ်းရည်"}, {"prompt": "memory", "vi": "khả năng ghi nhớ", "mn": "ой тогтоомж", "my": "မှတ်ဉာဏ်", "options": ["사생활", "외래어를 사용하다", "기억력", "오해가 생기다"], "answer": 2, "note": "기억력 = memory / khả năng ghi nhớ / ой тогтоомж / မှတ်ဉာဏ်"}, {"prompt": "일기 예보에 의하면 내일 비가 온대요.", "options": ["O", "X"], "answer": 0, "note": "정보의 출처는 ‘N에 의하면’으로 말해요."}, {"prompt": "내일 시험이 정말 어렵더라고요.", "options": ["O", "X"], "answer": 1, "note": "‘-더라고요’는 이미 경험한 일에 써요. 앞으로의 일에는 쓰지 않아요."}, {"prompt": "그 사람은 학생이치고 아는 것이 많아요.", "options": ["O", "X"], "answer": 1, "note": "‘학생치고’예요. ‘치고’는 명사에 바로 붙여요."}, {"prompt": "책을 많이 읽으면 어휘력이 늘어요.", "options": ["O", "X"], "answer": 0, "note": "‘-력’은 능력을 뜻해요."}, {"prompt": "외국 사람치고 한국어 발음이 정말 좋네요.", "options": ["O", "X"], "answer": 0, "note": "일반적인 기대와 다를 때 ‘N치고’를 써요."}, {"prompt": "이 지역이 따뜻하는다는 것은 옷차림에서 알 수 있어요.", "options": ["O", "X"], "answer": 1, "note": "‘따뜻하다는’이에요. 형용사 뒤에는 ‘-다는’을 써요."}, {"prompt": "뉴스를 의하면 내일 태풍이 온대요.", "options": ["O", "X"], "answer": 1, "note": "‘뉴스에 의하면’이에요. ‘의하면’ 앞에는 ‘에’를 써요."}, {"prompt": "직접 가 보니까 그 식당 음식이 정말 맛있더라고요.", "options": ["O", "X"], "answer": 0, "note": "직접 보거나 경험한 것을 전할 때 ‘-더라고요’를 써요."}, {"prompt": "그 사람이 거짓말을 했다는 것은 표정으로 알 수 있어요.", "options": ["O", "X"], "answer": 0, "note": "근거를 들어 말할 때 ‘-다는 것은 N(으)로 알 수 있다’를 써요."}, {"prompt": "제가 어제 그 영화를 보더라고요.", "options": ["O", "X"], "answer": 1, "note": "‘-더라고요’는 보통 내 행동에 쓰지 않아요. ‘제가 어제 그 영화를 봤어요’라고 해요."}];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const result = document.querySelector('#result');
+const retry = document.querySelector('#retry');
+const grade = document.querySelector('#grade');
+const menu = document.querySelector('#modes');
+const menuHeading = document.querySelector('#mode-heading');
+const modeScores = document.querySelector('#mode-scores');
+const scores = {};
+let activeQuestions = [];
+let grammarMode = false;
+let fields = [];
+let graded = false;
+function el(tag, text, lang) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (lang) node.lang = lang;
+  return node;
+}
+function translation(text, lang) {
+  const node = el('span', text, lang);
+  node.className = 'translation';
+  return node;
+}
+function render() {
+  container.replaceChildren();
+  fields = [];
+  graded = false;
+  grade.hidden = false;
+  retry.hidden = result.hidden = true;
+  const heading = el('h2', grammarMode ? '문법 OX 퀴즈' : '어휘 퀴즈');
+  heading.tabIndex = -1;
+  container.append(heading);
+  const instruction = el('p', grammarMode
+    ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
+    : '뜻에 맞는 한국어를 고르세요.');
+  if (!grammarMode) {
+    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'), translation('Утгад тохирох солонгос үг эсвэл хэллэгийг сонгоно уу.', 'mn'), translation('အဓိပ္ပာယ်နှင့် ကိုက်ညီသော ကိုရီးယား စကားလုံး သို့မဟုတ် စကားစုကို ရွေးပါ။', 'my'));
+  }
+  container.append(instruction);
+  activeQuestions.forEach((question, index) => {
+    const field = el('fieldset');
+    field.append(el('legend', '문제 ' + (index + 1)));
+    const prompt = el('p', question.vi ? '' : question.prompt);
+    if (question.vi) prompt.append(translation(question.prompt, 'en'), translation(question.vi, 'vi'));
+    if (question.mn) prompt.append(translation(question.mn, 'mn'));
+    if (question.my) prompt.append(translation(question.my, 'my'));
+    field.append(prompt);
+    question.options.forEach((choice, option) => {
+      const label = el('label');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = 'q' + index;
+      input.value = option;
+      const labelText = el('span', choice);
+      label.append(input, labelText);
+      field.append(label);
+    });
+    fields.push(field);
+    container.append(field);
+  });
+}
+form.addEventListener('change', event => event.target.closest('fieldset')?.classList.remove('unanswered'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (graded || form.hidden) return;
+  const selections = fields.map(field => field.querySelector('input:checked'));
+  const missing = selections.indexOf(null);
+  result.hidden = false;
+  if (missing >= 0) {
+    fields.forEach((field, index) => field.classList.toggle('unanswered', !selections[index]));
+    alert(grammarMode ? '모든 문항에 답해 주세요.'
+      : '모든 문항에 답해 주세요. / Answer every question. / Vui lòng trả lời tất cả các câu hỏi. / Бүх асуултад хариулна уу. / မေးခွန်းအားလုံးကို ဖြေပါ။');
+    fields[missing].querySelector('input').focus();
+    result.hidden = true;
+    return;
+  }
+  let score = 0;
+  activeQuestions.forEach((question, index) => {
+    const correct = Number(selections[index].value) === question.answer;
+    if (correct) score++;
+    const status = grammarMode ? (correct ? '정답' : '오답')
+      : (correct ? '정답 · Correct · Đúng · Зөв · မှန်သည်' : '오답 · Incorrect · Sai · Буруу · မှားသည်');
+    const note = el('p', status + ' — ' +
+      question.options[question.answer] + ' · ' + question.note);
+    note.className = correct ? 'feedback' : 'feedback wrong';
+    fields[index].append(note);
+    fields[index].disabled = true;
+  });
+  scores[grammarMode ? 'grammar' : 'vocab'] = score;
+  result.textContent = (grammarMode ? '점수 ' : '점수 · Score · Điểm · Оноо · ရမှတ် ') + score + '/' + activeQuestions.length;
+  grade.hidden = true;
+  retry.hidden = false;
+  graded = true;
+  result.focus();
+});
+retry.addEventListener('click', () => {
+  render();
+  fields[0].querySelector('input').focus();
+});
+menu.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    grammarMode = button.dataset.mode === 'grammar';
+    form.classList.toggle('grammar', grammarMode);
+    activeQuestions = grammarMode ? questions.slice(20) : questions.slice(0, 20);
+    menu.hidden = true;
+    form.hidden = false;
+    render();
+    container.querySelector('h2').focus();
+  });
+});
+document.querySelector('#back').addEventListener('click', () => {
+  form.hidden = result.hidden = true;
+  menu.hidden = false;
+  modeScores.hidden = !Object.keys(scores).length;
+  modeScores.textContent = '어휘 ' + (scores.vocab ?? '–') + '/20　문법 ' + (scores.grammar ?? '–') + '/10';
+  menuHeading.focus();
+});
+menu.hidden = false;
+</script>
+</body>
+</html>
