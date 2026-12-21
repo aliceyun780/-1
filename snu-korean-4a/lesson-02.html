@@ -63,9 +63,6 @@ function render() {
   const instruction = el('p', grammarMode
     ? '문장과 설명이 맞으면 O, 틀리면 X를 고르세요.'
     : '뜻에 맞는 한국어를 고르세요.');
-  if (!grammarMode) {
-    instruction.append(translation('Choose the Korean word or phrase that matches the meaning.', 'en'), translation('Chọn từ hoặc cụm từ tiếng Hàn có nghĩa phù hợp.', 'vi'), translation('Утгад тохирох солонгос үг эсвэл хэллэгийг сонгоно уу.', 'mn'), translation('အဓိပ္ပာယ်နှင့် ကိုက်ညီသော ကိုရီးယား စကားလုံး သို့မဟုတ် စကားစုကို ရွေးပါ။', 'my'));
-  }
   container.append(instruction);
   activeQuestions.forEach((question, index) => {
     const field = el('fieldset');
